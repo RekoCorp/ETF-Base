@@ -133,7 +133,7 @@ function selection(sel) {
     const w = list[0], alt = list.slice(1).map(r => `${r.rank}. ${r.name} (TER ${r.ter} %, score ${r.score})`).join("\n");
     return `<td title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b></div>
       <div class="isin">${esc(w.isin)} · TER ${esc(w.ter)} % · ${w.aum_m ? fmt(+w.aum_m, 0) + " M" : "encours ?"} · ${w.age_years ? esc(w.age_years) + " ans" : "âge ?"} · score ${esc(w.score)}</div>
-      <div class="comment" style="min-width:0">${esc(w.why)}${list.length > 1 ? ` · ${list.length - 1} remplaçant(s)` : ""}</div></td>`;
+      <div class="comment" style="min-width:0">${(w.excluded_reason ? `<span class="neg">${esc(w.why)}</span>` : esc(w.why))}${list.length > 1 ? ` · ${list.length - 1} remplaçant(s)` : ""}</div></td>`;
   };
   $("selwrap").innerHTML = `<h2 style="font-size:16px;margin:8px 0">La sélection automatique — le meilleur ETF de chaque catégorie</h2>
     <div class="sub" style="margin-bottom:8px">Filtres du ch. 69 de LA LADA (encours ≥ 100 M, ≥ 3 ans, TER &lt; 0,25 % pour les briques, or physique), puis score : frais 40, encours 25, perf nette 3 ans 15, ancienneté 10, volatilité 10. Survole un gagnant pour voir ses remplaçants.</div>

@@ -26,6 +26,8 @@ WEIGHTS = {"ter": 40, "aum": 25, "age": 10, "perf_3y_ann": 15, "vol_1y": 10}
 LOWER_IS_BETTER = {"ter", "vol_1y"}
 FIELDS = ["category", "envelope", "rank", "isin", "name", "score", "ter", "aum_m", "age_years",
           "perf_1y", "perf_3y_ann", "vol_1y", "max_drawdown_5y", "source", "why", "excluded_reason"]
+# Exclusions qui interdisent même un choix « faute de mieux ».
+HARD = ("statut", "introuvable", "TER inconnu", "or non physique")
 
 
 def _f(v):
@@ -123,20 +125,29 @@ def select(pool, cfg, keep=3):
         if p["excluded_reason"]:
             excluded.append(p)
     alive = [p for p in pool if not p["excluded_reason"]]
+    soft = [p for p in excluded if not p["excluded_reason"].startswith(HARD)]
     for env in ("PEA", "CTO"):
-        cats = sorted({p["category"] for p in alive})
+        cats = sorted({p["category"] for p in alive + soft})
         for cat in cats:
             group = [dict(p) for p in alive if p["category"] == cat and (env == "CTO" or p["pea"])]
+            fallback = False
+            if not group:
+                # Aucun ETF ne passe tous les filtres : on montre le meilleur « faute de mieux »,
+                # avec le critère manqué écrit en clair, plutôt qu'une case vide.
+                group = [dict(p) for p in soft if p["category"] == cat and (env == "CTO" or p["pea"])]
+                fallback = True
             if not group:
                 continue
             for rank, g in enumerate(score_group(group)[:keep], start=1):
+                if fallback:
+                    g["why"] = f"faute de mieux : {g['excluded_reason']}"
                 rows.append(dict(category=cat, envelope=env, rank=rank, isin=g["isin"], name=g["name"],
                                  score=g["score"], ter=g["ter"],
                                  aum_m=round(g["aum"] / 1e6) if g["aum"] else "",
                                  age_years=round(g["age"], 1) if g["age"] is not None else "",
                                  perf_1y=g["perf_1y"], perf_3y_ann=g["perf_3y_ann"], vol_1y=g["vol_1y"],
                                  max_drawdown_5y=g["max_drawdown_5y"], source=g["source"],
-                                 why=g["why"], excluded_reason=""))
+                                 why=g["why"], excluded_reason=g["excluded_reason"] if fallback else ""))
     return rows, excluded
 
 

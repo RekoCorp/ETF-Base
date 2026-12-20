@@ -34,3 +34,13 @@ def test_missing_data_is_neutral():
     pool = [etf("A", "Spatial", 0.5, None), etf("B", "Spatial", 0.6, None)]
     rows, _ = select.select(pool, CFG)
     assert [r["isin"] for r in rows if r["envelope"] == "CTO"][0] == "A"
+
+
+def test_fallback_when_nobody_passes():
+    pool = [etf("W", "Actions Monde", 0.20, 3e9, start="2024-06-01", pea=True),
+            etf("X", "Actions Monde", 0.20, 3e9, pea=False)]
+    rows, _ = select.select(pool, CFG)
+    pea = [r for r in rows if r["envelope"] == "PEA"]
+    assert pea[0]["isin"] == "W" and pea[0]["why"].startswith("faute de mieux")
+    cto = [r for r in rows if r["envelope"] == "CTO"]
+    assert cto[0]["isin"] == "X" and not cto[0]["excluded_reason"]

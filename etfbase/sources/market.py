@@ -108,6 +108,7 @@ def fetch(symbol_candidates, period, enough_rows=1200):
     m["_closes"] = best_hist["Close"]
     m["history_start"] = str(best_hist.index[0].date())
     m["quote_currency"] = info.get("currency", "")
+    m["long_name"] = info.get("longName") or ""
     m["aum"] = info.get("totalAssets") or ""
     ter = info.get("netExpenseRatio") or info.get("annualReportExpenseRatio")
     m["ter_yahoo"] = round(float(ter), 3) if ter not in (None, "") else ""

@@ -41,7 +41,7 @@ def main():
             continue
         if any(w in f" {x['name'].upper()} " for w in EXCLUDE):
             continue
-        cat = match_category(x["name"], cats)
+        cat = match_category(x["name"], cats)  # classé sur le nom Xetra, renommé ensuite
         if not cat:
             continue
         found_on = previous.get(isin, {}).get("found_on", today)
@@ -52,6 +52,8 @@ def main():
             mk.pop("_closes", None)
             row.update({k: mk.get(k, "") for k in ENRICH})
             row["ter"] = mk.get("ter_yahoo", "")
+            if mk.get("long_name"):
+                row["name"] = mk["long_name"]   # nom complet Yahoo plutôt que l'abréviation Xetra
         out.append(row)
     save_candidates(out)
     fresh = [c for c in out if c["found_on"] == today and c["isin"] not in previous]
