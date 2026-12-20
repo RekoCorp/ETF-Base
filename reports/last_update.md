@@ -1,6 +1,6 @@
 # Mise à jour du 2026-12-20
 
-111 ETF suivis.
+114 ETF suivis.
 
 ## Régime de marché (LA LADA, ch. 45) : quadrant 2, Croissance inflationniste
 
