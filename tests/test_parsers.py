@@ -33,3 +33,12 @@ def test_correlation_identical_series_is_one():
     c = pd.Series(100 * np.cumprod(1 + np.random.default_rng(0).normal(0, 0.01, 400)), index=idx)
     assert market.correlation(c, c) == 1.0
     assert market.correlation(c, None) == ""
+
+
+def test_correlation_handles_7_day_crypto_vs_5_day_etf():
+    import numpy as np
+    rng = np.random.default_rng(1)
+    days7 = pd.date_range("2025-01-01", periods=560, freq="D")
+    crypto = pd.Series(100 * np.cumprod(1 + rng.normal(0, 0.02, 560)), index=days7)
+    etf = crypto[crypto.index.dayofweek < 5]          # même actif, coté en semaine seulement
+    assert market.correlation(etf, crypto) > 0.95

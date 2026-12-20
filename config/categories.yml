@@ -42,6 +42,8 @@ categories:
   Quantique: [QUANTUM]
   Génomique & santé: [GENOMIC, GENOME, BIOTECH]
   Crypto (bitcoin): [BITCOIN, BTC]
+  Crypto (ethereum): [ETHEREUM]
+  Crypto (solana): [SOLANA]
 
 regions: [Monde, Monde ex USA, Marchés développés, Marchés émergents, USA, Europe, France,
           Japon, Chine, Inde, Asie, Asie Ex-Japon, Amérique Latine, Afrique, Scandinavie]

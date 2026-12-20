@@ -53,7 +53,7 @@
 const COLS = [
   ["name","ETF"],["category","Catégorie"],["region","Zone"],["ter","TER %",1],["pea","PEA"],
   ["perf_1y","Perf 1 an %",1],["perf_3y_ann","Perf 3 ans/an %",1],["perf_5y_ann","Perf 5 ans/an %",1],
-  ["vol_1y","Vol. 1 an %",1],["max_drawdown_5y","Drawdown max 5 ans %",1],["corr_world_1y","Corrél. monde 1 an",1],["avg_volume_3m","Volume moy. 3 mois",1],
+  ["vol_1y","Vol. 1 an %",1],["max_drawdown_5y","Drawdown max 5 ans %",1],["corr_world_1y","Corrél. monde 1 an",1],["corr_portfolio_1y","Corrél. mon portefeuille",1],["avg_volume_3m","Volume moy. 3 mois",1],
   ["comment","Commentaire"]
 ];
 let rows = [], sortKey = "category", sortDir = 1;
@@ -72,6 +72,7 @@ function cell(r, k) {
     case "ter": return `<td class="num ${r.best_ter ? "best" : ""}" title="${r.best_ter ? "Moins cher de la catégorie" : ""}">${fmt(r.ter)}</td>`;
     case "pea": return `<td>${r.pea ? '<span class="tag">PEA</span>' : ""}</td>`;
     case "corr_world_1y": return `<td class="num" title="Corrélation hebdomadaire sur 1 an avec le FTSE All-World (VWCE). Plus c'est bas, plus l'ETF diversifie.">${fmt(r[k])}</td>`;
+    case "corr_portfolio_1y": return `<td class="num" title="Corrélation hebdomadaire sur 1 an avec ton portefeuille (config/portfolio.yml)">${fmt(r[k])}</td>`;
     case "avg_volume_3m": return `<td class="num">${fmt(r[k], 0)}</td>`;
     case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
     case "category": case "region": return `<td><span class="tag">${esc(r[k])}</span></td>`;

@@ -9,7 +9,7 @@ from .isin import domicile
 from .model import load_curated, load_metrics
 
 NUM = ["ter", "last_price", "aum", "perf_1y", "perf_3y_ann", "perf_5y_ann", "vol_1y",
-       "max_drawdown_5y", "corr_world_1y", "avg_volume_3m"]
+       "max_drawdown_5y", "corr_world_1y", "corr_portfolio_1y", "avg_volume_3m"]
 
 
 def build_rows():

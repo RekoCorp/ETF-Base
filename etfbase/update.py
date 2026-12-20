@@ -38,6 +38,11 @@ def main():
     if bench is None and not args.no_market:
         problems.append(f"Indice de référence {cfg['market']['benchmark']} indisponible : pas de corrélation")
 
+    positions = (yaml.safe_load((CONFIG / "portfolio.yml").read_text(encoding="utf-8")) or {}).get("positions") or []
+    port = market.portfolio_closes(positions, "2y") if positions and not args.no_market else None
+    if positions and port is None and not args.no_market:
+        problems.append("Portefeuille : une position est introuvable sur Yahoo, corrélation non calculée")
+
     threshold = cfg["lifecycle"]["missing_runs_before_flag"]
     new, newly_missing, recovered = {}, [], []
     for r in curated:
@@ -76,6 +81,7 @@ def main():
                 closes = mk.pop("_closes", None)
                 m.update(mk)
                 m["corr_world_1y"] = market.correlation(closes, bench)
+                m["corr_portfolio_1y"] = market.correlation(closes, port)
             else:
                 problems.append(f"Pas de cours Yahoo pour {isin} {r['name']}")
         m["updated_at"] = today

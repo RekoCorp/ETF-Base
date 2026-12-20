@@ -49,6 +49,25 @@ def correlation(closes, bench_closes, weeks=52):
     return round(float(joined["a"].corr(joined["b"])), 2)
 
 
+def portfolio_closes(positions, period):
+    """Indice synthétique du portefeuille : rendements quotidiens pondérés, rebalancé chaque jour."""
+    import pandas as pd
+    total = sum(float(p["weight"]) for p in positions) or 0
+    if total <= 0:
+        return None
+    rets = []
+    for p in positions:
+        c = history(p["symbol"], period)
+        if c is None:
+            return None  # une position manquante fausserait tout : on préfère ne rien afficher
+        c.index = c.index.tz_localize(None) if getattr(c.index, "tz", None) else c.index
+        c.index = c.index.normalize()
+        rets.append(c.pct_change().rename(p["symbol"]) * float(p["weight"]) / total)
+    # La crypto cote 7 j/7 : on ne garde que les jours communs à toutes les positions.
+    port = pd.concat(rets, axis=1, join="inner").dropna().sum(axis=1)
+    return (1 + port).cumprod()
+
+
 def history(symbol, period):
     import yfinance as yf
     try:

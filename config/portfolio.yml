@@ -1,0 +1,9 @@
+# Ton portefeuille réel, pour la colonne « Corrél. mon portefeuille ».
+# Chaque ligne : un symbole Yahoo Finance et son poids (les poids sont renormalisés à 100 %).
+# Crypto détenue en direct : BTC-EUR, ETH-EUR, SOL-EUR. ETF : symbole Yahoo (ex. WPEA.PA, VWCE.DE).
+# Liste vide = colonne non calculée.
+positions: []
+#  - {symbol: BTC-EUR, weight: 0}
+#  - {symbol: ETH-EUR, weight: 0}
+#  - {symbol: SOL-EUR, weight: 0}
+#  - {symbol: WPEA.PA, weight: 0}
