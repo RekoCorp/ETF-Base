@@ -1,5 +1,5 @@
 // Réseau d'abord (données toujours fraîches), cache en secours (consultation hors ligne).
-const CACHE = "etf-base-v1";
+const CACHE = "etf-base-v2";
 const CORE = ["./", "index.html", "data.json", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ETF-Base</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15243d">
@@ -11,124 +11,169 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ETF-Base">
 <style>
-  :root { --bg:#f7f6f2; --fg:#1d1d1b; --mute:#6b6a65; --line:#dedcd4; --acc:#1f5f4a; --bad:#a33a2a; --chip:#ebe9e1; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#ecebe6; --mute:#9a988f; --line:#2e2d2a; --acc:#6fc3a0; --bad:#e0806f; --chip:#24231f; } }
+  :root { --bg:#f7f6f2; --fg:#1d1d1b; --mute:#6b6a65; --line:#dedcd4; --acc:#1f5f4a; --bad:#a33a2a; --chip:#ebe9e1; --head:#efede6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#ecebe6; --mute:#9a988f; --line:#2e2d2a; --acc:#6fc3a0; --bad:#e0806f; --chip:#24231f; --head:#1c1b19; } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { padding:24px 28px 12px; }
-  h1 { margin:0; font-size:22px; letter-spacing:-.01em; }
-  .sub { color:var(--mute); margin-top:4px; }
-  .bar { display:flex; flex-wrap:wrap; gap:10px; padding:8px 28px 16px; align-items:center; position:sticky; top:0; background:var(--bg); z-index:2; border-bottom:1px solid var(--line); }
-  input[type=search], select { background:var(--chip); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font:inherit; }
-  input[type=search] { min-width:260px; }
-  label { color:var(--mute); display:flex; gap:6px; align-items:center; cursor:pointer; }
-  .count { margin-left:auto; color:var(--mute); }
-  .wrap { overflow-x:auto; padding:0 28px 40px; }
-  table { border-collapse:collapse; width:100%; min-width:1600px; }
-  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-  th { font-weight:600; color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; white-space:nowrap; user-select:none; }
-  th.sorted { color:var(--fg); }
-  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  td.name { min-width:240px; }
-  .isin { color:var(--mute); font-family:ui-monospace, monospace; font-size:12px; }
-  .tag { display:inline-block; padding:1px 7px; border-radius:99px; background:var(--chip); font-size:12px; margin-right:4px; white-space:nowrap; }
-  .best { color:var(--acc); font-weight:600; }
-  .neg { color:var(--bad); }
-  .warn { color:var(--bad); font-size:12px; }
-  .comment { color:var(--mute); font-size:13px; min-width:340px; max-width:460px; }
-  tr.dim td { opacity:.55; }
-  .panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; padding:0 28px 14px; }
-  .panel { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--chip); }
-  .panel h2 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
-  .panel .big { font-size:18px; font-weight:600; margin-bottom:6px; }
-  .panel table { min-width:0; font-size:13px; } .panel td, .panel th { padding:4px 6px; }
-  .alert { color:var(--bad); font-size:13px; margin:2px 0; }
-  .ok { color:var(--acc); }
-</style>
-<style>
-  .install { display:none; margin-left:8px; font:inherit; font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
+  header { padding:22px 24px 10px; }
+  h1 { margin:0; font-size:22px; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .sub { color:var(--mute); margin-top:4px; font-size:13px; }
+  a { color:var(--acc); }
+  .install { display:none; font:inherit; font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
   .offline { display:none; color:var(--bad); font-size:12px; }
+  .panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; padding:0 24px 12px; }
+  .panel { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--chip); }
+  .panel h2 { margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
+  .panel .big { font-size:17px; font-weight:600; margin-bottom:6px; }
+  .panel table { font-size:13px; } .panel td, .panel th { padding:3px 6px; }
+  .alert { color:var(--bad); font-size:13px; margin:2px 0; } .ok { color:var(--acc); }
+  #selwrap { padding:0 24px 8px; }
+  details summary { cursor:pointer; padding:6px 0; }
+  /* Filtres */
+  .filters { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; padding:10px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg); }
+  .filters label.f { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--mute); }
+  .filters input, .filters select { background:var(--chip); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; font:inherit; font-size:14px; width:100%; }
+  .filters .checks { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; grid-column:1/-1; font-size:13px; }
+  .filters .checks label { display:flex; gap:5px; align-items:center; cursor:pointer; white-space:nowrap; }
+  .filters input[type=checkbox] { width:auto; margin:0; accent-color:var(--acc); }
+  .filters .checks button { font:inherit; font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
+  .count { margin-left:auto; color:var(--mute); }
+  /* Tableau : défilement horizontal, en-tête et 1re colonne figés */
+  .scroll { overflow:auto; -webkit-overflow-scrolling:touch; }
+  #main { max-height:calc(100vh - 40px); margin:0 24px 30px; border:1px solid var(--line); border-radius:10px; }
+  table { border-collapse:separate; border-spacing:0; width:100%; }
+  th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
+  thead th { position:sticky; top:0; z-index:2; background:var(--head); font-weight:600; color:var(--mute); font-size:11px; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; user-select:none; }
+  th.sorted { color:var(--fg); } th.sorted::after { content:attr(data-dir); }
+  #main td:first-child, #main th:first-child { position:sticky; left:0; background:var(--bg); z-index:1; min-width:230px; max-width:300px; white-space:normal; box-shadow:1px 0 0 var(--line); }
+  #main th:first-child { z-index:3; background:var(--head); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .isin { color:var(--mute); font-family:ui-monospace, monospace; font-size:11.5px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:99px; background:var(--chip); font-size:12px; }
+  .pick { display:inline-block; padding:1px 6px; border-radius:6px; font-size:11px; font-weight:600; background:var(--acc); color:var(--bg); margin-right:3px; }
+  .pick.alt { background:var(--chip); color:var(--fg); font-weight:500; }
+  .best { color:var(--acc); font-weight:600; } .neg { color:var(--bad); }
+  .warn { color:var(--bad); font-size:12px; }
+  td.comment { white-space:normal; min-width:300px; max-width:420px; color:var(--mute); font-size:13px; }
+  .links a { margin-right:8px; font-size:12.5px; white-space:nowrap; }
+  tr.dim td { opacity:.55; }
+  table.sel td { white-space:normal; } table.sel { min-width:760px; }
   @media (max-width: 760px) {
-    body { font-size:15px; }
-    header { padding:16px 14px 8px; }
-    .panels { padding:0 12px 12px; grid-template-columns:1fr; }
-    .bar { padding:8px 12px 10px; gap:8px; position:static; }  /* pas de barre collante : l'écran reste aux résultats */
-    .bar input[type=search], .bar select { width:100%; min-width:0; font-size:16px; } /* 16px : pas de zoom iOS */
-    .count { margin-left:0; }
-    .wrap { padding:0 12px 28px; overflow-x:visible; }
-    table, .wrap table { min-width:0 !important; }
-    thead { display:none; }
-    tbody tr { display:block; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 10px; background:var(--chip); }
-    tbody td { display:flex; justify-content:space-between; gap:12px; border:0; padding:3px 0; text-align:right; }
-    tbody td::before { content:attr(data-label); color:var(--mute); font-size:13px; text-align:left; }
-    tbody td.name, tbody td.full { display:block; text-align:left; padding-bottom:6px; }
-    tbody td.name::before, tbody td.full::before { content:none; }
-    tbody td.full::before { content:attr(data-label); display:block; font-size:12px; margin-bottom:2px; }
-    td.comment { max-width:none; min-width:0 !important; }
-    .m-hide { display:none !important; }
-    .panel table tr { display:table-row; border:0; padding:0; margin:0; background:none; }
-    .panel table td { display:table-cell; }
-    .panel table td::before { content:none; }
+    header { padding:14px 12px 6px; } h1 { font-size:19px; }
+    .panels { padding:0 12px 10px; grid-template-columns:1fr; } #selwrap { padding:0 12px 6px; }
+    .filters { padding:8px 12px; grid-template-columns:1fr 1fr; }
+    .filters input, .filters select { font-size:16px; }            /* 16 px : pas de zoom automatique sur iPhone */
+    .filters label.f.more { display:none; } .filters.open label.f.more { display:flex; }
+    #main { margin:0 0 24px; border-radius:0; border-left:0; border-right:0; max-height:calc(100vh - 20px); }
+    th, td { padding:6px 7px; font-size:13px; }
+    #main td:first-child, #main th:first-child { min-width:150px; max-width:170px; }
+    td.comment { min-width:240px; }
   }
+  @media (min-width: 761px) { #toggle { display:none; } }
 </style>
 </head>
 <body>
 <header>
   <h1>ETF-Base <button class="install" id="install">Installer l'application</button></h1>
-  <div class="offline" id="offline">Hors ligne : affichage de la dernière version enregistrée.</div>
   <div class="sub" id="gen">Chargement…</div>
+  <div class="offline" id="offline">Hors ligne : affichage de la dernière version enregistrée.</div>
 </header>
 <div class="panels" id="panels"></div>
-<div class="wrap" id="selwrap"></div>
-<div class="bar">
-  <input type="search" id="q" placeholder="Nom, ISIN, ticker, émetteur…">
-  <select id="role"><option value="">Tous rôles (ch. 49)</option></select>
-  <select id="cat"><option value="">Toutes catégories</option></select>
-  <label><input type="checkbox" id="pea"> PEA uniquement</label>
-  <label><input type="checkbox" id="buyable" checked> Achetables UE seulement</label>
-  <select id="sort" aria-label="Trier par"></select>
-  <span class="count" id="count"></span>
+<div id="selwrap"></div>
+
+<div class="filters" id="filters">
+  <label class="f" style="grid-column:1/-1">Recherche<input type="search" id="q" placeholder="Nom, ISIN, ticker, émetteur…"></label>
+  <label class="f">Rôle<select id="role"><option value="">Tous</option></select></label>
+  <label class="f">Catégorie<select id="cat"><option value="">Toutes</option></select></label>
+  <label class="f more">Émetteur<select id="issuer"><option value="">Tous</option></select></label>
+  <label class="f more">Type<select id="atype"><option value="">Tous</option></select></label>
+  <label class="f more">Zone<select id="region"><option value="">Toutes</option></select></label>
+  <label class="f more">Frais max (%)<input type="number" id="termax" min="0" step="0.05" placeholder="ex. 0,25" inputmode="decimal"></label>
+  <label class="f more">Encours min<select id="aummin"><option value="0">Tous</option><option value="1e8">≥ 100 M</option><option value="5e8">≥ 500 M</option><option value="1e9">≥ 1 Md</option></select></label>
+  <label class="f more">Ancienneté min<select id="agemin"><option value="0">Toutes</option><option value="3">≥ 3 ans</option><option value="5">≥ 5 ans</option></select></label>
+  <label class="f">Trier par<select id="sort"></select></label>
+  <div class="checks">
+    <label><input type="checkbox" id="pea"> PEA</label>
+    <label><input type="checkbox" id="winners"> Sélectionnés seulement</label>
+    <label><input type="checkbox" id="ch69"> Critères ch. 69 remplis</label>
+    <label><input type="checkbox" id="buyable" checked> Achetables UE</label>
+    <label><input type="checkbox" id="auto" checked> Inclure les ETF découverts</label>
+    <button id="toggle" type="button">Plus de filtres</button>
+    <button id="reset" type="button">Réinitialiser</button>
+    <span class="count" id="count"></span>
+  </div>
 </div>
-<div class="wrap"><table>
+<div class="scroll" id="main"><table>
   <thead><tr id="head"></tr></thead>
   <tbody id="body"></tbody>
 </table></div>
+
 <script>
 const COLS = [
-  ["name","ETF"],["role","Rôle"],["category","Catégorie"],["region","Zone"],["ter","TER %",1],["ch69","Ch. 69"],["pea","PEA"],
+  ["name","ETF"],["picks","Sélection"],["links","Fiches"],["role","Rôle"],["category","Catégorie"],
+  ["issuer","Émetteur"],["asset_type","Type"],["region","Zone"],["domicile","Domicile"],["fund_currency","Devise"],
+  ["pea","PEA"],["ter","Frais %",1],["aum","Encours",1],["age_years","Âge (ans)",1],["ch69","Ch. 69"],
   ["perf_1y","Perf 1 an %",1],["perf_3y_ann","Perf 3 ans/an %",1],["perf_5y_ann","Perf 5 ans/an %",1],
-  ["vol_1y","Vol. 1 an %",1],["max_drawdown_5y","Drawdown max 5 ans %",1],["ma7y_gap_pct","Écart MM 7 ans %",1],["corr_world_1y","Corrél. monde 1 an",1],["corr_portfolio_1y","Corrél. mon portefeuille",1],["avg_volume_3m","Volume moy. 3 mois",1],
+  ["vol_1y","Volat. 1 an %",1],["max_drawdown_5y","Pire baisse 5 ans %",1],["ma7y_gap_pct","Écart MM 7 ans %",1],
+  ["corr_world_1y","Corrél. monde",1],["corr_portfolio_1y","Corrél. portef.",1],["avg_volume_3m","Volume 3 mois",1],
   ["comment","Commentaire"]
 ];
-let rows = [], sortKey = "category", sortDir = 1;
+let rows = [], rowsByIsin = {}, sortKey = "category", sortDir = 1;
 const $ = id => document.getElementById(id);
-const fmt = (v, d=2) => v == null ? "—" : v.toLocaleString("fr-FR", {maximumFractionDigits:d, minimumFractionDigits: d===0?0:Math.min(d,2)});
+const fmt = (v, d=2) => v == null || v === "" ? "—" : (+v).toLocaleString("fr-FR", {maximumFractionDigits:d, minimumFractionDigits: d===0?0:Math.min(d,2)});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = v => v == null ? "—" : v >= 1e9 ? fmt(v / 1e9, 1) + " Md" : fmt(v / 1e6, 0) + " M";
+const lnk = r => !r ? "" : `<span class="links"><a href="${esc(r.issuer_url)}" target="_blank" rel="noopener" title="${r.issuer_direct ? "Fiche produit de l'émetteur" : "1er résultat du site de l'émetteur pour cet ISIN"}">Émetteur ↗</a><a href="${esc(r.justetf_url)}" target="_blank" rel="noopener">justETF ↗</a></span>`;
 
 function cell(r, k) {
   switch (k) {
     case "name": {
-      let warn = r.status === "not_eu_retail" ? '<div class="warn">Fonds US : non achetable par un particulier UE</div>'
+      const warn = r.status === "not_eu_retail" ? '<div class="warn">Fonds US : non achetable par un particulier UE</div>'
         : r.status === "closed" ? '<div class="warn">Fermé</div>'
         : r.auto_status === "introuvable" ? '<div class="warn">Introuvable lors des dernières mises à jour</div>' : "";
-      return `<td class="name"><div>${esc(r.name)}</div><div class="isin">${esc(r.isin)} · ${esc(r.ticker)} · ${esc(r.asset_type)} · ${esc(r.domicile)}</div>${warn}</td>`;
+      return `<td><div>${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${r.source === "auto" ? " · découvert" : ""}</div>${warn}</td>`;
     }
+    case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
+    case "links": return `<td>${lnk(r)}</td>`;
     case "ter": return `<td class="num ${r.best_ter ? "best" : ""}" title="${r.best_ter ? "Moins cher de la catégorie" : ""}">${fmt(r.ter)}</td>`;
+    case "aum": return `<td class="num">${money(r.aum)}</td>`;
+    case "age_years": return `<td class="num">${fmt(r.age_years, 1)}${r.age_years >= 4.9 ? "+" : ""}</td>`;
     case "pea": return `<td>${r.pea ? '<span class="tag">PEA</span>' : ""}</td>`;
-    case "corr_world_1y": return `<td class="num" title="Corrélation hebdomadaire sur 1 an avec le FTSE All-World (VWCE). Plus c'est bas, plus l'ETF diversifie.">${fmt(r[k])}</td>`;
-    case "corr_portfolio_1y": return `<td class="num" title="Corrélation hebdomadaire sur 1 an avec ton portefeuille (config/portfolio.yml)">${fmt(r[k])}</td>`;
-    case "avg_volume_3m": return `<td class="num">${fmt(r[k], 0)}</td>`;
     case "ch69": return `<td class="${r.ch69_ok ? "ok" : (r.ch69_notes ? "neg" : "")}" title="${esc(r.ch69_notes || "Tous les critères évalués sont remplis")}">${esc(r.ch69)}</td>`;
-    case "role": return `<td><span class="tag">${esc(r.role)}</span></td>`;
-    case "ma7y_gap_pct": return r.role !== "Cyclique" ? `<td class="num m-hide" title="Règle de sortie réservée à la poche cyclique (ch. 68)">·</td>`
-      : `<td class="num ${r.ma7y_gap_pct != null && r.ma7y_gap_pct < 0 ? "neg" : ""}" title="${esc(r.ma7y_state || "")}">${r.ma7y_gap_pct == null ? esc(r.ma7y_state || "—") : fmt(r.ma7y_gap_pct)}</td>`;
+    case "role": case "category": return `<td><span class="tag">${esc(r[k])}</span></td>`;
+    case "ma7y_gap_pct": return r.role !== "Cyclique" ? `<td class="num" title="Règle de sortie réservée à la poche cyclique (ch. 68)">·</td>`
+      : `<td class="num ${r.ma7y_gap_pct < 0 ? "neg" : ""}" title="${esc(r.ma7y_state || "")}">${r.ma7y_gap_pct == null ? esc(r.ma7y_state || "—") : fmt(r.ma7y_gap_pct)}</td>`;
+    case "avg_volume_3m": return `<td class="num">${fmt(r[k], 0)}</td>`;
     case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
-    case "category": case "region": return `<td><span class="tag">${esc(r[k])}</span></td>`;
-    default: {
-      const v = r[k];
-      return `<td class="num ${v != null && v < 0 ? "neg" : ""}">${fmt(v)}</td>`;
-    }
+    case "issuer": case "asset_type": case "region": case "domicile": case "fund_currency": return `<td>${esc(r[k])}</td>`;
+    default: { const v = r[k]; return `<td class="num ${v != null && v < 0 ? "neg" : ""}">${fmt(v)}</td>`; }
   }
+}
+
+function render() {
+  const q = $("q").value.trim().toLowerCase(), v = id => $(id).value;
+  const termax = parseFloat(String(v("termax")).replace(",", ".")), aummin = +v("aummin"), agemin = +v("agemin");
+  let list = rows.filter(r =>
+    (!v("cat") || r.category === v("cat")) && (!v("role") || r.role === v("role")) &&
+    (!v("issuer") || r.issuer === v("issuer")) && (!v("atype") || r.asset_type === v("atype")) &&
+    (!v("region") || r.region === v("region")) &&
+    (isNaN(termax) || (r.ter != null && r.ter <= termax)) &&
+    (!aummin || (r.aum != null && r.aum >= aummin)) && (!agemin || (r.age_years != null && r.age_years >= agemin)) &&
+    (!$("pea").checked || r.pea) && (!$("winners").checked || (r.picks || []).length) &&
+    (!$("ch69").checked || r.ch69_ok) && (!$("buyable").checked || r.status === "active") &&
+    ($("auto").checked || r.source !== "auto") &&
+    (!q || [r.name, r.isin, r.ticker, r.issuer, r.comment, r.category].join(" ").toLowerCase().includes(q)));
+  list.sort((a, b) => {
+    let x = a[sortKey], y = b[sortKey];
+    if (sortKey === "picks") { x = (x || []).length ? Math.min(...x.map(p => +p.split("#")[1])) : null; y = (y || []).length ? Math.min(...y.map(p => +p.split("#")[1])) : null; }
+    if (x == null || x === "") return (y == null || y === "") ? 0 : 1; if (y == null || y === "") return -1;
+    if (sortKey === "category") return (x.localeCompare(y) || (a.ter ?? 99) - (b.ter ?? 99)) * sortDir;
+    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * sortDir;
+  });
+  $("body").innerHTML = list.map(r => `<tr class="${r.status !== "active" ? "dim" : ""}">${COLS.map(c => cell(r, c[0])).join("")}</tr>`).join("");
+  $("count").textContent = `${list.length} / ${rows.length} ETF`;
+  document.querySelectorAll("#head th").forEach(th => { const on = th.dataset.k === sortKey; th.classList.toggle("sorted", on); th.dataset.dir = on ? (sortDir > 0 ? " ↑" : " ↓") : ""; });
+  $("sort").value = sortKey + ":" + sortDir;
 }
 
 function panels(reg, db) {
@@ -154,6 +199,7 @@ function panels(reg, db) {
   $("panels").innerHTML = h;
 }
 
+
 function selection(sel) {
   if (!sel.length) return;
   const ROLE_ORDER = ["Actions", "Obligations d'État", "Or", "Cash", "Cyclique", "Immobilier", "Crypto", "Satellite"];
@@ -164,48 +210,19 @@ function selection(sel) {
   const pick = (cat, env) => {
     const list = sel.filter(r => r.category === cat && r.envelope === env).sort((a, b) => a.rank - b.rank);
     const lab = env === "PEA" ? "Meilleur pour le PEA" : "Meilleur pour le compte-titres";
-    if (!list.length) return `<td class="comment m-hide" data-label="${lab}">—</td>`;
+    if (!list.length) return `<td class="comment">—</td>`;
     const w = list[0], alt = list.slice(1).map(r => `${r.rank}. ${r.name} (TER ${r.ter} %, score ${r.score})`).join("\n");
-    return `<td class="full" data-label="${lab}" title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b></div>
+    return `<td class="full" data-label="${lab}" title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b> ${lnk(rowsByIsin[w.isin])}</div>
       <div class="isin">${esc(w.isin)} · TER ${esc(w.ter)} % · ${w.aum_m ? fmt(+w.aum_m, 0) + " M" : "encours ?"} · ${w.age_years ? esc(w.age_years) + " ans" : "âge ?"} · score ${esc(w.score)}</div>
       <div class="comment" style="min-width:0">${(w.excluded_reason ? `<span class="neg">${esc(w.why)}</span>` : esc(w.why))}${list.length > 1 ? ` · ${list.length - 1} remplaçant(s)` : ""}</div></td>`;
   };
-  $("selwrap").innerHTML = `<h2 style="font-size:16px;margin:8px 0">La sélection automatique — le meilleur ETF de chaque catégorie</h2>
+  $("selwrap").innerHTML = `<details open><summary><h2 style="display:inline;font-size:16px">La sélection automatique : le meilleur ETF de chaque catégorie</h2></summary>
     <div class="sub" style="margin-bottom:8px">Filtres du ch. 69 de LA LADA (encours ≥ 100 M, ≥ 3 ans, TER &lt; 0,25 % pour les briques, or physique), puis score : frais 40, encours 25, perf nette 3 ans 15, ancienneté 10, volatilité 10. Survole (ou touche) un gagnant pour voir ses remplaçants.</div>
-    <table style="min-width:900px"><thead><tr><th>Rôle · catégorie</th><th class="m-hide">Catégorie</th><th>Meilleur pour le PEA</th><th>Meilleur pour le compte-titres</th></tr></thead>
-    <tbody>${cats.map(c => `<tr><td class="name"><span class="tag">${esc(sel.find(r => r.category === c).role)}</span> <b>${esc(c)}</b></td><td class="m-hide">${esc(c)}</td>${pick(c, "PEA")}${pick(c, "CTO")}</tr>`).join("")}</tbody></table>
-    <h2 style="font-size:16px;margin:22px 0 4px">Toute la base</h2>`;
+    <div class="scroll"><table class="sel"><thead><tr><th>Rôle · catégorie</th><th>Meilleur pour le PEA</th><th>Meilleur pour le compte-titres</th></tr></thead>
+    <tbody>${cats.map(c => `<tr><td class="name"><span class="tag">${esc(sel.find(r => r.category === c).role)}</span> <b>${esc(c)}</b></td>${pick(c, "PEA")}${pick(c, "CTO")}</tr>`).join("")}</tbody></table></div>
+    </details>`;
 }
 
-// Sur mobile : chaque cellule porte son intitulé ; les colonnes secondaires sont masquées.
-const MOBILE_HIDE = new Set(["region", "pea", "perf_5y_ann", "corr_portfolio_1y", "avg_volume_3m"]);
-function label(td, [k, name]) {
-  const cls = [MOBILE_HIDE.has(k) ? "m-hide" : "", k === "comment" ? "full" : ""].join(" ").trim();
-  const end = td.indexOf(">");                       // on ne touche qu'à la balise <td …> d'ouverture
-  let open = td.slice(0, end);
-  const rest = td.slice(end);
-  open = /\sclass="/.test(open) ? open.replace(/\sclass="/, ` class="${cls} `) : open + (cls ? ` class="${cls}"` : "");
-  return open + ` data-label="${name}"` + rest;
-}
-
-function render() {
-  const q = $("q").value.trim().toLowerCase(), cat = $("cat").value, role = $("role").value;
-  const onlyPea = $("pea").checked, buyable = $("buyable").checked;
-  let list = rows.filter(r =>
-    (!cat || r.category === cat) && (!role || r.role === role) && (!onlyPea || r.pea) &&
-    (!buyable || r.status === "active") &&
-    (!q || [r.name, r.isin, r.ticker, r.issuer, r.comment].join(" ").toLowerCase().includes(q)));
-  list.sort((a, b) => {
-    const x = a[sortKey], y = b[sortKey];
-    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
-    if (sortKey === "category") return (x.localeCompare(y) || (a.ter ?? 99) - (b.ter ?? 99)) * sortDir;
-    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * sortDir;
-  });
-  $("body").innerHTML = list.map(r => `<tr class="${r.status !== "active" ? "dim" : ""}">${COLS.map(c => label(cell(r, c[0]), c)).join("")}</tr>`).join("");
-  $("sort").value = sortKey + ":" + sortDir;
-  $("count").textContent = `${list.length} / ${rows.length} ETF`;
-  document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
-}
 
 // Application installable (PC et mobile) + consultation hors ligne.
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -214,25 +231,34 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferr
 $("install").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install").style.display = "none"; };
 const showOffline = () => $("offline").style.display = navigator.onLine ? "none" : "block";
 window.addEventListener("online", showOffline); window.addEventListener("offline", showOffline); showOffline();
+$("toggle").onclick = () => { const f = $("filters"); f.classList.toggle("open"); $("toggle").textContent = f.classList.contains("open") ? "Moins de filtres" : "Plus de filtres"; };
+
+const fill = (id, values) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")).forEach(c => $(id).insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
 
 fetch("data.json").then(r => r.json()).then(d => {
-  rows = d.rows;
-  $("gen").textContent = `${rows.length} ETF · mis à jour le ${d.generated} · le TER en vert est le moins cher de sa catégorie`;
-  [...new Set(rows.map(r => r.role))].sort().forEach(c => $("role").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+  rows = d.rows; rows.forEach(r => rowsByIsin[r.isin] = r);
+  const winners = rows.filter(r => r.is_winner).length;
+  $("gen").textContent = `${rows.length} ETF · ${winners} sélectionnés · mis à jour le ${d.generated}`;
+  fill("role", rows.map(r => r.role)); fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
+  fill("atype", rows.map(r => r.asset_type)); fill("region", rows.map(r => r.region));
   panels(d.regime, d.dashboard);
   selection(d.selection || []);
-  [...new Set(rows.map(r => r.category))].sort().forEach(c => $("cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
   $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}">${label}</th>`).join("");
-  document.querySelectorAll("th").forEach(th => th.onclick = () => {
-    const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (COLS.find(c => c[0] === k)[2] ? -1 : 1);
-    if (k === "ter" && sortKey !== k) sortDir = 1;
+  document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
+    const k = th.dataset.k; if (k === "links") return;
+    const numeric = !!(COLS.find(c => c[0] === k)[2]);
+    sortDir = sortKey === k ? -sortDir : (numeric && !["ter", "vol_1y", "age_years"].includes(k) ? -1 : 1);
+    if (["ter", "vol_1y"].includes(k) && sortKey !== k) sortDir = 1;
     sortKey = k; render();
   });
-  $("sort").innerHTML = COLS.filter(c => c[0] !== "comment").flatMap(([k, l, num]) => num
+  $("sort").innerHTML = COLS.filter(c => !["comment", "links"].includes(c[0])).flatMap(([k, l, num]) => num
       ? [`<option value="${k}:-1">${l} ↓</option>`, `<option value="${k}:1">${l} ↑</option>`]
       : [`<option value="${k}:1">${l} A→Z</option>`]).join("");
-  $("sort").addEventListener("input", e => { const [k, d] = e.target.value.split(":"); sortKey = k; sortDir = +d; render(); });
-  ["q","role","cat","pea","buyable"].forEach(id => $(id).addEventListener("input", render));
+  $("sort").addEventListener("input", e => { const [k, dd] = e.target.value.split(":"); sortKey = k; sortDir = +dd; render(); });
+  ["q","role","cat","issuer","atype","region","termax","aummin","agemin","pea","winners","ch69","buyable","auto"].forEach(id => $(id).addEventListener("input", render));
+  $("reset").onclick = () => { document.querySelectorAll("#filters input[type=search], #filters input[type=number]").forEach(i => i.value = "");
+    document.querySelectorAll("#filters select:not(#sort)").forEach(s => s.selectedIndex = 0);
+    ["pea","winners","ch69"].forEach(id => $(id).checked = false); $("buyable").checked = true; $("auto").checked = true; render(); };
   render();
 });
 </script>

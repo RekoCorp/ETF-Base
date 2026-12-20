@@ -60,7 +60,7 @@ catégorie, PEA, TER, commentaire. `python -m etfbase.validate` doit afficher 0 
 
 ## Sur PC et sur mobile
 
-Le site s'adapte à l'écran (cartes sur téléphone) et s'installe comme une application :
+Le site est un tableau unique (en-tête et nom de l'ETF figés, défilement horizontal au doigt sur téléphone), avec 14 filtres, le tri sur chaque colonne et, pour chaque ETF, un lien vers la fiche de l'émetteur et vers justETF. Il s'installe comme une application :
 - **Android / Chrome / Edge (PC)** : bouton « Installer l'application » en haut de la page.
 - **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
 

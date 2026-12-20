@@ -16,6 +16,28 @@ NUM = ["ter", "last_price", "aum", "perf_1y", "perf_3y_ann", "perf_5y_ann", "vol
 
 
 LCFG = lada.load_cfg()
+ISSUERS = yaml.safe_load((CONFIG / "issuers.yml").read_text(encoding="utf-8")) or {}
+GUESS = [("ISHS", "iShares"), ("ISHARES", "iShares"), ("AMUNDI", "Amundi"), ("AM.", "Amundi"), ("XTR", "Xtrackers"),
+         ("VANGUARD", "Vanguard"), ("VANG", "Vanguard"), ("INVESCO", "Invesco"), ("SPDR", "SPDR"), ("SSGA", "SPDR"),
+         ("WISDOMTREE", "WisdomTree"), ("HSBC", "HSBC"), ("BNP", "BNP Paribas"), ("FRANKLIN", "Franklin"),
+         ("VANECK", "VanEck"), ("GLOBAL X", "Global X"), ("L&G", "L&G"), ("L+G", "L&G"), ("LEGAL", "L&G")]
+
+
+def guess_issuer(name):
+    up = name.upper()
+    return next((iss for key, iss in GUESS if up.startswith(key) or f" {key}" in f" {up}"), "")
+
+
+def links(isin, issuer):
+    from urllib.parse import quote
+    cfg = ISSUERS.get(issuer, {})
+    if cfg.get("direct"):
+        issuer_url = cfg["direct"].format(isin=isin)
+    else:
+        q = f"\\ {isin} site:{cfg['domain']}" if cfg.get("domain") else f"\\ {isin} ETF factsheet"
+        issuer_url = "https://duckduckgo.com/?q=" + quote(q)
+    return {"issuer_url": issuer_url, "issuer_direct": bool(cfg.get("direct")),
+            "justetf_url": f"https://www.justetf.com/fr/etf-profile.html?isin={isin}"}
 
 
 def _json(path, default):
@@ -54,11 +76,45 @@ def build_rows():
             v = row.get(k, "")
             row[k] = float(v) if v not in ("", None) else None
         row["role"] = lada.role_of(r["category"], LCFG, r["isin"])
+        row["source"] = "base"
+        row.update(links(r["isin"], r["issuer"]))
         p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"
         row["ch69_ok"] = n > 0 and p == n
         row["ch69_notes"] = "; ".join(fails + [f"{u} inconnu(e)" for u in unknown])
         rows.append(row)
+    from .model import load_candidates
+    known = {x["isin"] for x in rows}
+    for c in load_candidates():
+        if c["isin"] in known or not c.get("suggested_category"):
+            continue
+        row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1y", "perf_3y_ann",
+                                          "vol_1y", "max_drawdown_5y", "yahoo_symbol")}
+        issuer = guess_issuer(c["name"])
+        row.update(category=c["suggested_category"], ticker=c.get("mnemonic", ""), issuer=issuer,
+                   asset_type="ETF", fund_currency="", region="", ter=c.get("ter", ""), status="active",
+                   comment=f"Découvert automatiquement sur Xetra le {c.get('found_on', '')}.", source="auto",
+                   domicile=domicile(c["isin"]), pea="PEA" in c["name"].upper())
+        row["role"] = lada.role_of(row["category"], LCFG, c["isin"])
+        p, n, fails, unknown = lada.support_checks(row if row["ter"] else dict(row, ter="0"), c, LCFG)
+        row["ch69"] = f"{p}/{n}" if n else "—"
+        row["ch69_ok"] = n > 0 and p == n
+        row["ch69_notes"] = "; ".join(fails + [f"{u} inconnu(e)" for u in unknown] + ([] if row["ter"] else ["TER inconnu"]))
+        row.update(links(c["isin"], issuer))
+        for k in NUM:
+            v = row.get(k, "")
+            row[k] = float(v) if v not in ("", None) else None
+        rows.append(row)
+    # Badges de sélection
+    for s in build_selection():
+        for row in rows:
+            if row["isin"] == s["isin"]:
+                row.setdefault("picks", []).append(f"{s['envelope']}#{s['rank']}")
+    for row in rows:
+        row["picks"] = sorted(row.get("picks", []))
+        row["is_winner"] = any(p.endswith("#1") for p in row["picks"])
+        start = row.get("history_start")
+        row["age_years"] = round((dt.date.today() - dt.date.fromisoformat(start)).days / 365.25, 1) if start else None
     # Meilleur TER par catégorie, parmi les ETF achetables
     best = {}
     for row in rows:

@@ -1,0 +1,24 @@
+# Lien vers la fiche de l'émetteur.
+# direct : modèle d'URL vérifié, {isin} remplacé par l'ISIN.
+# domain : site de l'émetteur ; le lien ouvre le 1er résultat de ce site pour l'ISIN
+#          (recherche DuckDuckGo « \ », équivalent de « J'ai de la chance »).
+Xtrackers: {direct: "https://etf.dws.com/fr-fr/{isin}/"}
+iShares: {domain: ishares.com}
+Amundi: {domain: amundietf.fr}
+Invesco: {domain: invesco.com}
+WisdomTree: {domain: wisdomtree.eu}
+HSBC: {domain: assetmanagement.hsbc.fr}
+BNP Paribas: {domain: bnpparibas-am.com}
+Franklin: {domain: franklintempleton.fr}
+Vanguard: {domain: fr.vanguard}
+SPDR: {domain: ssga.com}
+VanEck: {domain: vaneck.com}
+Global X: {domain: globalxetfs.eu}
+First Trust: {domain: ftglobalportfolios.com}
+ARK Invest: {domain: ark-funds.com}
+CoinShares: {domain: coinshares.com}
+21Shares: {domain: 21shares.com}
+Goldman Sachs: {domain: am.gs.com}
+ProShares: {domain: proshares.com}
+Alpha Architect: {domain: freedometfs.com}
+L&G: {domain: lgim.com}
