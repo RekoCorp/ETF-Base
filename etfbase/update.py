@@ -106,7 +106,7 @@ def main():
                 m["corr_world_1y"] = market.correlation(closes, bench)
                 m["corr_portfolio_1y"] = market.correlation(closes, port)
                 # Ch. 68 : règle de sortie, poche cyclique UNIQUEMENT (le périmètre fait partie de la règle)
-                if lada.role_of(r["category"], lcfg) == "Cyclique":
+                if lada.role_of(r["category"], lcfg, isin) == "Cyclique":
                     full = market.history(m["yahoo_symbol"], "max")
                     sig = lada.ma_signal(full, lcfg["ma_sessions"], lcfg["neutral_zone_pct"]) if full is not None else None
                     m["ma7y_state"] = sig["state"] if sig else "historique < 7 ans"

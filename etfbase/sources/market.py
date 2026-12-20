@@ -79,25 +79,34 @@ def history(symbol, period):
         return None
 
 
-def fetch(symbol_candidates, period):
+def fetch(symbol_candidates, period, enough_rows=1200):
+    """Essaie chaque cotation et garde celle dont l'historique est le plus long : la première
+    trouvée est souvent une cotation récente (ex. un listing Paris ouvert il y a un an),
+    ce qui fausse la perf longue et le critère d'ancienneté (ch. 69)."""
     import yfinance as yf  # import local : la validation/les tests n'en dépendent pas
+    best_sym, best_hist, best_t = None, None, None
     for sym in symbol_candidates:
         try:
             t = yf.Ticker(sym)
             hist = t.history(period=period, auto_adjust=True)
-            if hist.empty or len(hist) < 30:
-                continue
-            m = _metrics_from_closes(hist["Close"], hist.get("Volume"))
-            try:
-                info = t.get_info() or {}
-            except Exception:
-                info = {}
-            m["yahoo_symbol"] = sym
-            m["_closes"] = hist["Close"]
-            m["history_start"] = str(hist.index[0].date())
-            m["quote_currency"] = info.get("currency", "")
-            m["aum"] = info.get("totalAssets") or ""
-            return m
         except Exception:
             continue
-    return {}
+        if hist.empty or len(hist) < 30:
+            continue
+        if best_hist is None or len(hist) > len(best_hist):
+            best_sym, best_hist, best_t = sym, hist, t
+        if len(hist) >= enough_rows:  # historique complet sur la période : inutile de chercher plus
+            break
+    if best_hist is None:
+        return {}
+    m = _metrics_from_closes(best_hist["Close"], best_hist.get("Volume"))
+    try:
+        info = best_t.get_info() or {}
+    except Exception:
+        info = {}
+    m["yahoo_symbol"] = best_sym
+    m["_closes"] = best_hist["Close"]
+    m["history_start"] = str(best_hist.index[0].date())
+    m["quote_currency"] = info.get("currency", "")
+    m["aum"] = info.get("totalAssets") or ""
+    return m

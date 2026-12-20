@@ -45,3 +45,8 @@ def test_dashboard_bands_crypto_and_holes():
     assert "aucune ligne dans la brique « Cash »" in text
     assert "bitcoin = 0 %" in text and "Redondance" in text
     assert "Cash" in d["next_flow"] or "Obligations" in d["next_flow"]
+
+
+def test_role_override():
+    assert lada.role_of("Obligations mondiales", CFG, "IE00B4613386") == "Satellite"
+    assert lada.role_of("Obligations mondiales", CFG, "IE00BG47KH54") == "Obligations d'État"

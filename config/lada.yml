@@ -12,6 +12,11 @@ roles:
   Crypto: [Crypto (bitcoin), Crypto (ethereum), Crypto (solana)]
   # Tout le reste (régions, facteurs, thématiques, obligations d'entreprise…) = Satellite.
 
+# Exceptions ligne par ligne, quand la catégorie ne dit pas le rôle réel.
+role_overrides:
+  IE00B4613386: Satellite   # SPDR EM Local Bond : dette émergente non couverte, pas une assurance déflation
+  IE00B1FZS798: Satellite   # $ Treasury 7-10 non couvert : le change domine (annexe G, règle du ch. 12)
+
 # Chapitres 47-49 et 54 — cibles et bornes, en % du portefeuille financier.
 targets:
   Actions: {min: 20, target: 25, max: 30}

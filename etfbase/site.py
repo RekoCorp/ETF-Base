@@ -41,7 +41,7 @@ def build_rows():
         for k in NUM:
             v = row.get(k, "")
             row[k] = float(v) if v not in ("", None) else None
-        row["role"] = lada.role_of(r["category"], LCFG)
+        row["role"] = lada.role_of(r["category"], LCFG, r["isin"])
         p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"
         row["ch69_ok"] = n > 0 and p == n

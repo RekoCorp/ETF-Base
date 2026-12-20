@@ -12,7 +12,9 @@ def load_cfg():
     return yaml.safe_load((CONFIG / "lada.yml").read_text(encoding="utf-8"))
 
 
-def role_of(category, cfg):
+def role_of(category, cfg, isin=None):
+    if isin and isin in (cfg.get("role_overrides") or {}):
+        return cfg["role_overrides"][isin]
     for role, cats in cfg["roles"].items():
         if category in cats:
             return role
@@ -43,11 +45,11 @@ def support_checks(row, metric, cfg, today=None):
         if years >= s["min_age_years"]:
             passed += 1
         else:
-            fails.append(f"historique {years:.1f} an(s) < {s['min_age_years']} ans")
+            fails.append(f"historique de cours {years:.1f} an(s) < {s['min_age_years']} ans")
     else:
         unknown.append("ancienneté")
 
-    if role_of(row["category"], cfg) in s["core_roles"]:
+    if role_of(row["category"], cfg, row.get("isin")) in s["core_roles"]:
         evaluated += 1
         if float(row["ter"]) < s["max_ter_core"]:
             passed += 1
