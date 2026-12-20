@@ -38,3 +38,8 @@ def test_crypto_and_etn_never_enter():
     assert ok("GB00BLD4ZL17", "Xtrackers Galaxy Physical Bitcoin ETC", "Satellite", "ETC") == ["crypto exclue"]
     assert ok("DE000A3GXNV0", "VanEck Bitcoin ETN A", "Satellite") == ["crypto exclue"]
     assert ok("XS0000000000", "Some Commodity ETN", "Cyclique") == ["ETN : ni ETF ni ETC"]
+
+
+def test_futures_etc_excluded_and_manual_replication():
+    assert ok("DE000ETC0811", "SG ETC Gas Oil Future", "Cyclique") == ["ETC non adossé à du physique (contrats à terme ou swap)"]
+    assert criteria.replication(dict(name="Invesco Energy S&P US Select Sector", replication_manual="synthétique")).startswith("Synthétique")

@@ -140,6 +140,7 @@ def build_rows():
     crit = criteria.load()
     for row in rows:
         row["distribution_manual"] = row.get("distribution", "")
+        row["replication_manual"] = row.get("replication", "") if row.get("source") == "base" else ""
         acc = criteria.distribution(row)
         row["distribution"] = "Capitalisant" if acc else ("Distribuant" if acc is False else "À vérifier")
         row["hedging"] = criteria.hedging(row.get("name"))

@@ -33,8 +33,11 @@ EUROPEAN = ("Actions Europe", "Actions France", "Actions Scandinavie", "Cash EUR
 def replication(row):
     """Synthétique si le nom le dit, ou si l'ETF est éligible au PEA sur un indice non européen
     (la loi impose alors un swap). Sinon physique, présumé : à confirmer sur la fiche émetteur."""
-    if is_synthetic(row.get("name")):
+    manual = (row.get("replication_manual") or "").lower()
+    if manual == "synthétique" or is_synthetic(row.get("name")):
         return "Synthétique (swap)"
+    if manual == "physique":
+        return "Physique"
     pea = row.get("pea") in (True, "true")
     if pea and row.get("category") not in EUROPEAN:
         return "Synthétique (PEA hors Europe)"
@@ -84,7 +87,9 @@ def check(row, role, crit):
                 reasons.append("ETC/ETP : pas un fonds UCITS")
             elif not is_physical_etc(name):
                 reasons.append("ETC non adossé à du physique (contrats à terme ou swap)")
-    if role in (crit.get("replication_physique_pour") or []) and is_synthetic(name):
+    if ("FUTURE" in up or " ETC" in up) and not is_physical_etc(name):
+        reasons.append("ETC non adossé à du physique (contrats à terme ou swap)")
+    if role in (crit.get("replication_physique_pour") or []) and (is_synthetic(name) or (row.get("replication_manual") or "").lower() == "synthétique"):
         reasons.append(f"réplication synthétique refusée pour la brique {role}")
     if crit.get("distribution") == "capitalisant" and distribution(row) is False:
         reasons.append("part distribuante")
