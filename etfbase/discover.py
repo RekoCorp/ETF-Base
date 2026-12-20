@@ -8,8 +8,9 @@ import argparse
 import datetime as dt
 import yaml
 from . import CONFIG
+from .isin import is_valid_isin
 from .model import load_curated, load_candidates, save_candidates
-from .sources import xetra, market
+from .sources import xetra, euronext, market
 
 # Produits à exclure d'office : levier, vente à découvert, couvertures quotidiennes.
 EXCLUDE = ("LEVERAGED", " LEV ", "SHORT", " 2X", " 3X", " -1X", "DAILY", "INVERSE", " BEAR", " BULL")
@@ -35,26 +36,48 @@ def main():
     known = {r["isin"] for r in load_curated()}
     previous = {r["isin"]: r for r in load_candidates()}
     today = dt.date.today().isoformat()
+    # Plusieurs sources, fusionnées par ISIN : un ETF vu sur Xetra ET sur Euronext = une seule ligne.
+    universe, problems = {}, []
+    for label, loader, suffixes in (
+        ("Xetra", lambda: xetra.load_etps(settings["xetra"]), (".DE", ".F")),
+        ("Euronext", euronext.load_etfs, (".PA", ".AS")),
+    ):
+        try:
+            listed = loader()
+        except Exception as e:
+            problems.append(f"{label} indisponible : {e}")
+            continue
+        for isin, x in listed.items():
+            u = universe.setdefault(isin, {"name": x["name"], "symbols": [], "sources": []})
+            u["sources"].append(label)
+            if x.get("mnemonic"):
+                u["symbols"] += [x["mnemonic"] + sfx for sfx in suffixes]
+        print(f"{label} : {len(listed)} ETF/ETP")
+    if not universe:
+        raise SystemExit("Aucune source disponible : candidats inchangés. " + " | ".join(problems))
+
     out = []
-    for isin, x in xetra.load_etps(settings["xetra"]).items():
-        if isin in known:
+    for isin, x in universe.items():
+        if isin in known or not is_valid_isin(isin):
             continue
         if any(w in f" {x['name'].upper()} " for w in EXCLUDE):
             continue
-        cat = match_category(x["name"], cats)  # classé sur le nom Xetra, renommé ensuite
+        cat = match_category(x["name"], cats)
         if not cat:
             continue
         found_on = previous.get(isin, {}).get("found_on", today)
-        row = dict(isin=isin, name=x["name"], mnemonic=x["mnemonic"],
-                   suggested_category=cat, found_on=found_on)
-        if not args.no_market and x["mnemonic"]:
-            mk = market.fetch([x["mnemonic"] + s for s in (".DE", ".F", "")], settings["market"]["history_period"])
+        row = dict(isin=isin, name=x["name"], mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else ""),
+                   suggested_category=cat, found_on=found_on, sources="+".join(x["sources"]))
+        if not args.no_market and x["symbols"]:
+            mk = market.fetch(list(dict.fromkeys(x["symbols"])), settings["market"]["history_period"])
             mk.pop("_closes", None)
             row.update({k: mk.get(k, "") for k in ENRICH})
             row["ter"] = mk.get("ter_yahoo", "")
             if mk.get("long_name"):
-                row["name"] = mk["long_name"]   # nom complet Yahoo plutôt que l'abréviation Xetra
+                row["name"] = mk["long_name"]   # nom complet Yahoo plutôt que l'abréviation de la bourse
         out.append(row)
+    for p in problems:
+        print("INCIDENT", p)
     save_candidates(out)
     fresh = [c for c in out if c["found_on"] == today and c["isin"] not in previous]
     print(f"{len(out)} candidats, dont {len(fresh)} nouveaux aujourd'hui")

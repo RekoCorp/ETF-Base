@@ -89,7 +89,7 @@ def build_rows():
         if c["isin"] in known or not c.get("suggested_category"):
             continue
         row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1y", "perf_3y_ann",
-                                          "vol_1y", "max_drawdown_5y", "yahoo_symbol")}
+                                          "vol_1y", "max_drawdown_5y", "yahoo_symbol", "found_on")}
         issuer = guess_issuer(c["name"])
         row.update(category=c["suggested_category"], ticker=c.get("mnemonic", ""), issuer=issuer,
                    asset_type="ETF", fund_currency="", region="", ter=c.get("ter", ""), status="active",
@@ -105,6 +105,15 @@ def build_rows():
             v = row.get(k, "")
             row[k] = float(v) if v not in ("", None) else None
         rows.append(row)
+    # Anti-doublon : une seule ligne par fonds ; les autres parts sont listées sur la ligne gardée.
+    from .dedupe import dedupe, is_accumulating
+    rows, others = dedupe(rows)
+    for row in rows:
+        row["other_classes"] = others.get(row["isin"], [])
+        acc = is_accumulating(row.get("name"))
+        row["distribution"] = "Capitalisant" if acc else ("Distribuant" if acc is False else "")
+        found = row.get("found_on")
+        row["is_new"] = bool(found) and (dt.date.today() - dt.date.fromisoformat(found)).days <= 30
     # Badges de sélection
     for s in build_selection():
         for row in rows:

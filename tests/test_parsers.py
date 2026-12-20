@@ -52,3 +52,12 @@ def test_category_and_keywords():
     assert match_category("I.EB.R.GO.GE.0-1Y UE EOD", cats) == "Cash EUR"
     assert match_category("iShares $ Treasury Bond 0-1yr", cats) == "Cash USD"
     assert match_category("Xtrackers II USD Overnight Rate Swap", cats) == "Cash USD"
+
+
+def test_euronext_parse():
+    from etfbase.sources import euronext
+    text = ('"European ETFs"\n"20 Dec 2026"\n"Name";"ISIN";"Symbol";"Market";"Currency"\n'
+            '"AMUNDI PEA MSCI WORLD";"FR001400U5Q4";"DCAM";"Euronext Paris";"EUR"\n'
+            '"BAD";"XX";"B";"Euronext Paris";"EUR"\n')
+    out = euronext.parse(text)
+    assert list(out) == ["FR001400U5Q4"] and out["FR001400U5Q4"]["mnemonic"] == "DCAM"

@@ -67,7 +67,10 @@ def build_pool(today=None):
                          aum=_f(c.get("aum")), age=_age_years(c, today), perf_3y_ann=_f(c.get("perf_3y_ann")),
                          perf_1y=_f(c.get("perf_1y")), vol_1y=_f(c.get("vol_1y")),
                          max_drawdown_5y=_f(c.get("max_drawdown_5y")), auto_status="", source="auto (Xetra)"))
-    return pool
+    # Anti-doublon : une seule part par fonds (sinon Acc et Dist se disputeraient la 1re place).
+    from .dedupe import dedupe
+    kept, _ = dedupe(pool)
+    return kept
 
 
 def exclusion(p, cfg):
