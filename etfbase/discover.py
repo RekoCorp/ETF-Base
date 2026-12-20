@@ -40,6 +40,9 @@ def match_category(name, categories, regional=()):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-market", action="store_true", help="ne pas enrichir les candidats via Yahoo")
+    ap.add_argument("--new-only", action="store_true",
+                    help="passage quotidien : n'interroger Yahoo que pour les ETF jamais vus ; "
+                         "les autres gardent leurs données de la dernière mise à jour complète")
     args = ap.parse_args()
     settings = yaml.safe_load((CONFIG / "settings.yml").read_text(encoding="utf-8"))
     cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
@@ -79,6 +82,13 @@ def main():
         found_on = previous.get(isin, {}).get("found_on", today)
         row = dict(isin=isin, name=x["name"], mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else ""),
                    suggested_category=cat, found_on=found_on, sources="+".join(x["sources"]))
+        old = previous.get(isin)
+        if args.new_only and old:
+            # Déjà connu : on garde ses données (nom complet, perf, encours) sans rappeler Yahoo.
+            row.update({k: v for k, v in old.items() if k not in ("suggested_category", "sources") and v != ""})
+            row["suggested_category"] = cat
+            out.append(row)
+            continue
         if not args.no_market and x["symbols"]:
             mk = market.fetch(list(dict.fromkeys(x["symbols"])), settings["market"]["history_period"])
             mk.pop("_closes", None)
@@ -91,7 +101,16 @@ def main():
         print("INCIDENT", p)
     save_candidates(out)
     fresh = [c for c in out if c["found_on"] == today and c["isin"] not in previous]
-    print(f"{len(out)} candidats, dont {len(fresh)} nouveaux aujourd'hui")
+    gone = [c for i, c in previous.items() if i not in {o["isin"] for o in out}]
+    print(f"{len(out)} candidats, dont {len(fresh)} nouveaux aujourd'hui et {len(gone)} disparus de la cote")
+    from . import REPORTS
+    REPORTS.mkdir(exist_ok=True)
+    lines = [f"# Découverte du {today}", "", f"{len(out)} ETF découverts suivis.", ""]
+    if fresh:
+        lines += ["## Nouveaux ETF", ""] + [f"- `{c['isin']}` {c['name']} → {c['suggested_category']}" for c in fresh] + [""]
+    if gone:
+        lines += ["## Retirés (plus cotés sur Xetra)", ""] + [f"- `{c['isin']}` {c['name']}" for c in gone] + [""]
+    (REPORTS / "discovery.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":

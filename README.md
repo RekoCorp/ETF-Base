@@ -16,8 +16,11 @@ pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous 
 | `config/lada.yml` | Toi (par amendement) | Règles de LA LADA : rôles, cibles et bornes, bandes de rebalancement, critères de support |
 | `config/portfolio.yml` | Toi, chaque trimestre | Tes positions réelles : tableau de bord, corrélation, redondance |
 
-Le robot ne modifie jamais ta base et ne supprime jamais rien : chaque lundi (et à chaque changement
-de la base), il recalcule métriques, sélection et ETF découverts, puis publie directement le site.
+Le robot ne modifie jamais ta base. Il tourne tout seul chez GitHub (aucun serveur nécessaire) :
+- **chaque jour** (05:47 UTC, sauf le lundi) : il relit la liste Xetra, ajoute les **nouveaux ETF** avec
+  leurs données et retire ceux qui ne sont plus cotés, puis republie le site ;
+- **chaque lundi** (05:17 UTC) et à chaque changement de la base : **mise à jour complète** des cours,
+  performances et encours de tous les ETF, puis nouvelle sélection.
 Chaque version reste dans l'historique git : un retour arrière est toujours possible.
 
 ## Critères permanents (filtre d'entrée)
