@@ -14,7 +14,10 @@ UA = {"User-Agent": "ETF-Base (projet open source, usage personnel)"}
 
 def parse(text):
     lines = [l for l in text.splitlines() if l.strip()]
-    start = next(i for i, l in enumerate(lines) if "ISIN" in l.upper())
+    start = next((i for i, l in enumerate(lines) if "ISIN" in l.upper()), None)
+    if start is None:
+        raise RuntimeError("export sans ligne de données (Euronext exige une session de navigateur) : "
+                           "les ETF cotés seulement à Paris ne sont pas découverts automatiquement")
     sample = lines[start]
     delim = ";" if sample.count(";") >= sample.count(",") else ","
     reader = csv.DictReader(io.StringIO("\n".join(lines[start:])), delimiter=delim)

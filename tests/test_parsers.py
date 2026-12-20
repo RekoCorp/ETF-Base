@@ -61,3 +61,10 @@ def test_euronext_parse():
             '"BAD";"XX";"B";"Euronext Paris";"EUR"\n')
     out = euronext.parse(text)
     assert list(out) == ["FR001400U5Q4"] and out["FR001400U5Q4"]["mnemonic"] == "DCAM"
+
+
+def test_euronext_empty_export_is_a_clear_error():
+    import pytest
+    from etfbase.sources import euronext
+    with pytest.raises(RuntimeError, match="session de navigateur"):
+        euronext.parse('"European "\n"20 Dec 2026"\n"All datapoints provided as of end of last active trading day."\n')
