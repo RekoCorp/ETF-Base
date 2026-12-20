@@ -1,6 +1,6 @@
 # Sélection automatique
 
-53 gagnants (11 PEA, 42 compte-titres), 217 ETF éliminés par les filtres du ch. 69.
+53 gagnants (11 PEA, 42 compte-titres), 222 ETF éliminés par les filtres du ch. 69.
 # Mise à jour du 2026-12-20
 
 117 ETF suivis.
