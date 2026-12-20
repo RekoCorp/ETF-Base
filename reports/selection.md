@@ -4,20 +4,10 @@
 
 ## Changements de n° 1 depuis la dernière fois
 
-- **Actions Chine (CTO)** : iShares MSCI China UCITS ETF USD Acc → **Amundi MSCI Emerging Ex China Swap UCITS ETF Acc** (diversifié sur tous les secteurs · encours 4 249 M)
-- **Actions Japon (CTO)** : iShares Nikkei 225 UCITS ETF (DE) → **NEXT FUNDS TOPIX Exchange Traded Fund** (diversifié sur tous les secteurs · encours 32 966 848 M)
-- **Actions USA (CTO)** : Vanguard S&P 500 UCITS ETF → **Vanguard S&P 500 Index ETF** (diversifié sur tous les secteurs · encours 36 518 M)
-- **Cash EUR (CTO)** : iShares € Germany Govt Bond 0-1yr UCITS ETF (DE) → **Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C** (encours 25 412 M)
-- **Dividendes (CTO)** : Amundi MSCI Europe High Dividend Factor UCITS ETF → **BMO Global High Dividend Cover ETFS** (secteur diversifié mondialement · encours inconnu)
-- **Immobilier (CTO)** : Amundi FTSE EPRA NAREIT Global UCITS ETF Acc → **Amundi FTSE EPRA/NAREIT Global II UCITS ETF D** (secteur diversifié mondialement · encours 67 M)
-- **Obligations Europe (CTO)** : Amundi Prime Euro Govies UCITS ETF DR (C) → **Amundi Euro Government Tilted Green Bond UCITS ETF Acc** (encours 3 777 M)
-- **Obligations USA (CTO)** : Deka US Treasury 7-10 UCITS ETF → **iShares 25+ Year US Treasury Bond Long Duration ETF** (encours 5 040 M)
-- **Obligations entreprises USA (CTO)** : Vanguard USD Corporate 1-3 year Bond UCITS ETF → **iShares USD High Yield Corporate Bond ETF** (encours 1 889 M)
-- **Obligations mondiales (CTO)** : Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Acc → **BNP PARIBAS EASY - Global Aggregate Bond SRI Fossil Free UCITS ETF CAPITALISATION** (encours 58 M)
-- **Obligations souveraines Japon (CTO)** : iShares Japan Government Bond UCITS ETF → **iShares Core Japan Government Bond ETF** (encours 63 426 M)
-- **Obligations souveraines indiennes (CTO)** : L&G India INR Government Bond UCITS ETF USD Accumulating → **L&G INDIA INR GOVERNMENT BOND UCITS ETF** (encours 537 M)
-- **Robotique & automatisation (CTO)** : Global X Robotics & Artificial Intelligence UCITS ETF → **Global X Japan Robotics & AI ETF** (secteur diversifié mondialement · encours 8 474 M)
-- **Semi-conducteurs & IA (CTO)** : VanEck Semiconductor UCITS ETF → **Global X Japan Semiconductor ETF** (secteur diversifié mondialement · encours 74 052 M)
-- **Yen (CTO)** : nouvelle sélection **iShares S&P 500 JPY Hedged ETF**
-- **Énergies renouvelables (CTO)** : Invesco Markets II plc - Invesco Global Clean Energy UCITS ETF Acc → **Invesco Global Clean Energy UC ETFS** (secteur diversifié mondialement · encours 88 M)
-- **Dividendes (PEA)** : nouvelle sélection **Franklin European Dividend UCITS ETF**
+- **Actions Amérique Latine (CTO)** : Amundi PEA MSCI Emerging Latin America Selection UCITS ETF → **iShares MSCI EM Latin America UCITS ETF USD (Acc)** (diversifié sur tous les secteurs · encours 1 716 M)
+- **Actions USA (CTO)** : Vanguard S&P 500 Index ETF → **Vanguard S&P 500 UCITS ETF USD Accumulation** (diversifié sur tous les secteurs · encours 82 430 M)
+- **Dividendes (CTO)** : BMO Global High Dividend Cover ETFS → **Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation** (secteur diversifié mondialement · encours 14 391 M)
+- **Immobilier (CTO)** : Amundi FTSE EPRA/NAREIT Global II UCITS ETF D → **State Street SPDR Dow Jones Global Real Estate UCITS ETF USD Cap** (secteur diversifié mondialement · encours 407 M)
+- **Spatial (CTO)** : VanEck Space Innovators UCITS ETF → **iShares Global Aerospace & Defence UCITS ETF USD (Acc)** (secteur diversifié mondialement · encours 1 547 M)
+- **Énergies renouvelables (CTO)** : Invesco Global Clean Energy UC ETFS → **iShares Global Clean Energy Transition UCITS ETF USD (Acc)** (secteur diversifié mondialement · encours 2 735 M)
+- **Immobilier (PEA)** : Amundi PEA Immobilier Europe UCITS ETF → **iShares European Property Yield UCITS ETF EUR (Acc)** (zone non précisée dans le nom (à vérifier) · encours 949 M)
