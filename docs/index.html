@@ -76,10 +76,9 @@
 <header>
   <h1>ETF-Base <button class="install" id="install">Installer l'application</button></h1>
   <div class="sub" id="gen">Chargement…</div>
+  <div class="sub" id="regime"></div>
   <div class="offline" id="offline">Hors ligne : affichage de la dernière version enregistrée.</div>
 </header>
-<div class="panels" id="panels"></div>
-<div id="selwrap"></div>
 
 <div class="filters" id="filters">
   <label class="f" style="grid-column:1/-1">Recherche<input type="search" id="q" placeholder="Nom, ISIN, ticker, émetteur…"></label>
@@ -167,7 +166,10 @@ function render() {
     let x = a[sortKey], y = b[sortKey];
     if (sortKey === "picks") { x = (x || []).length ? Math.min(...x.map(p => +p.split("#")[1])) : null; y = (y || []).length ? Math.min(...y.map(p => +p.split("#")[1])) : null; }
     if (x == null || x === "") return (y == null || y === "") ? 0 : 1; if (y == null || y === "") return -1;
-    if (sortKey === "category") return (x.localeCompare(y) || (a.ter ?? 99) - (b.ter ?? 99)) * sortDir;
+    if (sortKey === "category") {
+      const best = r => (r.picks || []).length ? Math.min(...r.picks.map(p => +p.split("#")[1])) : 9;
+      return (x.localeCompare(y) || best(a) - best(b) || (a.ter ?? 99) - (b.ter ?? 99)) * sortDir;
+    }
     return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * sortDir;
   });
   $("body").innerHTML = list.map(r => `<tr class="${r.status !== "active" ? "dim" : ""}">${COLS.map(c => cell(r, c[0])).join("")}</tr>`).join("");
@@ -175,54 +177,6 @@ function render() {
   document.querySelectorAll("#head th").forEach(th => { const on = th.dataset.k === sortKey; th.classList.toggle("sorted", on); th.dataset.dir = on ? (sortDir > 0 ? " ↑" : " ↓") : ""; });
   $("sort").value = sortKey + ":" + sortDir;
 }
-
-function panels(reg, db) {
-  let h = "";
-  if (reg) {
-    const s = x => `${x.state} de sa moyenne 7 ans (${x.gap_pct > 0 ? "+" : ""}${fmt(x.gap_pct, 1)} %)`;
-    h += `<div class="panel"><h2>Régime de marché · revue trimestrielle</h2>
-      <div class="big">Quadrant ${reg.quadrant} — ${esc(reg.name)}</div>
-      <div>${esc(reg.meaning)}</div>
-      <div style="margin-top:6px">Croissance (actions / pétrole) : ${s(reg.growth)}<br>Inflation (or / obligations longues) : ${s(reg.inflation)}</div>
-      <div style="margin-top:6px"><b>${esc(reg.tilt)}</b></div>
-      <div class="sub" style="font-size:12px">Au ${esc(reg.growth.as_of)}. Approximation US : S&amp;P 500, Brent, or, TLT. Sert à pondérer, jamais à supprimer une brique.</div></div>`;
-  }
-  if (db) {
-    h += `<div class="panel"><h2>Mon allocation · ${fmt(db.total_eur, 0)} €</h2><table>
-      <tr><th>Brique</th><th>Réel</th><th>Cible</th><th>Bornes</th></tr>
-      ${db.rows.map(r => `<tr><td>${esc(r.role)}</td><td class="num ${r.status !== "ok" ? "neg" : ""}">${fmt(r.pct, 1)} %</td><td class="num">${r.target} %</td><td class="num">${r.min}–${r.max} %</td></tr>`).join("")}
-      </table><div style="margin-top:6px"><b>${esc(db.next_flow)}</b></div>
-      ${db.alerts.map(a => `<div class="alert">${esc(a)}</div>`).join("") || '<div class="ok">Aucune alerte.</div>'}</div>`;
-  } else {
-    h += `<div class="panel m-hide"><h2>Mon allocation</h2><div>Renseigne <code>config/portfolio.yml</code> pour activer le tableau de bord : allocation contre cible, bandes ±5 points, plafond crypto 5 %, tests de trou et de redondance.</div></div>`;
-  }
-  $("panels").innerHTML = h;
-}
-
-
-function selection(sel) {
-  if (!sel.length) return;
-  const ROLE_ORDER = ["Actions", "Obligations d'État", "Or", "Cash", "Cyclique", "Immobilier", "Crypto", "Satellite"];
-  const cats = [...new Set(sel.map(r => r.category))].sort((a, b) => {
-    const ra = sel.find(r => r.category === a).role, rb = sel.find(r => r.category === b).role;
-    return (ROLE_ORDER.indexOf(ra) - ROLE_ORDER.indexOf(rb)) || a.localeCompare(b);
-  });
-  const pick = (cat, env) => {
-    const list = sel.filter(r => r.category === cat && r.envelope === env).sort((a, b) => a.rank - b.rank);
-    const lab = env === "PEA" ? "Meilleur pour le PEA" : "Meilleur pour le compte-titres";
-    if (!list.length) return `<td class="comment">—</td>`;
-    const w = list[0], alt = list.slice(1).map(r => `${r.rank}. ${r.name} (TER ${r.ter} %, score ${r.score})`).join("\n");
-    return `<td class="full" data-label="${lab}" title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b> ${lnk(rowsByIsin[w.isin])}</div>
-      <div class="isin">${esc(w.isin)} · TER ${esc(w.ter)} % · ${w.aum_m ? fmt(+w.aum_m, 0) + " M" : "encours ?"} · ${w.age_years ? esc(w.age_years) + " ans" : "âge ?"} · score ${esc(w.score)}</div>
-      <div class="comment" style="min-width:0">${(w.excluded_reason ? `<span class="neg">${esc(w.why)}</span>` : esc(w.why))}${list.length > 1 ? ` · ${list.length - 1} remplaçant(s)` : ""}</div></td>`;
-  };
-  $("selwrap").innerHTML = `<details open><summary><h2 style="display:inline;font-size:16px">La sélection automatique : le meilleur ETF de chaque catégorie</h2></summary>
-    <div class="sub" style="margin-bottom:8px">Filtres du ch. 69 de LA LADA (encours ≥ 100 M, ≥ 3 ans, TER &lt; 0,25 % pour les briques, or physique), puis score : frais 40, encours 25, perf nette 3 ans 15, ancienneté 10, volatilité 10. Survole (ou touche) un gagnant pour voir ses remplaçants.</div>
-    <div class="scroll"><table class="sel"><thead><tr><th>Rôle · catégorie</th><th>Meilleur pour le PEA</th><th>Meilleur pour le compte-titres</th></tr></thead>
-    <tbody>${cats.map(c => `<tr><td class="name"><span class="tag">${esc(sel.find(r => r.category === c).role)}</span> <b>${esc(c)}</b></td>${pick(c, "PEA")}${pick(c, "CTO")}</tr>`).join("")}</tbody></table></div>
-    </details>`;
-}
-
 
 // Application installable (PC et mobile) + consultation hors ligne.
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -241,8 +195,10 @@ fetch("data.json").then(r => r.json()).then(d => {
   $("gen").textContent = `${rows.length} ETF · ${winners} sélectionnés · mis à jour le ${d.generated}`;
   fill("role", rows.map(r => r.role)); fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
   fill("atype", rows.map(r => r.asset_type)); fill("region", rows.map(r => r.region));
-  panels(d.regime, d.dashboard);
-  selection(d.selection || []);
+  if (d.regime) {
+    const g = d.regime;
+    $("regime").innerHTML = `Régime de marché : <b>quadrant ${g.quadrant}, ${esc(g.name)}</b>. ${esc(g.tilt)} <span title="Ratios actions/pétrole et or/obligations longues contre leur moyenne 7 ans (LA LADA, ch. 45)">ⓘ</span>`;
+  }
   $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}">${label}</th>`).join("");
   document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
     const k = th.dataset.k; if (k === "links") return;

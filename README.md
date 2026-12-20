@@ -14,8 +14,9 @@ pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous 
 | `config/lada.yml` | Toi (par amendement) | Règles de LA LADA : rôles, cibles et bornes, bandes de rebalancement, critères de support |
 | `config/portfolio.yml` | Toi, chaque trimestre | Tes positions réelles : tableau de bord, corrélation, redondance |
 
-Le robot ne modifie jamais ta sélection et ne supprime jamais rien : chaque lundi, il ouvre une
-**Pull Request** avec les nouvelles métriques, les ETF introuvables et les candidats. Tu valides.
+Le robot ne modifie jamais ta base et ne supprime jamais rien : chaque lundi (et à chaque changement
+de la base), il recalcule métriques, sélection et ETF découverts, puis publie directement le site.
+Chaque version reste dans l'historique git : un retour arrière est toujours possible.
 
 ## Sources (toutes gratuites)
 

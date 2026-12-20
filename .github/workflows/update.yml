@@ -9,7 +9,9 @@ on:
     paths: ["data/etfs.csv", "config/**", "etfbase/**"]
 permissions:
   contents: write
-  pull-requests: write
+concurrency:
+  group: update
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -29,11 +31,15 @@ jobs:
       - run: python -m etfbase.validate
       - run: python -m etfbase.site
       # Tout passe par une Pull Request : rien n'arrive sur main sans ta relecture.
-      - run: cat reports/selection.md reports/last_update.md > reports/pr_body.md
-      - uses: peter-evans/create-pull-request@v7
-        with:
-          branch: auto/update
-          commit-message: "data: mise à jour automatique"
-          title: "Mise à jour automatique des ETF"
-          body-path: reports/pr_body.md
-          delete-branch: true
+      # Publication directe : les données arrivent sur main et le site se met à jour tout seul.
+      # L'historique git garde chaque version (retour arrière possible à tout moment).
+      - name: Publier
+        run: |
+          cat reports/selection.md reports/last_update.md > reports/pr_body.md
+          git config user.name "ETF-Base (robot)"
+          git config user.email "etf-base@users.noreply.github.com"
+          git add -A data docs reports
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "data: mise à jour automatique $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
