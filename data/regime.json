@@ -1,0 +1,22 @@
+{
+ "quadrant": 2,
+ "name": "Croissance inflationniste",
+ "meaning": "Or, matières premières et énergie favorisés ; obligations longues pénalisées.",
+ "tilt": "Or vers le haut de sa fourchette (≤ 35 %), obligations vers le bas (≥ 15 %).",
+ "growth": {
+  "state": "au-dessus",
+  "gap_pct": 24.1,
+  "as_of": "2026-12-18"
+ },
+ "inflation": {
+  "state": "au-dessus",
+  "gap_pct": 69.0,
+  "as_of": "2026-12-18"
+ },
+ "proxies": {
+  "equities": "^GSPC",
+  "oil": "BZ=F",
+  "gold": "GC=F",
+  "long_bonds": "TLT"
+ }
+}
