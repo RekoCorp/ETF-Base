@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETF-Base</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15243d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ETF-Base">
 <style>
   :root { --bg:#f7f6f2; --fg:#1d1d1b; --mute:#6b6a65; --line:#dedcd4; --acc:#1f5f4a; --bad:#a33a2a; --chip:#ebe9e1; }
   @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#ecebe6; --mute:#9a988f; --line:#2e2d2a; --acc:#6fc3a0; --bad:#e0806f; --chip:#24231f; } }
@@ -39,10 +45,37 @@
   .alert { color:var(--bad); font-size:13px; margin:2px 0; }
   .ok { color:var(--acc); }
 </style>
+<style>
+  .install { display:none; margin-left:8px; font:inherit; font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
+  .offline { display:none; color:var(--bad); font-size:12px; }
+  @media (max-width: 760px) {
+    body { font-size:15px; }
+    header { padding:16px 14px 8px; }
+    .panels { padding:0 12px 12px; grid-template-columns:1fr; }
+    .bar { padding:8px 12px 10px; gap:8px; position:static; }  /* pas de barre collante : l'écran reste aux résultats */
+    .bar input[type=search], .bar select { width:100%; min-width:0; font-size:16px; } /* 16px : pas de zoom iOS */
+    .count { margin-left:0; }
+    .wrap { padding:0 12px 28px; overflow-x:visible; }
+    table, .wrap table { min-width:0 !important; }
+    thead { display:none; }
+    tbody tr { display:block; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 10px; background:var(--chip); }
+    tbody td { display:flex; justify-content:space-between; gap:12px; border:0; padding:3px 0; text-align:right; }
+    tbody td::before { content:attr(data-label); color:var(--mute); font-size:13px; text-align:left; }
+    tbody td.name, tbody td.full { display:block; text-align:left; padding-bottom:6px; }
+    tbody td.name::before, tbody td.full::before { content:none; }
+    tbody td.full::before { content:attr(data-label); display:block; font-size:12px; margin-bottom:2px; }
+    td.comment { max-width:none; min-width:0 !important; }
+    .m-hide { display:none !important; }
+    .panel table tr { display:table-row; border:0; padding:0; margin:0; background:none; }
+    .panel table td { display:table-cell; }
+    .panel table td::before { content:none; }
+  }
+</style>
 </head>
 <body>
 <header>
-  <h1>ETF-Base</h1>
+  <h1>ETF-Base <button class="install" id="install">Installer l'application</button></h1>
+  <div class="offline" id="offline">Hors ligne : affichage de la dernière version enregistrée.</div>
   <div class="sub" id="gen">Chargement…</div>
 </header>
 <div class="panels" id="panels"></div>
@@ -53,6 +86,7 @@
   <select id="cat"><option value="">Toutes catégories</option></select>
   <label><input type="checkbox" id="pea"> PEA uniquement</label>
   <label><input type="checkbox" id="buyable" checked> Achetables UE seulement</label>
+  <select id="sort" aria-label="Trier par"></select>
   <span class="count" id="count"></span>
 </div>
 <div class="wrap"><table>
@@ -86,7 +120,7 @@ function cell(r, k) {
     case "avg_volume_3m": return `<td class="num">${fmt(r[k], 0)}</td>`;
     case "ch69": return `<td class="${r.ch69_ok ? "ok" : (r.ch69_notes ? "neg" : "")}" title="${esc(r.ch69_notes || "Tous les critères évalués sont remplis")}">${esc(r.ch69)}</td>`;
     case "role": return `<td><span class="tag">${esc(r.role)}</span></td>`;
-    case "ma7y_gap_pct": return r.role !== "Cyclique" ? `<td class="num" title="Règle de sortie réservée à la poche cyclique (ch. 68)">·</td>`
+    case "ma7y_gap_pct": return r.role !== "Cyclique" ? `<td class="num m-hide" title="Règle de sortie réservée à la poche cyclique (ch. 68)">·</td>`
       : `<td class="num ${r.ma7y_gap_pct != null && r.ma7y_gap_pct < 0 ? "neg" : ""}" title="${esc(r.ma7y_state || "")}">${r.ma7y_gap_pct == null ? esc(r.ma7y_state || "—") : fmt(r.ma7y_gap_pct)}</td>`;
     case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
     case "category": case "region": return `<td><span class="tag">${esc(r[k])}</span></td>`;
@@ -115,7 +149,7 @@ function panels(reg, db) {
       </table><div style="margin-top:6px"><b>${esc(db.next_flow)}</b></div>
       ${db.alerts.map(a => `<div class="alert">${esc(a)}</div>`).join("") || '<div class="ok">Aucune alerte.</div>'}</div>`;
   } else {
-    h += `<div class="panel"><h2>Mon allocation</h2><div>Renseigne <code>config/portfolio.yml</code> pour activer le tableau de bord : allocation contre cible, bandes ±5 points, plafond crypto 5 %, tests de trou et de redondance.</div></div>`;
+    h += `<div class="panel m-hide"><h2>Mon allocation</h2><div>Renseigne <code>config/portfolio.yml</code> pour activer le tableau de bord : allocation contre cible, bandes ±5 points, plafond crypto 5 %, tests de trou et de redondance.</div></div>`;
   }
   $("panels").innerHTML = h;
 }
@@ -129,17 +163,29 @@ function selection(sel) {
   });
   const pick = (cat, env) => {
     const list = sel.filter(r => r.category === cat && r.envelope === env).sort((a, b) => a.rank - b.rank);
-    if (!list.length) return `<td class="comment">—</td>`;
+    const lab = env === "PEA" ? "Meilleur pour le PEA" : "Meilleur pour le compte-titres";
+    if (!list.length) return `<td class="comment m-hide" data-label="${lab}">—</td>`;
     const w = list[0], alt = list.slice(1).map(r => `${r.rank}. ${r.name} (TER ${r.ter} %, score ${r.score})`).join("\n");
-    return `<td title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b></div>
+    return `<td class="full" data-label="${lab}" title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b></div>
       <div class="isin">${esc(w.isin)} · TER ${esc(w.ter)} % · ${w.aum_m ? fmt(+w.aum_m, 0) + " M" : "encours ?"} · ${w.age_years ? esc(w.age_years) + " ans" : "âge ?"} · score ${esc(w.score)}</div>
       <div class="comment" style="min-width:0">${(w.excluded_reason ? `<span class="neg">${esc(w.why)}</span>` : esc(w.why))}${list.length > 1 ? ` · ${list.length - 1} remplaçant(s)` : ""}</div></td>`;
   };
   $("selwrap").innerHTML = `<h2 style="font-size:16px;margin:8px 0">La sélection automatique — le meilleur ETF de chaque catégorie</h2>
-    <div class="sub" style="margin-bottom:8px">Filtres du ch. 69 de LA LADA (encours ≥ 100 M, ≥ 3 ans, TER &lt; 0,25 % pour les briques, or physique), puis score : frais 40, encours 25, perf nette 3 ans 15, ancienneté 10, volatilité 10. Survole un gagnant pour voir ses remplaçants.</div>
-    <table style="min-width:900px"><thead><tr><th>Rôle</th><th>Catégorie</th><th>Meilleur pour le PEA</th><th>Meilleur pour le compte-titres</th></tr></thead>
-    <tbody>${cats.map(c => `<tr><td><span class="tag">${esc(sel.find(r => r.category === c).role)}</span></td><td>${esc(c)}</td>${pick(c, "PEA")}${pick(c, "CTO")}</tr>`).join("")}</tbody></table>
+    <div class="sub" style="margin-bottom:8px">Filtres du ch. 69 de LA LADA (encours ≥ 100 M, ≥ 3 ans, TER &lt; 0,25 % pour les briques, or physique), puis score : frais 40, encours 25, perf nette 3 ans 15, ancienneté 10, volatilité 10. Survole (ou touche) un gagnant pour voir ses remplaçants.</div>
+    <table style="min-width:900px"><thead><tr><th>Rôle · catégorie</th><th class="m-hide">Catégorie</th><th>Meilleur pour le PEA</th><th>Meilleur pour le compte-titres</th></tr></thead>
+    <tbody>${cats.map(c => `<tr><td class="name"><span class="tag">${esc(sel.find(r => r.category === c).role)}</span> <b>${esc(c)}</b></td><td class="m-hide">${esc(c)}</td>${pick(c, "PEA")}${pick(c, "CTO")}</tr>`).join("")}</tbody></table>
     <h2 style="font-size:16px;margin:22px 0 4px">Toute la base</h2>`;
+}
+
+// Sur mobile : chaque cellule porte son intitulé ; les colonnes secondaires sont masquées.
+const MOBILE_HIDE = new Set(["region", "pea", "perf_5y_ann", "corr_portfolio_1y", "avg_volume_3m"]);
+function label(td, [k, name]) {
+  const cls = [MOBILE_HIDE.has(k) ? "m-hide" : "", k === "comment" ? "full" : ""].join(" ").trim();
+  const end = td.indexOf(">");                       // on ne touche qu'à la balise <td …> d'ouverture
+  let open = td.slice(0, end);
+  const rest = td.slice(end);
+  open = /\sclass="/.test(open) ? open.replace(/\sclass="/, ` class="${cls} `) : open + (cls ? ` class="${cls}"` : "");
+  return open + ` data-label="${name}"` + rest;
 }
 
 function render() {
@@ -155,10 +201,19 @@ function render() {
     if (sortKey === "category") return (x.localeCompare(y) || (a.ter ?? 99) - (b.ter ?? 99)) * sortDir;
     return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * sortDir;
   });
-  $("body").innerHTML = list.map(r => `<tr class="${r.status !== "active" ? "dim" : ""}">${COLS.map(c => cell(r, c[0])).join("")}</tr>`).join("");
+  $("body").innerHTML = list.map(r => `<tr class="${r.status !== "active" ? "dim" : ""}">${COLS.map(c => label(cell(r, c[0]), c)).join("")}</tr>`).join("");
+  $("sort").value = sortKey + ":" + sortDir;
   $("count").textContent = `${list.length} / ${rows.length} ETF`;
   document.querySelectorAll("th").forEach(th => th.classList.toggle("sorted", th.dataset.k === sortKey));
 }
+
+// Application installable (PC et mobile) + consultation hors ligne.
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install").style.display = "inline-block"; });
+$("install").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install").style.display = "none"; };
+const showOffline = () => $("offline").style.display = navigator.onLine ? "none" : "block";
+window.addEventListener("online", showOffline); window.addEventListener("offline", showOffline); showOffline();
 
 fetch("data.json").then(r => r.json()).then(d => {
   rows = d.rows;
@@ -173,6 +228,10 @@ fetch("data.json").then(r => r.json()).then(d => {
     if (k === "ter" && sortKey !== k) sortDir = 1;
     sortKey = k; render();
   });
+  $("sort").innerHTML = COLS.filter(c => c[0] !== "comment").flatMap(([k, l, num]) => num
+      ? [`<option value="${k}:-1">${l} ↓</option>`, `<option value="${k}:1">${l} ↑</option>`]
+      : [`<option value="${k}:1">${l} A→Z</option>`]).join("");
+  $("sort").addEventListener("input", e => { const [k, d] = e.target.value.split(":"); sortKey = k; sortDir = +d; render(); });
   ["q","role","cat","pea","buyable"].forEach(id => $(id).addEventListener("input", render));
   render();
 });

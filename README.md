@@ -57,3 +57,11 @@ Copier une ligne de `data/candidates.csv` (ou en écrire une) dans `data/etfs.cs
 catégorie, PEA, TER, commentaire. `python -m etfbase.validate` doit afficher 0 erreur.
 
 > Ceci est un outil d'information personnel, pas un conseil en investissement.
+
+## Sur PC et sur mobile
+
+Le site s'adapte à l'écran (cartes sur téléphone) et s'installe comme une application :
+- **Android / Chrome / Edge (PC)** : bouton « Installer l'application » en haut de la page.
+- **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
+
+La dernière version consultée reste lisible hors ligne.

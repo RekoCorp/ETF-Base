@@ -78,6 +78,9 @@ def main():
     (DOCS / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     html = (ROOT / "etfbase" / "template.html").read_text(encoding="utf-8")
     (DOCS / "index.html").write_text(html, encoding="utf-8")
+    import shutil
+    for f in (ROOT / "etfbase" / "static").iterdir():   # manifeste, service worker, icônes
+        shutil.copy(f, DOCS / f.name)
     print(f"docs/ généré : {len(payload['rows'])} lignes")
 
 
