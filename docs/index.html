@@ -31,6 +31,13 @@
   .warn { color:var(--bad); font-size:12px; }
   .comment { color:var(--mute); font-size:13px; min-width:340px; max-width:460px; }
   tr.dim td { opacity:.55; }
+  .panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; padding:0 28px 14px; }
+  .panel { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--chip); }
+  .panel h2 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mute); }
+  .panel .big { font-size:18px; font-weight:600; margin-bottom:6px; }
+  .panel table { min-width:0; font-size:13px; } .panel td, .panel th { padding:4px 6px; }
+  .alert { color:var(--bad); font-size:13px; margin:2px 0; }
+  .ok { color:var(--acc); }
 </style>
 </head>
 <body>
@@ -38,8 +45,10 @@
   <h1>ETF-Base</h1>
   <div class="sub" id="gen">Chargement…</div>
 </header>
+<div class="panels" id="panels"></div>
 <div class="bar">
   <input type="search" id="q" placeholder="Nom, ISIN, ticker, émetteur…">
+  <select id="role"><option value="">Tous rôles (ch. 49)</option></select>
   <select id="cat"><option value="">Toutes catégories</option></select>
   <label><input type="checkbox" id="pea"> PEA uniquement</label>
   <label><input type="checkbox" id="buyable" checked> Achetables UE seulement</label>
@@ -51,9 +60,9 @@
 </table></div>
 <script>
 const COLS = [
-  ["name","ETF"],["category","Catégorie"],["region","Zone"],["ter","TER %",1],["pea","PEA"],
+  ["name","ETF"],["role","Rôle"],["category","Catégorie"],["region","Zone"],["ter","TER %",1],["ch69","Ch. 69"],["pea","PEA"],
   ["perf_1y","Perf 1 an %",1],["perf_3y_ann","Perf 3 ans/an %",1],["perf_5y_ann","Perf 5 ans/an %",1],
-  ["vol_1y","Vol. 1 an %",1],["max_drawdown_5y","Drawdown max 5 ans %",1],["corr_world_1y","Corrél. monde 1 an",1],["corr_portfolio_1y","Corrél. mon portefeuille",1],["avg_volume_3m","Volume moy. 3 mois",1],
+  ["vol_1y","Vol. 1 an %",1],["max_drawdown_5y","Drawdown max 5 ans %",1],["ma7y_gap_pct","Écart MM 7 ans %",1],["corr_world_1y","Corrél. monde 1 an",1],["corr_portfolio_1y","Corrél. mon portefeuille",1],["avg_volume_3m","Volume moy. 3 mois",1],
   ["comment","Commentaire"]
 ];
 let rows = [], sortKey = "category", sortDir = 1;
@@ -74,6 +83,10 @@ function cell(r, k) {
     case "corr_world_1y": return `<td class="num" title="Corrélation hebdomadaire sur 1 an avec le FTSE All-World (VWCE). Plus c'est bas, plus l'ETF diversifie.">${fmt(r[k])}</td>`;
     case "corr_portfolio_1y": return `<td class="num" title="Corrélation hebdomadaire sur 1 an avec ton portefeuille (config/portfolio.yml)">${fmt(r[k])}</td>`;
     case "avg_volume_3m": return `<td class="num">${fmt(r[k], 0)}</td>`;
+    case "ch69": return `<td class="${r.ch69_ok ? "ok" : (r.ch69_notes ? "neg" : "")}" title="${esc(r.ch69_notes || "Tous les critères évalués sont remplis")}">${esc(r.ch69)}</td>`;
+    case "role": return `<td><span class="tag">${esc(r.role)}</span></td>`;
+    case "ma7y_gap_pct": return r.role !== "Cyclique" ? `<td class="num" title="Règle de sortie réservée à la poche cyclique (ch. 68)">·</td>`
+      : `<td class="num ${r.ma7y_gap_pct != null && r.ma7y_gap_pct < 0 ? "neg" : ""}" title="${esc(r.ma7y_state || "")}">${r.ma7y_gap_pct == null ? esc(r.ma7y_state || "—") : fmt(r.ma7y_gap_pct)}</td>`;
     case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
     case "category": case "region": return `<td><span class="tag">${esc(r[k])}</span></td>`;
     default: {
@@ -83,11 +96,34 @@ function cell(r, k) {
   }
 }
 
+function panels(reg, db) {
+  let h = "";
+  if (reg) {
+    const s = x => `${x.state} de sa moyenne 7 ans (${x.gap_pct > 0 ? "+" : ""}${fmt(x.gap_pct, 1)} %)`;
+    h += `<div class="panel"><h2>Régime de marché · revue trimestrielle</h2>
+      <div class="big">Quadrant ${reg.quadrant} — ${esc(reg.name)}</div>
+      <div>${esc(reg.meaning)}</div>
+      <div style="margin-top:6px">Croissance (actions / pétrole) : ${s(reg.growth)}<br>Inflation (or / obligations longues) : ${s(reg.inflation)}</div>
+      <div style="margin-top:6px"><b>${esc(reg.tilt)}</b></div>
+      <div class="sub" style="font-size:12px">Au ${esc(reg.growth.as_of)}. Approximation US : S&amp;P 500, Brent, or, TLT. Sert à pondérer, jamais à supprimer une brique.</div></div>`;
+  }
+  if (db) {
+    h += `<div class="panel"><h2>Mon allocation · ${fmt(db.total_eur, 0)} €</h2><table>
+      <tr><th>Brique</th><th>Réel</th><th>Cible</th><th>Bornes</th></tr>
+      ${db.rows.map(r => `<tr><td>${esc(r.role)}</td><td class="num ${r.status !== "ok" ? "neg" : ""}">${fmt(r.pct, 1)} %</td><td class="num">${r.target} %</td><td class="num">${r.min}–${r.max} %</td></tr>`).join("")}
+      </table><div style="margin-top:6px"><b>${esc(db.next_flow)}</b></div>
+      ${db.alerts.map(a => `<div class="alert">${esc(a)}</div>`).join("") || '<div class="ok">Aucune alerte.</div>'}</div>`;
+  } else {
+    h += `<div class="panel"><h2>Mon allocation</h2><div>Renseigne <code>config/portfolio.yml</code> pour activer le tableau de bord : allocation contre cible, bandes ±5 points, plafond crypto 5 %, tests de trou et de redondance.</div></div>`;
+  }
+  $("panels").innerHTML = h;
+}
+
 function render() {
-  const q = $("q").value.trim().toLowerCase(), cat = $("cat").value;
+  const q = $("q").value.trim().toLowerCase(), cat = $("cat").value, role = $("role").value;
   const onlyPea = $("pea").checked, buyable = $("buyable").checked;
   let list = rows.filter(r =>
-    (!cat || r.category === cat) && (!onlyPea || r.pea) &&
+    (!cat || r.category === cat) && (!role || r.role === role) && (!onlyPea || r.pea) &&
     (!buyable || r.status === "active") &&
     (!q || [r.name, r.isin, r.ticker, r.issuer, r.comment].join(" ").toLowerCase().includes(q)));
   list.sort((a, b) => {
@@ -104,6 +140,8 @@ function render() {
 fetch("data.json").then(r => r.json()).then(d => {
   rows = d.rows;
   $("gen").textContent = `${rows.length} ETF · mis à jour le ${d.generated} · le TER en vert est le moins cher de sa catégorie`;
+  [...new Set(rows.map(r => r.role))].sort().forEach(c => $("role").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+  panels(d.regime, d.dashboard);
   [...new Set(rows.map(r => r.category))].sort().forEach(c => $("cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
   $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}">${label}</th>`).join("");
   document.querySelectorAll("th").forEach(th => th.onclick = () => {
@@ -111,7 +149,7 @@ fetch("data.json").then(r => r.json()).then(d => {
     if (k === "ter" && sortKey !== k) sortDir = 1;
     sortKey = k; render();
   });
-  ["q","cat","pea","buyable"].forEach(id => $(id).addEventListener("input", render));
+  ["q","role","cat","pea","buyable"].forEach(id => $(id).addEventListener("input", render));
   render();
 });
 </script>

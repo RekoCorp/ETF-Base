@@ -6,10 +6,28 @@ import json
 import datetime as dt
 from . import DOCS, ROOT
 from .isin import domicile
+from . import CONFIG, DATA
+import yaml
+from . import lada
 from .model import load_curated, load_metrics
 
 NUM = ["ter", "last_price", "aum", "perf_1y", "perf_3y_ann", "perf_5y_ann", "vol_1y",
-       "max_drawdown_5y", "corr_world_1y", "corr_portfolio_1y", "avg_volume_3m"]
+       "max_drawdown_5y", "ma7y_gap_pct", "corr_world_1y", "corr_portfolio_1y", "avg_volume_3m"]
+
+
+LCFG = lada.load_cfg()
+
+
+def _json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def build_dashboard():
+    pf = yaml.safe_load((CONFIG / "portfolio.yml").read_text(encoding="utf-8")) or {}
+    return lada.dashboard(pf.get("positions") or [], LCFG, _json(DATA / "portfolio_corr.json", []))
 
 
 def build_rows():
@@ -23,6 +41,11 @@ def build_rows():
         for k in NUM:
             v = row.get(k, "")
             row[k] = float(v) if v not in ("", None) else None
+        row["role"] = lada.role_of(r["category"], LCFG)
+        p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
+        row["ch69"] = f"{p}/{n}" if n else "—"
+        row["ch69_ok"] = n > 0 and p == n
+        row["ch69_notes"] = "; ".join(fails + [f"{u} inconnu(e)" for u in unknown])
         rows.append(row)
     # Meilleur TER par catégorie, parmi les ETF achetables
     best = {}
@@ -37,7 +60,9 @@ def build_rows():
 
 def main():
     DOCS.mkdir(exist_ok=True)
-    payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "rows": build_rows()}
+    payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+               "rows": build_rows(), "regime": _json(DATA / "regime.json", None),
+               "dashboard": build_dashboard()}
     (DOCS / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     html = (ROOT / "etfbase" / "template.html").read_text(encoding="utf-8")
     (DOCS / "index.html").write_text(html, encoding="utf-8")

@@ -11,6 +11,8 @@ pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous 
 | `data/metrics.csv` | Le robot | Cotations, perf 1/3/5 ans, volatilité, drawdown, corrélation au marché mondial, volume, cycle de vie |
 | `data/candidates.csv` | Le robot | Nouveaux ETF repérés sur Xetra, à trier par toi |
 | `docs/` | Le robot | Le tableau web filtrable (GitHub Pages) |
+| `config/lada.yml` | Toi (par amendement) | Règles de LA LADA : rôles, cibles et bornes, bandes de rebalancement, critères de support |
+| `config/portfolio.yml` | Toi, chaque trimestre | Tes positions réelles : tableau de bord, corrélation, redondance |
 
 Le robot ne modifie jamais ta sélection et ne supprime jamais rien : chaque lundi, il ouvre une
 **Pull Request** avec les nouvelles métriques, les ETF introuvables et les candidats. Tu valides.
