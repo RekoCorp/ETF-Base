@@ -34,6 +34,10 @@ def main():
         xet = None
         problems.append(f"Xetra indisponible : {e}")
 
+    bench = None if args.no_market else market.history(cfg["market"]["benchmark"], "2y")
+    if bench is None and not args.no_market:
+        problems.append(f"Indice de référence {cfg['market']['benchmark']} indisponible : pas de corrélation")
+
     threshold = cfg["lifecycle"]["missing_runs_before_flag"]
     new, newly_missing, recovered = {}, [], []
     for r in curated:
@@ -69,7 +73,9 @@ def main():
             candidates = [b + s for b in bases for s in cfg["market"]["yahoo_suffixes"]]
             mk = market.fetch(candidates, cfg["market"]["history_period"])
             if mk:
+                closes = mk.pop("_closes", None)
                 m.update(mk)
+                m["corr_world_1y"] = market.correlation(closes, bench)
             else:
                 problems.append(f"Pas de cours Yahoo pour {isin} {r['name']}")
         m["updated_at"] = today

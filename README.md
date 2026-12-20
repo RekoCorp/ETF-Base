@@ -8,7 +8,7 @@ pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous 
 | Fichier | Qui l'écrit | Contenu |
 |---|---|---|
 | `data/etfs.csv` | **Toi** | La sélection : ISIN, catégorie, PEA, TER, statut, commentaire |
-| `data/metrics.csv` | Le robot | Cotations, perf 1/3/5 ans, volatilité, drawdown, volume, cycle de vie |
+| `data/metrics.csv` | Le robot | Cotations, perf 1/3/5 ans, volatilité, drawdown, corrélation au marché mondial, volume, cycle de vie |
 | `data/candidates.csv` | Le robot | Nouveaux ETF repérés sur Xetra, à trier par toi |
 | `docs/` | Le robot | Le tableau web filtrable (GitHub Pages) |
 

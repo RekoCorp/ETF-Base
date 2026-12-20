@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "17 5 * * 1"   # chaque lundi 05:17 UTC
   workflow_dispatch:
+  # Quand la sélection ou le code change sur main, on rafraîchit tout de suite.
+  push:
+    branches: [main]
+    paths: ["data/etfs.csv", "config/**", "etfbase/**"]
 permissions:
   contents: write
   pull-requests: write

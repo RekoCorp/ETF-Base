@@ -25,3 +25,11 @@ def test_metrics_math():
     assert abs(m["perf_1y"] - (1.001 ** 252 - 1) * 100) < 0.01
     assert m["max_drawdown_5y"] == 0
     assert m["avg_volume_3m"] == 1000
+
+
+def test_correlation_identical_series_is_one():
+    idx = pd.date_range("2025-01-01", periods=400, freq="B")
+    import numpy as np
+    c = pd.Series(100 * np.cumprod(1 + np.random.default_rng(0).normal(0, 0.01, 400)), index=idx)
+    assert market.correlation(c, c) == 1.0
+    assert market.correlation(c, None) == ""

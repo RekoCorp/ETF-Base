@@ -33,6 +33,31 @@ def _metrics_from_closes(closes, volumes):
     }
 
 
+def correlation(closes, bench_closes, weeks=52):
+    """Corrélation des rendements hebdomadaires sur 1 an (hebdo : neutralise les décalages
+    horaires entre places de cotation)."""
+    if closes is None or bench_closes is None:
+        return ""
+    def weekly(c):
+        c = c.dropna().copy()
+        c.index = c.index.tz_localize(None) if getattr(c.index, "tz", None) else c.index
+        return c.resample("W-FRI").last().pct_change().dropna()
+    a, b = weekly(closes), weekly(bench_closes)
+    joined = a.to_frame("a").join(b.to_frame("b"), how="inner").iloc[-weeks:]
+    if len(joined) < 26:
+        return ""
+    return round(float(joined["a"].corr(joined["b"])), 2)
+
+
+def history(symbol, period):
+    import yfinance as yf
+    try:
+        h = yf.Ticker(symbol).history(period=period, auto_adjust=True)
+        return h["Close"] if not h.empty else None
+    except Exception:
+        return None
+
+
 def fetch(symbol_candidates, period):
     import yfinance as yf  # import local : la validation/les tests n'en dépendent pas
     for sym in symbol_candidates:
@@ -47,6 +72,7 @@ def fetch(symbol_candidates, period):
             except Exception:
                 info = {}
             m["yahoo_symbol"] = sym
+            m["_closes"] = hist["Close"]
             m["quote_currency"] = info.get("currency", "")
             m["aum"] = info.get("totalAssets") or ""
             return m

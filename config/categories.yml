@@ -33,6 +33,15 @@ categories:
   Obligations entreprises Monde: [GLOBAL CORP, GLB CORP, GLOBAL HIGH YIELD]
   Obligations souveraines Japon: [JAPAN GOV, JGB]
   Obligations souveraines indiennes: [INDIA GOV, INR]
+  Semi-conducteurs & IA: [SEMICONDUCTOR, SEMICOND, SEMIC, CHIP]
+  Robotique & automatisation: [ROBOTIC, ROBOT, AUTOMATION, AUTOMAT]
+  Cuivre: [COPPER]
+  Spatial: [SPACE]
+  Réseau électrique: [GRID, ELECTRIFICATION, SMART GRID]
+  Nucléaire & uranium: [URANIUM, NUCLEAR]
+  Quantique: [QUANTUM]
+  Génomique & santé: [GENOMIC, GENOME, BIOTECH]
+  Crypto (bitcoin): [BITCOIN, BTC]
 
 regions: [Monde, Monde ex USA, Marchés développés, Marchés émergents, USA, Europe, France,
           Japon, Chine, Inde, Asie, Asie Ex-Japon, Amérique Latine, Afrique, Scandinavie]
