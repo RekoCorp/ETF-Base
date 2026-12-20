@@ -11,11 +11,13 @@ import yaml
 from . import lada
 from .model import load_curated, load_metrics
 
-NUM = ["ter", "last_price", "aum", "perf_1y", "perf_3y_ann", "perf_5y_ann", "vol_1y",
+NUM = ["ter", "last_price", "aum", "aum_eur", "perf_1m", "perf_5y", "perf_10y", "perf_10y_ann", "perf_1y", "perf_3y_ann", "perf_5y_ann", "vol_1y",
        "max_drawdown_5y", "ma7y_gap_pct", "corr_world_1y", "corr_portfolio_1y", "avg_volume_3m"]
 
 
 LCFG = lada.load_cfg()
+from .select import load_rule as _load_rule
+RULE = _load_rule()
 ISSUERS = yaml.safe_load((CONFIG / "issuers.yml").read_text(encoding="utf-8")) or {}
 GUESS = [("ISHS", "iShares"), ("ISHARES", "iShares"), ("AMUNDI", "Amundi"), ("AM.", "Amundi"), ("XTR", "Xtrackers"),
          ("VANGUARD", "Vanguard"), ("VANG", "Vanguard"), ("INVESCO", "Invesco"), ("SPDR", "SPDR"), ("SSGA", "SPDR"),
@@ -58,7 +60,9 @@ def _criteria_text():
              "jamais": "parts non couvertes uniquement"}.get(c["couverture_change"], c["couverture_change"])
     return {"date": str(c.get("date", "")), "items": [
         ["Structure et domicile", structure], ["Réplication physique exigée pour", rep],
-        ["Distribution", dist], ["Couverture de change", hedge]]}
+        ["Distribution", dist], ["Couverture de change", hedge],
+        ["Type", "ETF et ETC uniquement (aucune crypto, aucun ETN), toutes devises"],
+        ["Le meilleur de chaque catégorie", "le plus diversifié (par secteur pour une région, par région pour un secteur), puis le plus gros encours ; un gagnant compte-titres et un gagnant PEA s'il existe"]]}
 
 
 def build_selection():
@@ -78,6 +82,14 @@ def build_dashboard():
     return lada.dashboard(pf.get("positions") or [], LCFG, _json(DATA / "portfolio_corr.json", []))
 
 
+from .fx import aum_eur as _aum_eur
+
+
+def m_aum(metrics, isin):
+    v = metrics.get(isin, {}).get("aum", "")
+    return float(v) if v not in ("", None) else None
+
+
 def build_rows():
     metrics = load_metrics()
     rows = []
@@ -91,6 +103,7 @@ def build_rows():
             row[k] = float(v) if v not in ("", None) else None
         row["role"] = lada.role_of(r["category"], LCFG, r["isin"])
         row["source"] = "base"
+        row["aum_eur"] = _aum_eur(m_aum(metrics, r["isin"]), r["name"], r.get("fund_currency"))
         row.update(links(r["isin"], r["issuer"]))
         p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"
@@ -102,7 +115,8 @@ def build_rows():
     for c in load_candidates():
         if c["isin"] in known or not c.get("suggested_category"):
             continue
-        row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1y", "perf_3y_ann",
+        row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
+                                          "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol", "found_on")}
         issuer = guess_issuer(c["name"])
         row.update(category=c["suggested_category"], ticker=c.get("mnemonic", ""), issuer=issuer,
@@ -110,6 +124,7 @@ def build_rows():
                    comment=f"Découvert automatiquement sur Xetra le {c.get('found_on', '')}.", source="auto",
                    domicile=domicile(c["isin"]), pea="PEA" in c["name"].upper())
         row["role"] = lada.role_of(row["category"], LCFG, c["isin"])
+        row["aum_eur"] = _aum_eur(c.get("aum"), c["name"], "")
         p, n, fails, unknown = lada.support_checks(row if row["ter"] else dict(row, ter="0"), c, LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"
         row["ch69_ok"] = n > 0 and p == n
@@ -129,6 +144,11 @@ def build_rows():
         row["distribution"] = "Capitalisant" if acc else ("Distribuant" if acc is False else "À vérifier")
         row["hedging"] = criteria.hedging(row.get("name"))
         row["gate"] = criteria.check(row, row["role"], crit)
+        if row.get("asset_type") not in ("ETF", "ETC") and "type" not in " ".join(row["gate"]):
+            row["gate"].append("type ni ETF ni ETC")
+        from .select import diversification, load_rule
+        row["diversification"] = diversification(row, RULE)[1]
+        row["replication"] = criteria.replication(row)
     passed = [r for r in rows if not r["gate"]]
     excluded = [r for r in rows if r["gate"]]
     # 2) Anti-doublon : une seule ligne par fonds ; les autres parts sont listées sur la ligne gardée.

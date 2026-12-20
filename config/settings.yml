@@ -22,7 +22,7 @@ xetra:
 market:
   # Suffixes Yahoo essayés dans l'ordre pour trouver une cotation.
   yahoo_suffixes: [".DE", ".PA", ".AS", ".MI", ".L", ""]
-  history_period: 5y
+  history_period: max   # tout l'historique : nécessaire pour la perf 10 ans
   # Référence pour la corrélation : FTSE All-World en euros sur Xetra.
   # Plus tard : remplacer par ton propre portefeuille pondéré.
   benchmark: VWCE.DE

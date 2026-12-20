@@ -22,8 +22,18 @@ def _metrics_from_closes(closes, volumes):
     rets = c.pct_change().dropna()
     vol = rets.iloc[-252:].std() * math.sqrt(252) * 100 if len(rets) >= 60 else float("nan")
     dd = (c / c.cummax() - 1).min() * 100
+    def cum(days):
+        """Performance cumulée sur `days` séances (dividendes réinvestis : cours ajustés)."""
+        if len(c) <= days:
+            return ""
+        return round((last / float(c.iloc[-days - 1]) - 1) * 100, 2)
+
     return {
         "last_price": round(last, 4),
+        "perf_1m": cum(21),
+        "perf_5y": cum(1260),
+        "perf_10y": cum(2520),
+        "perf_10y_ann": ann(10),
         "perf_1y": ann(1),
         "perf_3y_ann": ann(3),
         "perf_5y_ann": ann(5),
@@ -79,7 +89,7 @@ def history(symbol, period):
         return None
 
 
-def fetch(symbol_candidates, period, enough_rows=1200):
+def fetch(symbol_candidates, period, enough_rows=2520):
     """Essaie chaque cotation et garde celle dont l'historique est le plus long : la première
     trouvée est souvent une cotation récente (ex. un listing Paris ouvert il y a un an),
     ce qui fausse la perf longue et le critère d'ancienneté (ch. 69)."""

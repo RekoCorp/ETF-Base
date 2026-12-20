@@ -1,0 +1,26 @@
+# Règle du « meilleur » de chaque catégorie (décidée le 20/12/2026).
+# 1. Le plus DIVERSIFIÉ d'abord :
+#    - catégorie régionale (un pays ou une zone) → diversifié par SECTEUR : on écarte les ETF
+#      concentrés sur un secteur, un thème ou un facteur ;
+#    - catégorie sectorielle ou thématique → diversifié par RÉGION : monde > plusieurs pays > un pays.
+# 2. Puis le PLUS GROS FONDS (encours).
+# Un gagnant pour le compte-titres, et un pour le PEA quand un ETF éligible existe.
+regional: [Actions Monde, Actions Monde Ex USA, Actions USA, Actions Europe, Actions France, Actions Japon,
+           Actions Chine, Actions Inde, Actions Asie Ex-Japon, Actions Amérique Latine, Actions Afrique,
+           Actions Scandinavie, Actions Pays libres]
+sector: [Actions Énergie, Semi-conducteurs & IA, Robotique & automatisation, Spatial, Réseau électrique,
+         Nucléaire & uranium, Quantique, Génomique & santé, Métaux Industriels, Cuivre, Agriculture,
+         Immobilier, Dividendes]
+# Mots qui signalent une concentration sectorielle, thématique ou factorielle dans un ETF « régional ».
+concentrated_words: [ENERGY, FINANCIAL, FINANCIALS, BANKS, HEALTH, HEALTHCARE, TECH, TECHNOLOGY,
+                     INFORMATION TECHNOLOGY, IT, UTILITIES, CONSUMER, INDUSTRIALS, MATERIALS, REAL ESTATE,
+                     COMMUNICATION, SEMICONDUCTOR, MOMENTUM, QUALITY, VALUE, MINIMUM VOLATILITY, MIN VOL,
+                     DIVIDEND, HIGH DIVIDEND, SMALL CAP, MID CAP, CLEAN ENERGY, WATER, ESG LEADERS,
+                     CLIMATE, PAB, CTB, SRI, SCREENED, SCORED, EQUAL WEIGHT, BUYBACK, GROWTH]
+world_words: [WORLD, WLD, GLOBAL, GLB, ACWI, ALL-WORLD, ALL WORLD, INTERNATIONAL]
+single_country_words: [USA, US, S&P 500, S&P, NASDAQ, DOW JONES, RUSSELL, JAPAN, NIKKEI, TOPIX, CHINA, INDIA,
+                       UK, FTSE 100, GERMANY, DAX, FRANCE, CAC, ITALY, SPAIN, SWITZERLAND, KOREA, TAIWAN, BRAZIL]
+# Zone renseignée dans ta base → niveau de diversification géographique.
+region_levels: {Monde: 2, Monde ex USA: 2, Marchés développés: 2, Marchés émergents: 2, Europe: 1, Asie: 1,
+                Asie Ex-Japon: 1, Amérique Latine: 1, Afrique: 1, Scandinavie: 1}
+multi_region_words: [EUROPE, EURO, EMERGING, EM , ASIA, PACIFIC, DEVELOPED, AMERICAS, LATIN, NORDIC]

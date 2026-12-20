@@ -12,7 +12,7 @@ CURATED_FIELDS = ["isin", "name", "category", "asset_type", "issuer", "ticker", 
 
 METRIC_FIELDS = ["isin", "figi_found", "figi_name", "listings", "xetra_listed", "xetra_mnemonic",
                  "yahoo_symbol", "quote_currency", "last_price", "aum", "perf_1y", "perf_3y_ann",
-                 "perf_5y_ann", "vol_1y", "max_drawdown_5y", "corr_world_1y", "corr_portfolio_1y", "avg_volume_3m", "history_start", "ma7y_state", "ma7y_gap_pct", "first_seen",
+                 "perf_5y_ann", "perf_1m", "perf_5y", "perf_10y", "perf_10y_ann", "vol_1y", "max_drawdown_5y", "corr_world_1y", "corr_portfolio_1y", "avg_volume_3m", "history_start", "ma7y_state", "ma7y_gap_pct", "first_seen",
                  "last_seen", "missing_runs", "auto_status", "updated_at"]
 
 STATUSES = {"active", "watch", "closed", "not_eu_retail"}
@@ -52,5 +52,6 @@ def load_candidates():
 
 def save_candidates(rows):
     _write(DATA / "candidates.csv", rows, ["isin", "name", "mnemonic", "suggested_category", "found_on", "sources",
-                                          "ter", "aum", "history_start", "perf_1y", "perf_3y_ann",
+                                          "ter", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
+                                          "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol"])

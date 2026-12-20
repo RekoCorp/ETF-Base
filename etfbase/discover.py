@@ -13,10 +13,13 @@ from .model import load_curated, load_candidates, save_candidates
 from .sources import xetra, euronext, market
 
 # Produits à exclure d'office : levier, vente à découvert, couvertures quotidiennes.
-EXCLUDE = ("LEVERAGED", " LEV ", "SHORT", " 2X", " 3X", " -1X", "DAILY", "INVERSE", " BEAR", " BULL")
+EXCLUDE = ("LEVERAGED", " LEV ", "SHORT", " 2X", " 3X", " -1X", "DAILY", "INVERSE", " BEAR", " BULL",
+           # Ni crypto, ni ETN : la liste ne garde que des ETF et des ETC.
+           "BITCOIN", " BTC", "ETHEREUM", " ETH ", "SOLANA", "CRYPTO", " XRP", "CARDANO", "POLKADOT", " ETN")
 
 
-ENRICH = ["aum", "history_start", "perf_1y", "perf_3y_ann", "vol_1y", "max_drawdown_5y", "yahoo_symbol"]
+ENRICH = ["aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann", "perf_5y", "perf_10y", "perf_10y_ann",
+          "vol_1y", "max_drawdown_5y", "yahoo_symbol"]
 
 
 def match_category(name, categories):

@@ -9,7 +9,6 @@ roles:
   Cash: [Cash EUR, Cash USD]
   Cyclique: [Actions Énergie, Métaux Industriels, Cuivre, Agriculture]
   Immobilier: [Immobilier]
-  Crypto: [Crypto (bitcoin), Crypto (ethereum), Crypto (solana)]
   # Tout le reste (régions, facteurs, thématiques, obligations d'entreprise…) = Satellite.
 
 # Exceptions ligne par ligne, quand la catégorie ne dit pas le rôle réel.

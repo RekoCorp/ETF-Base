@@ -29,6 +29,14 @@ fixé à sa création et ne change pas avec le temps.
 | Réplication | Physique exigée pour l'or et les obligations d'État ; swap accepté pour les actions |
 | Distribution | Parts capitalisantes uniquement |
 | Couverture de change | Parts couvertes et non couvertes, signalées dans la colonne « Change » |
+| Type | ETF et ETC uniquement : aucune crypto, aucun ETN ; toutes devises |
+
+## Le meilleur de chaque catégorie (`config/selection.yml`)
+
+1. Le plus **diversifié** : un ETF régional doit couvrir tous les secteurs ; un ETF sectoriel ou
+   thématique doit couvrir le plus de régions (monde > zone > pays).
+2. Puis le **plus gros fonds** (encours converti en euros).
+3. Un gagnant **compte-titres** et un gagnant **PEA** quand un ETF éligible existe, plus deux remplaçants.
 
 Les exclus restent consultables sur le site (« Voir les exclus »), avec la raison.
 

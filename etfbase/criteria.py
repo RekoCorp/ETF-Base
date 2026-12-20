@@ -9,6 +9,10 @@ from .dedupe import is_accumulating
 from .isin import domicile
 
 
+CRYPTO_WORDS = ("BITCOIN", " BTC", "ETHEREUM", " ETH ", "SOLANA", "CRYPTO", " XRP", "CARDANO", "POLKADOT",
+                "AVALANCHE", "LITECOIN", "DOGECOIN", "CHAINLINK", "STAKING", "STAKED")
+
+
 def load():
     return yaml.safe_load((CONFIG / "criteres.yml").read_text(encoding="utf-8"))
 
@@ -21,6 +25,22 @@ def is_physical_etc(name):
 def is_synthetic(name):
     up = (name or "").upper()
     return "SWAP" in up or "SYNTHETIC" in up
+
+
+EUROPEAN = ("Actions Europe", "Actions France", "Actions Scandinavie", "Cash EUR")
+
+
+def replication(row):
+    """Synthétique si le nom le dit, ou si l'ETF est éligible au PEA sur un indice non européen
+    (la loi impose alors un swap). Sinon physique, présumé : à confirmer sur la fiche émetteur."""
+    if is_synthetic(row.get("name")):
+        return "Synthétique (swap)"
+    pea = row.get("pea") in (True, "true")
+    if pea and row.get("category") not in EUROPEAN:
+        return "Synthétique (PEA hors Europe)"
+    if row.get("asset_type") == "ETC" and is_physical_etc(row.get("name")):
+        return "Physique"
+    return "Physique (présumé)"
 
 
 def hedging(name):
@@ -46,6 +66,11 @@ def distribution(row):
 def check(row, role, crit):
     """Renvoie la liste des critères permanents non remplis (vide = l'ETF entre)."""
     reasons = []
+    up = f" {(row.get('name') or '').upper()} "
+    if any(w in up for w in CRYPTO_WORDS):
+        return ["crypto exclue"]
+    if " ETN" in up:
+        return ["ETN : ni ETF ni ETC"]
     dom = domicile(row["isin"])
     atype = row.get("asset_type", "")
     name = row.get("name", "")

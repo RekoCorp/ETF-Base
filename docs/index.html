@@ -83,7 +83,6 @@
 
 <div class="filters" id="filters">
   <label class="f" style="grid-column:1/-1">Recherche<input type="search" id="q" placeholder="Nom, ISIN, ticker, émetteur…"></label>
-  <label class="f">Rôle<select id="role"><option value="">Tous</option></select></label>
   <label class="f">Catégorie<select id="cat"><option value="">Toutes</option></select></label>
   <label class="f more">Émetteur<select id="issuer"><option value="">Tous</option></select></label>
   <label class="f more">Type<select id="atype"><option value="">Tous</option></select></label>
@@ -96,7 +95,6 @@
     <label><input type="checkbox" id="pea"> PEA</label>
     <label><input type="checkbox" id="winners"> Sélectionnés seulement</label>
     <label><input type="checkbox" id="newonly"> Nouveaux (30 jours)</label>
-    <label><input type="checkbox" id="ch69"> Critères ch. 69 remplis</label>
     <label><input type="checkbox" id="buyable" checked> Achetables UE</label>
     <label><input type="checkbox" id="excl"> Voir les exclus</label>
     <label><input type="checkbox" id="auto" checked> Inclure les ETF découverts</label>
@@ -112,13 +110,11 @@
 
 <script>
 const COLS = [
-  ["name","ETF"],["picks","Sélection"],["links","Fiches"],["role","Rôle"],["category","Catégorie"],
-  ["issuer","Émetteur"],["asset_type","Type"],["region","Zone"],["domicile","Domicile"],["fund_currency","Devise"],
-  ["pea","PEA"],["distribution","Distribution"],["hedging","Change"],["ter","Frais %",1],["aum","Encours",1],["age_years","Âge (ans)",1],["ch69","Ch. 69"],
-  ["perf_1y","Perf 1 an %",1],["perf_3y_ann","Perf 3 ans/an %",1],["perf_5y_ann","Perf 5 ans/an %",1],
-  ["vol_1y","Volat. 1 an %",1],["max_drawdown_5y","Pire baisse 5 ans %",1],["ma7y_gap_pct","Écart MM 7 ans %",1],
-  ["corr_world_1y","Corrél. monde",1],["corr_portfolio_1y","Corrél. portef.",1],["avg_volume_3m","Volume 3 mois",1],
-  ["comment","Commentaire"]
+  ["name","ETF"],["picks","Sélection"],["links","Fiches"],["category","Catégorie"],["asset_type","Type"],
+  ["issuer","Émetteur"],["region","Zone"],["pea","PEA"],["distribution","Distribution"],["replication","Réplication"],
+  ["hedging","Change"],["diversification","Diversification"],["ter","Frais %",1],["aum_eur","Encours (€)",1],["age_years","Âge (ans)",1],
+  ["perf_1m","Perf 1 mois %",1],["perf_1y","Perf 1 an %",1],["perf_5y","Perf 5 ans %",1],["perf_10y","Perf 10 ans %",1],
+  ["vol_1y","Volat. 1 an %",1],["max_drawdown_5y","Pire baisse 5 ans %",1],["comment","Commentaire"]
 ];
 let rows = [], rowsByIsin = {}, sortKey = "category", sortDir = 1;
 const $ = id => document.getElementById(id);
@@ -140,7 +136,7 @@ function cell(r, k) {
     case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
     case "links": return `<td>${lnk(r)}</td>`;
     case "ter": return `<td class="num ${r.best_ter ? "best" : ""}" title="${r.best_ter ? "Moins cher de la catégorie" : ""}">${fmt(r.ter)}</td>`;
-    case "aum": return `<td class="num">${money(r.aum)}</td>`;
+    case "aum_eur": return `<td class="num" title="Converti en euros depuis la devise du fonds">${money(r.aum_eur)}</td>`;
     case "age_years": return `<td class="num">${fmt(r.age_years, 1)}${r.age_years >= 4.9 ? "+" : ""}</td>`;
     case "pea": return `<td>${r.pea ? '<span class="tag">PEA</span>' : ""}</td>`;
     case "ch69": return `<td class="${r.ch69_ok ? "ok" : (r.ch69_notes ? "neg" : "")}" title="${esc(r.ch69_notes || "Tous les critères évalués sont remplis")}">${esc(r.ch69)}</td>`;
@@ -151,7 +147,10 @@ function cell(r, k) {
     case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
     case "hedging": return `<td class="${r.hedging.startsWith("Couvert") ? "best" : ""}">${esc(r.hedging)}</td>`;
     case "distribution": return `<td class="${r.distribution === "À vérifier" ? "neg" : ""}" title="${r.distribution === "À vérifier" ? "Politique de distribution non identifiée : vérifier sur la fiche émetteur" : ""}">${esc(r.distribution)}</td>`;
-    case "issuer": case "asset_type": case "region": case "domicile": case "fund_currency": return `<td>${esc(r[k])}</td>`;
+    case "issuer": case "asset_type": case "region": case "domicile": case "fund_currency": case "diversification": return `<td>${esc(r[k])}</td>`;
+    case "replication": return `<td class="${(r.replication || "").startsWith("Synth") ? "neg" : ""}" title="${(r.replication || "").includes("présumé") ? "Aucune mention de swap dans le nom : à confirmer sur la fiche émetteur" : ""}">${esc(r.replication)}</td>`;
+    case "perf_5y": case "perf_10y": { const v = r[k], a = r[k === "perf_5y" ? "perf_5y_ann" : "perf_10y_ann"];
+      return `<td class="num ${v != null && v < 0 ? "neg" : ""}" title="${a != null ? "Soit " + fmt(a) + " % par an" : "Historique insuffisant"}">${fmt(v)}</td>`; }
     default: { const v = r[k]; return `<td class="num ${v != null && v < 0 ? "neg" : ""}">${fmt(v)}</td>`; }
   }
 }
@@ -160,13 +159,13 @@ function render() {
   const q = $("q").value.trim().toLowerCase(), v = id => $(id).value;
   const termax = parseFloat(String(v("termax")).replace(",", ".")), aummin = +v("aummin"), agemin = +v("agemin");
   let list = rows.filter(r =>
-    (!v("cat") || r.category === v("cat")) && (!v("role") || r.role === v("role")) &&
+    (!v("cat") || r.category === v("cat")) &&
     (!v("issuer") || r.issuer === v("issuer")) && (!v("atype") || r.asset_type === v("atype")) &&
     (!v("region") || r.region === v("region")) &&
     (isNaN(termax) || (r.ter != null && r.ter <= termax)) &&
-    (!aummin || (r.aum != null && r.aum >= aummin)) && (!agemin || (r.age_years != null && r.age_years >= agemin)) &&
+    (!aummin || (r.aum_eur != null && r.aum_eur >= aummin)) && (!agemin || (r.age_years != null && r.age_years >= agemin)) &&
     (!$("pea").checked || r.pea) && (!$("newonly").checked || r.is_new) && (!$("winners").checked || (r.picks || []).length) &&
-    (!$("ch69").checked || r.ch69_ok) && (!$("buyable").checked || r.status === "active") &&
+    (!$("buyable").checked || r.status === "active") &&
     ($("auto").checked || r.source !== "auto") && ($("excl").checked ? (r.gate || []).length : !(r.gate || []).length) &&
     (!q || [r.name, r.isin, r.ticker, r.issuer, r.comment, r.category].join(" ").toLowerCase().includes(q)));
   list.sort((a, b) => {
@@ -205,8 +204,8 @@ fetch("data.json").then(r => r.json()).then(d => {
     $("crit").innerHTML = d.criteria.items.map(([k, v]) => `<li><b>${esc(k)}</b> : ${esc(v)}</li>`).join("") +
       `<li>Ces caractéristiques sont fixées à la création de l'ETF et ne changent pas avec le temps. Frais, encours et performance servent ensuite au classement.</li>`;
   }
-  fill("role", rows.map(r => r.role)); fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
-  fill("atype", rows.map(r => r.asset_type)); fill("region", rows.map(r => r.region));
+  fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
+  fill("atype", rows.filter(r => !(r.gate || []).length).map(r => r.asset_type)); fill("region", rows.map(r => r.region));
   if (d.regime) {
     const g = d.regime;
     $("regime").innerHTML = `Régime de marché : <b>quadrant ${g.quadrant}, ${esc(g.name)}</b>. ${esc(g.tilt)} <span title="Ratios actions/pétrole et or/obligations longues contre leur moyenne 7 ans (LA LADA, ch. 45)">ⓘ</span>`;
@@ -223,10 +222,10 @@ fetch("data.json").then(r => r.json()).then(d => {
       ? [`<option value="${k}:-1">${l} ↓</option>`, `<option value="${k}:1">${l} ↑</option>`]
       : [`<option value="${k}:1">${l} A→Z</option>`]).join("");
   $("sort").addEventListener("input", e => { const [k, dd] = e.target.value.split(":"); sortKey = k; sortDir = +dd; render(); });
-  ["q","role","cat","issuer","atype","region","termax","aummin","agemin","pea","winners","newonly","ch69","buyable","auto","excl"].forEach(id => $(id).addEventListener("input", render));
+  ["q","cat","issuer","atype","region","termax","aummin","agemin","pea","winners","newonly","buyable","auto","excl"].forEach(id => $(id).addEventListener("input", render));
   $("reset").onclick = () => { document.querySelectorAll("#filters input[type=search], #filters input[type=number]").forEach(i => i.value = "");
     document.querySelectorAll("#filters select:not(#sort)").forEach(s => s.selectedIndex = 0);
-    ["pea","winners","newonly","ch69","excl"].forEach(id => $(id).checked = false); $("buyable").checked = true; $("auto").checked = true; render(); };
+    ["pea","winners","newonly","excl"].forEach(id => $(id).checked = false); $("buyable").checked = true; $("auto").checked = true; render(); };
   render();
 });
 </script>

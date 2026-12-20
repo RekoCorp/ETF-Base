@@ -49,6 +49,12 @@ def main():
     lcfg = lada.load_cfg()
     reg = None
     if not args.no_market:
+        from . import fx
+        try:
+            fx.refresh(market.history)
+        except Exception as e:
+            problems.append(f"Taux de change non rafraîchis (repli sur des taux fixes) : {e}")
+    if not args.no_market:
         try:
             reg = lada.compute_regime(lcfg)
         except Exception as e:

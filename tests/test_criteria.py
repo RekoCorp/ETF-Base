@@ -26,3 +26,15 @@ def test_hedging_label():
     assert criteria.hedging("iShares Physical Gold EUR Hedged ETC") == "Couvert EUR"
     assert criteria.hedging("Xtrackers II US Treasuries UCITS ETF (EUR Hedged)") == "Couvert EUR"
     assert criteria.hedging("Vanguard FTSE All-World") == "Non couvert"
+
+
+def test_replication_label():
+    assert criteria.replication(dict(name="Amundi PEA S&P 500", pea="true", category="Actions USA")).startswith("Synthétique")
+    assert criteria.replication(dict(name="Amundi PEA MSCI Europe", pea="true", category="Actions Europe")) == "Physique (présumé)"
+    assert criteria.replication(dict(name="iShares Physical Gold ETC", asset_type="ETC", category="Or")) == "Physique"
+
+
+def test_crypto_and_etn_never_enter():
+    assert ok("GB00BLD4ZL17", "Xtrackers Galaxy Physical Bitcoin ETC", "Satellite", "ETC") == ["crypto exclue"]
+    assert ok("DE000A3GXNV0", "VanEck Bitcoin ETN A", "Satellite") == ["crypto exclue"]
+    assert ok("XS0000000000", "Some Commodity ETN", "Cyclique") == ["ETN : ni ETF ni ETC"]
