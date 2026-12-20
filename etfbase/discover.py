@@ -21,7 +21,7 @@ ENRICH = ["aum", "history_start", "perf_1y", "perf_3y_ann", "vol_1y", "max_drawd
 def match_category(name, categories):
     up = name.upper()
     for cat, words in categories.items():
-        if any(w.upper() in up for w in words):
+        if any(all(part.upper() in up for part in str(w).split("+")) for w in words):
             return cat
     return ""
 

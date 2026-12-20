@@ -42,3 +42,13 @@ def test_correlation_handles_7_day_crypto_vs_5_day_etf():
     crypto = pd.Series(100 * np.cumprod(1 + rng.normal(0, 0.02, 560)), index=days7)
     etf = crypto[crypto.index.dayofweek < 5]          # même actif, coté en semaine seulement
     assert market.correlation(etf, crypto) > 0.95
+
+
+def test_category_and_keywords():
+    import yaml
+    from etfbase import CONFIG
+    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+    assert match_category("iShares € Germany Govt Bond 0-1yr", cats) == "Cash EUR"
+    assert match_category("I.EB.R.GO.GE.0-1Y UE EOD", cats) == "Cash EUR"
+    assert match_category("iShares $ Treasury Bond 0-1yr", cats) == "Cash USD"
+    assert match_category("Xtrackers II USD Overnight Rate Swap", cats) == "Cash USD"

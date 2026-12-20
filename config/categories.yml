@@ -5,7 +5,7 @@ categories:
   Yen: [JPY]
   Actions Monde: [MSCI WORLD, MSCI WLD, ALL-WORLD, ALL WORLD, ACWI]
   Actions Monde Ex USA: [EX USA, EX-USA, EX US]
-  Actions USA: [S&P 500, S+P 500, SP500, MSCI USA]
+  Actions USA: [S&P 500, S+P 500, SP500, MSCI USA]  # « S+P 500 » : abréviation Xetra, lue comme « S » et « P 500 »
   Actions Europe: [STOXX EUROPE 600, STX EUR 600, MSCI EUROPE, PRIME EUROPE]
   Actions France: [CAC 40, CAC40]
   Actions Japon: [TOPIX, MSCI JAPAN, PRIME JAPAN, NIKKEI]
@@ -21,8 +21,9 @@ categories:
   Agriculture: [AGRI, AGRIBUSINESS]
   Dividendes: [DIVIDEND, ARISTOCRAT]
   Immobilier: [REAL ESTATE, PROPERTY, EPRA, REIT]
-  Cash EUR: [ULTRASHORT, OVERNIGHT, ESTR, COURT TERME]
-  Cash USD: [0-1, OVERNIGHT RATE]
+  # « A+B » : tous les morceaux doivent figurer dans le nom (évite qu'un 0-1 an en euros passe en USD).
+  Cash EUR: [ULTRASHORT, ESTR, COURT TERME, EUR+OVERNIGHT, EURO+OVERNIGHT, €+0-1, EUR+0-1, GE.0-1, GERMANY+0-1]
+  Cash USD: [$+0-1, USD+0-1, DL+0-1, USD+OVERNIGHT, DOLLAR+OVERNIGHT]
   Obligations Europe: [EUR GOVT, EURO GOV, EUROZONE GOV]
   Obligations USA: [TREASURY, US TREAS]
   Obligations mondiales: [GLOBAL AGG, GLB AGG, EM LOCAL]
