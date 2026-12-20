@@ -1,6 +1,9 @@
 # Sélection automatique
 
 50 gagnants : 39 pour le compte-titres, 11 pour le PEA. Règle : le plus diversifié, puis le plus gros fonds (config/selection.yml).
+# Découverte du 2026-12-20
+
+317 ETF découverts suivis.
 # Mise à jour du 2026-12-20
 
 114 ETF suivis.
