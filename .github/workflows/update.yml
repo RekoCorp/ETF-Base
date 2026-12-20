@@ -16,6 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,11 +29,9 @@ jobs:
         run: python -m etfbase.update
       - name: Découverte de nouveaux ETF
         run: |
-          if [ "${{ github.event.schedule }}" = "47 5 * * 0,2-6" ]; then
-            python -m etfbase.discover --new-only || echo "Découverte en échec, voir logs"
-          else
-            python -m etfbase.discover || echo "Découverte en échec, voir logs"
-          fi
+          # Budget d'appels Yahoo : 250 par jour, 600 le lundi (nouveaux d'abord, puis les plus anciens).
+          if [ "${{ github.event.schedule }}" = "47 5 * * 0,2-6" ]; then B=250; else B=600; fi
+          python -m etfbase.discover --budget $B || echo "Découverte en échec, voir logs"
       - name: Sélection automatique des meilleurs ETF
         run: python -m etfbase.select
       - run: python -m etfbase.validate

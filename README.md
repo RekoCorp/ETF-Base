@@ -45,7 +45,19 @@ fixé à sa création et ne change pas avec le temps.
 
 Les exclus restent consultables sur le site (« Voir les exclus »), avec la raison.
 
-## Sources (toutes gratuites)
+## Sources (toutes gratuites, fusionnées par ISIN : jamais de doublon)
+
+- **ESMA FIRDS** (régulateur européen, officiel) : chaque semaine, la liste de TOUS les ETF admis à la
+  négociation dans l'UE, toutes bourses confondues (Xetra, Paris, Amsterdam, Milan, Madrid…), avec leurs
+  places de cotation. C'est elle qui fait apparaître les ETF cotés seulement à Paris (PEA).
+- **Xetra** (Deutsche Börse) : liste quotidienne avec les codes de cotation.
+- **Euronext** : tentée à chaque passage, ignorée tant que son export reste vide.
+
+Tri gratuit avant tout appel : catégorie, exclusions (levier, crypto, ETN), parts distribuantes,
+une seule part par fonds. Les survivants sont ensuite enrichis via Yahoo dans la limite d'un budget
+(250 par jour, 600 le lundi) : les nouveaux d'abord, puis les plus anciens. Le tableau se remplit
+donc en quelques jours, puis reste à jour en continu.
+
 
 - **OpenFIGI** (Bloomberg, officiel) : ISIN → cotations. Preuve qu'un ETF existe toujours.
 - **Deutsche Börse Xetra**, fichier public « All tradable instruments » : recensement quotidien

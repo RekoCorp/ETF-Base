@@ -111,7 +111,7 @@
 <script>
 const COLS = [
   ["name","ETF"],["picks","Sélection"],["links","Fiches"],["category","Catégorie"],["asset_type","Type"],
-  ["issuer","Émetteur"],["region","Zone"],["pea","PEA"],["distribution","Distribution"],["replication","Réplication"],
+  ["issuer","Émetteur"],["region","Zone"],["venues","Places de cotation"],["pea","PEA"],["distribution","Distribution"],["replication","Réplication"],
   ["hedging","Change"],["diversification","Diversification"],["ter","Frais %",1],["aum_eur","Encours (€)",1],["age_years","Âge (ans)",1],
   ["perf_1m","Perf 1 mois %",1],["perf_1y","Perf 1 an %",1],["perf_5y","Perf 5 ans %",1],["perf_10y","Perf 10 ans %",1],
   ["vol_1y","Volat. 1 an %",1],["max_drawdown_5y","Pire baisse 5 ans %",1],["comment","Commentaire"]
@@ -131,7 +131,8 @@ function cell(r, k) {
         : r.auto_status === "introuvable" ? '<div class="warn">Introuvable lors des dernières mises à jour</div>' : "";
       const gate = (r.gate || []).length ? `<div class="warn">Exclu par les critères permanents : ${esc(r.gate.join(" ; "))}</div>` : "";
       const other = (r.other_classes || []).length ? `<div class="isin" title="${esc(r.other_classes.map(o => o.isin + " " + o.name).join("\n"))}">+ ${r.other_classes.length} autre(s) part(s) du même fonds</div>` : "";
-      return `<td><div>${r.is_new ? '<span class="pick">Nouveau</span> ' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${r.source === "auto" ? " · découvert" + (r.found_on ? " le " + esc(r.found_on) : "") : ""}</div>${other}${warn}${gate}</td>`;
+      const pending = r.source === "auto" && !r.enriched_on && r.perf_1y == null ? '<div class="isin">Données en cours de collecte (prochains passages)</div>' : "";
+      return `<td><div>${r.is_new ? '<span class="pick">Nouveau</span> ' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${r.source === "auto" ? " · découvert" + (r.found_on ? " le " + esc(r.found_on) : "") : ""}</div>${other}${pending}${warn}${gate}</td>`;
     }
     case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
     case "links": return `<td>${lnk(r)}</td>`;
@@ -147,6 +148,7 @@ function cell(r, k) {
     case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
     case "hedging": return `<td class="${r.hedging.startsWith("Couvert") ? "best" : ""}">${esc(r.hedging)}</td>`;
     case "distribution": return `<td class="${r.distribution === "À vérifier" ? "neg" : ""}" title="${r.distribution === "À vérifier" ? "Politique de distribution non identifiée : vérifier sur la fiche émetteur" : ""}">${esc(r.distribution)}</td>`;
+    case "venues": return `<td title="${esc(r.sources ? "Vu dans : " + r.sources.replace(/\+/g, ", ") : "")}">${esc(r.venues || "—")}</td>`;
     case "issuer": case "asset_type": case "region": case "domicile": case "fund_currency": case "diversification": return `<td>${esc(r[k])}</td>`;
     case "replication": return `<td class="${(r.replication || "").startsWith("Synth") ? "neg" : ""}" title="${(r.replication || "").includes("présumé") ? "Aucune mention de swap dans le nom : à confirmer sur la fiche émetteur" : ""}">${esc(r.replication)}</td>`;
     case "perf_5y": case "perf_10y": { const v = r[k], a = r[k === "perf_5y" ? "perf_5y_ann" : "perf_10y_ann"];

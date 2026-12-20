@@ -1,8 +1,14 @@
-"""Découverte : ETF cotés sur Xetra, absents de la base, qui correspondent à une catégorie.
+"""Découverte : TOUS les ETF cotés dans l'UE, depuis plusieurs sources gratuites, sans doublon.
 
-Usage : python -m etfbase.discover
-Résultat : data/candidates.csv. Rien n'entre dans la base sans ton choix : tu copies
-la ligne voulue dans data/etfs.csv. La curation, c'est la valeur du projet.
+Usage : python -m etfbase.discover [--budget N]
+Sources, fusionnées par ISIN (un ETF vu partout = une seule ligne, avec la liste des sources) :
+  - ESMA FIRDS : registre officiel de l'UE, toutes bourses (Paris compris), noms complets, places ;
+  - Xetra : liste quotidienne de Deutsche Börse, avec les codes de cotation ;
+  - Euronext : tentée, ignorée si son export est vide.
+Ensuite, gratuitement et sans appel réseau : catégorie, exclusions (levier, crypto, ETN),
+parts distribuantes écartées, une seule part par fonds. Seuls les survivants sont enrichis via
+Yahoo, dans la limite d'un budget d'appels par passage : les nouveaux d'abord, puis les plus anciens.
+Résultat : data/candidates.csv + reports/discovery.md.
 """
 import argparse
 import datetime as dt
@@ -10,7 +16,8 @@ import yaml
 from . import CONFIG
 from .isin import is_valid_isin
 from .model import load_curated, load_candidates, save_candidates
-from .sources import xetra, euronext, market
+from .dedupe import fund_key, is_accumulating
+from .sources import xetra, euronext, firds, market
 
 # Produits à exclure d'office : levier, vente à découvert, couvertures quotidiennes.
 EXCLUDE = ("LEVERAGED", " LEV ", "SHORT", " 2X", " 3X", " -1X", "DAILY", "INVERSE", " BEAR", " BULL",
@@ -37,66 +44,123 @@ def match_category(name, categories, regional=()):
     return ""
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--no-market", action="store_true", help="ne pas enrichir les candidats via Yahoo")
-    ap.add_argument("--new-only", action="store_true",
-                    help="passage quotidien : n'interroger Yahoo que pour les ETF jamais vus ; "
-                         "les autres gardent leurs données de la dernière mise à jour complète")
-    args = ap.parse_args()
-    settings = yaml.safe_load((CONFIG / "settings.yml").read_text(encoding="utf-8"))
-    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
-    known = {r["isin"] for r in load_curated()}
-    regional = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
-    previous = {r["isin"]: r for r in load_candidates()}
-    today = dt.date.today().isoformat()
-    # Plusieurs sources, fusionnées par ISIN : un ETF vu sur Xetra ET sur Euronext = une seule ligne.
-    universe, problems = {}, []
-    for label, loader, suffixes in (
+def collect(settings):
+    """Interroge chaque source et fusionne par ISIN. Une source en panne n'arrête pas les autres."""
+    universe, problems, counts = {}, [], {}
+    sources = (
+        ("FIRDS", firds.load_etfs, ()),
         ("Xetra", lambda: xetra.load_etps(settings["xetra"]), (".DE", ".F")),
         ("Euronext", euronext.load_etfs, (".PA", ".AS")),
-    ):
+    )
+    for label, loader, suffixes in sources:
         try:
             listed = loader()
         except Exception as e:
             problems.append(f"{label} indisponible : {e}")
             continue
+        counts[label] = len(listed)
         for isin, x in listed.items():
-            u = universe.setdefault(isin, {"name": x["name"], "symbols": [], "sources": []})
+            u = universe.setdefault(isin, {"name": "", "symbols": [], "sources": [], "venues": set()})
             u["sources"].append(label)
+            # Le nom complet de FIRDS est préféré aux abréviations des bourses.
+            if x.get("name") and (label == "FIRDS" or not u["name"]):
+                u["name"] = x["name"]
+            u["venues"] |= set(x.get("venues") or ())
+            if label == "Xetra":
+                u["venues"].add("XETR")
             if x.get("mnemonic"):
                 u["symbols"] += [x["mnemonic"] + sfx for sfx in suffixes]
-        print(f"{label} : {len(listed)} ETF/ETP")
+    return universe, problems, counts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-market", action="store_true", help="ne pas enrichir les candidats via Yahoo")
+    ap.add_argument("--budget", type=int, default=None,
+                    help="nombre maximal d'ETF enrichis via Yahoo pendant ce passage")
+    ap.add_argument("--new-only", action="store_true", help="(compatibilité) équivaut au budget quotidien")
+    args = ap.parse_args()
+    settings = yaml.safe_load((CONFIG / "settings.yml").read_text(encoding="utf-8"))
+    budget = args.budget if args.budget is not None else settings["market"].get("daily_budget", 250)
+    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+    known = {r["isin"] for r in load_curated()}
+    regional = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
+    previous = {r["isin"]: r for r in load_candidates()}
+    today = dt.date.today().isoformat()
+
+    universe, problems, counts = collect(settings)
+    for label, n in counts.items():
+        print(f"{label} : {n} ETF/ETP")
     if not universe:
         raise SystemExit("Aucune source disponible : candidats inchangés. " + " | ".join(problems))
 
-    out = []
+    # Places de cotation des ETF de ta base, pour le tableau.
+    import json
+    from . import DATA
+    base_venues = {i: {"venues": firds.venue_labels(universe[i]["venues"]), "sources": "+".join(universe[i]["sources"])}
+                   for i in known if i in universe}
+    (DATA / "base_venues.json").write_text(json.dumps(base_venues, ensure_ascii=False), encoding="utf-8")
+
+    # 1) Tri gratuit, sans appel réseau.
+    kept, stats = {}, {"univers": len(universe), "hors catégorie": 0, "exclus (levier, crypto, ETN)": 0,
+                       "distribuants": 0, "autre part du même fonds": 0, "déjà dans ta base": 0}
     for isin, x in universe.items():
-        if isin in known or not is_valid_isin(isin):
+        if not is_valid_isin(isin):
             continue
-        if any(w in f" {x['name'].upper()} " for w in EXCLUDE):
+        if isin in known:
+            stats["déjà dans ta base"] += 1
             continue
-        cat = match_category(x["name"], cats, regional)
+        name = x["name"] or previous.get(isin, {}).get("name", "")
+        if any(w in f" {name.upper()} " for w in EXCLUDE):
+            stats["exclus (levier, crypto, ETN)"] += 1
+            continue
+        cat = match_category(name, cats, regional)
         if not cat:
+            stats["hors catégorie"] += 1
             continue
-        found_on = previous.get(isin, {}).get("found_on", today)
-        row = dict(isin=isin, name=x["name"], mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else ""),
-                   suggested_category=cat, found_on=found_on, sources="+".join(x["sources"]))
-        old = previous.get(isin)
-        if args.new_only and old:
-            # Déjà connu : on garde ses données (nom complet, perf, encours) sans rappeler Yahoo.
-            row.update({k: v for k, v in old.items() if k not in ("suggested_category", "sources") and v != ""})
-            row["suggested_category"] = cat
-            out.append(row)
+        if is_accumulating(name) is False:
+            stats["distribuants"] += 1
             continue
-        if not args.no_market and x["symbols"]:
-            mk = market.fetch(list(dict.fromkeys(x["symbols"])), settings["market"]["history_period"])
+        key = (fund_key(name) or isin, cat)
+        cand = dict(isin=isin, name=name, category=cat, x=x)
+        best = kept.get(key)
+        # Une part par fonds : on garde celle qui a un code de cotation Xetra (plus facile à suivre),
+        # sinon la première vue. La part écartée reste listée dans le rapport.
+        if best is None or (not best["x"]["symbols"] and x["symbols"]):
+            if best is not None:
+                stats["autre part du même fonds"] += 1
+            kept[key] = cand
+        else:
+            stats["autre part du même fonds"] += 1
+
+    # 2) Enrichissement Yahoo, dans la limite du budget : nouveaux d'abord, puis les plus anciens.
+    def age(c):
+        old = previous.get(c["isin"], {})
+        return (1 if old.get("enriched_on") else 0, old.get("enriched_on") or "")
+    queue = sorted(kept.values(), key=age)
+    to_enrich = {c["isin"] for c in queue[:budget]} if not args.no_market else set()
+
+    out = []
+    for c in queue:
+        isin, x, old = c["isin"], c["x"], previous.get(c["isin"], {})
+        row = {k: v for k, v in old.items() if v != ""}
+        row.update(isin=isin, name=old.get("name") if old.get("enriched_on") and old.get("name") else c["name"],
+                   mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else old.get("mnemonic", "")),
+                   suggested_category=c["category"], found_on=old.get("found_on", today),
+                   sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]))
+        if isin in to_enrich:
+            symbols = list(dict.fromkeys(x["symbols"])) or market.resolve_symbols(isin)
+            mk = market.fetch(symbols, settings["market"]["history_period"]) if symbols else {}
             mk.pop("_closes", None)
             row.update({k: mk.get(k, "") for k in ENRICH})
-            row["ter"] = mk.get("ter_yahoo", "")
+            row["ter"] = mk.get("ter_yahoo", "") or old.get("ter", "")
             if mk.get("long_name"):
-                row["name"] = mk["long_name"]   # nom complet Yahoo plutôt que l'abréviation de la bourse
+                row["name"] = mk["long_name"]
+            row["enriched_on"] = today
         out.append(row)
+    print("Tri :", " | ".join(f"{k} {v}" for k, v in stats.items()))
+    print(f"Yahoo : {len(to_enrich)} ETF enrichis (budget {budget}), "
+          f"{sum(1 for r in out if not r.get('enriched_on'))} en attente")
     for p in problems:
         print("INCIDENT", p)
     save_candidates(out)
@@ -105,11 +169,15 @@ def main():
     print(f"{len(out)} candidats, dont {len(fresh)} nouveaux aujourd'hui et {len(gone)} disparus de la cote")
     from . import REPORTS
     REPORTS.mkdir(exist_ok=True)
-    lines = [f"# Découverte du {today}", "", f"{len(out)} ETF découverts suivis.", ""]
+    lines = [f"# Découverte du {today}", "",
+             "Sources : " + ", ".join(f"{k} {v}" for k, v in counts.items()) + (" ; incidents : " + " | ".join(problems) if problems else ""),
+             "", "Tri : " + " ; ".join(f"{k} {v}" for k, v in stats.items()), "",
+             f"{len(out)} ETF découverts suivis, {len(to_enrich)} enrichis ce passage, "
+             f"{sum(1 for r in out if not r.get('enriched_on'))} en attente de données.", ""]
     if fresh:
         lines += ["## Nouveaux ETF", ""] + [f"- `{c['isin']}` {c['name']} → {c['suggested_category']}" for c in fresh] + [""]
     if gone:
-        lines += ["## Retirés (plus cotés sur Xetra)", ""] + [f"- `{c['isin']}` {c['name']}" for c in gone] + [""]
+        lines += ["## Retirés (plus cotés nulle part dans l'UE)", ""] + [f"- `{c['isin']}` {c['name']}" for c in gone] + [""]
     (REPORTS / "discovery.md").write_text("\n".join(lines), encoding="utf-8")
 
 

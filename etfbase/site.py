@@ -16,6 +16,7 @@ NUM = ["ter", "last_price", "aum", "aum_eur", "perf_1m", "perf_5y", "perf_10y", 
 
 
 LCFG = lada.load_cfg()
+BASE_VENUES = {}
 from .select import load_rule as _load_rule
 RULE = _load_rule()
 ISSUERS = yaml.safe_load((CONFIG / "issuers.yml").read_text(encoding="utf-8")) or {}
@@ -85,12 +86,15 @@ def build_dashboard():
 from .fx import aum_eur as _aum_eur
 
 
+
 def m_aum(metrics, isin):
     v = metrics.get(isin, {}).get("aum", "")
     return float(v) if v not in ("", None) else None
 
 
 def build_rows():
+    global BASE_VENUES
+    BASE_VENUES = _json(DATA / "base_venues.json", {})
     metrics = load_metrics()
     rows = []
     for r in load_curated():
@@ -103,6 +107,7 @@ def build_rows():
             row[k] = float(v) if v not in ("", None) else None
         row["role"] = lada.role_of(r["category"], LCFG, r["isin"])
         row["source"] = "base"
+        row.update(BASE_VENUES.get(r["isin"], {}))
         row["aum_eur"] = _aum_eur(m_aum(metrics, r["isin"]), r["name"], r.get("fund_currency"))
         row.update(links(r["isin"], r["issuer"]))
         p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
@@ -116,6 +121,7 @@ def build_rows():
         if c["isin"] in known or not c.get("suggested_category"):
             continue
         row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
+                                          "venues", "sources", "enriched_on",
                                           "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol", "found_on")}
         issuer = guess_issuer(c["name"])

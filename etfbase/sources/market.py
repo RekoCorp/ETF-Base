@@ -80,6 +80,21 @@ def portfolio_closes(positions, period):
     return (1 + port).cumprod()
 
 
+PREFERRED = (".DE", ".PA", ".AS", ".MI", ".F", ".L", ".SW")
+
+
+def resolve_symbols(isin, limit=6):
+    """Symboles Yahoo d'un ISIN (pour un ETF vu seulement dans FIRDS, sans ticker connu)."""
+    import yfinance as yf
+    try:
+        quotes = yf.Search(isin, max_results=10).quotes or []
+    except Exception:
+        return []
+    syms = [q.get("symbol", "") for q in quotes if q.get("symbol")]
+    syms.sort(key=lambda s: next((i for i, sfx in enumerate(PREFERRED) if s.endswith(sfx)), len(PREFERRED)))
+    return syms[:limit]
+
+
 def history(symbol, period):
     import yfinance as yf
     try:

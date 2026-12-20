@@ -1,31 +1,49 @@
 import sys
-from etfbase import discover, model
+from etfbase import discover
 
 
-def test_new_only_calls_yahoo_only_for_unseen_etfs(monkeypatch, tmp_path):
-    listed = {
-        "IE00B4L5Y983": {"name": "ISHSIII-CORE MSCI WLD DLA", "mnemonic": "EUNL"},   # déjà connu
-        "IE000BI8OT95": {"name": "AMUNDI CORE MSCI WORLD ACC", "mnemonic": "MWRD"},  # nouveau
-    }
-    previous = [{"isin": "IE00B4L5Y983", "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
-                 "mnemonic": "EUNL", "suggested_category": "Actions Monde", "found_on": "2026-12-01",
-                 "perf_1y": "12.0", "aum": "9e10", "ter": "0.2"},
-                {"isin": "IE00B0M62Q58", "name": "Fermé", "mnemonic": "X", "suggested_category": "Actions Monde",
-                 "found_on": "2026-11-01"}]
+def run(monkeypatch, tmp_path, firds_list, xetra_list, previous, argv):
     calls, saved = [], {}
-    monkeypatch.setattr(discover.xetra, "load_etps", lambda cfg: listed)
+    monkeypatch.setattr(discover.firds, "load_etfs", lambda: firds_list)
+    monkeypatch.setattr(discover.xetra, "load_etps", lambda cfg: xetra_list)
     monkeypatch.setattr(discover.euronext, "load_etfs", lambda: (_ for _ in ()).throw(RuntimeError("vide")))
-    monkeypatch.setattr(discover.market, "fetch", lambda syms, period: calls.append(syms) or {"perf_1y": 5.0})
-    monkeypatch.setattr(discover, "load_curated", lambda: [])
+    monkeypatch.setattr(discover.market, "fetch", lambda syms, period: calls.append(list(syms)) or {"perf_1y": 5.0})
+    monkeypatch.setattr(discover.market, "resolve_symbols", lambda isin: [isin[:4] + ".PA"])
+    monkeypatch.setattr(discover, "load_curated", lambda: [{"isin": "IE00B4ND3602"}])
     monkeypatch.setattr(discover, "load_candidates", lambda: previous)
     monkeypatch.setattr(discover, "save_candidates", lambda rows: saved.setdefault("rows", rows))
     monkeypatch.setattr("etfbase.REPORTS", tmp_path)
-    monkeypatch.setattr(sys, "argv", ["discover", "--new-only"])
+    monkeypatch.setattr(sys, "argv", ["discover"] + argv)
     discover.main()
-    rows = {r["isin"]: r for r in saved["rows"]}
-    assert len(calls) == 1 and "MWRD" in calls[0][0]                 # Yahoo seulement pour le nouveau
-    assert rows["IE00B4L5Y983"]["perf_1y"] == "12.0"                 # l'ancien garde ses données
-    assert rows["IE00B4L5Y983"]["name"].startswith("iShares Core")
-    assert "IE00B0M62Q58" not in rows                                 # plus coté : retiré
+    return {r["isin"]: r for r in saved["rows"]}, calls
+
+
+FIRDS = {
+    "IE00B4L5Y983": {"name": "iShares Core MSCI World UCITS ETF USD (Acc)", "venues": {"XETR", "XAMS"}},
+    "FR001400U5Q4": {"name": "Amundi PEA MSCI World UCITS ETF", "venues": {"XPAR"}},           # Paris seul
+    "IE00BKX55T58": {"name": "Vanguard FTSE Developed World UCITS ETF Distributing", "venues": {"XETR"}},
+    "IE00B4ND3602": {"name": "iShares Physical Gold ETC", "venues": {"XETR"}},                  # déjà en base
+    "XS0000000000": {"name": "Some Bitcoin ETN", "venues": {"XETR"}},
+}
+XETRA = {"IE00B4L5Y983": {"name": "ISHSIII-CORE MSCI WLD DLA", "mnemonic": "EUNL"}}
+
+
+def test_sources_merged_by_isin_and_free_filters(monkeypatch, tmp_path):
+    rows, calls = run(monkeypatch, tmp_path, FIRDS, XETRA, [], ["--budget", "10"])
+    assert set(rows) == {"IE00B4L5Y983", "FR001400U5Q4"}             # distribuant, crypto, base : écartés
+    world = rows["IE00B4L5Y983"]
+    assert world["sources"] == "FIRDS+Xetra" and world["venues"] == "Amsterdam, Xetra"
+    assert world["name"].startswith("iShares Core MSCI World")       # nom complet FIRDS, pas l'abréviation
+    assert ["EUNL.DE", "EUNL.F"] in calls                             # code Xetra utilisé
+    assert ["FR00.PA"] in calls                                       # ETF Paris seul : symbole retrouvé par ISIN
+
+
+def test_budget_new_first_then_oldest(monkeypatch, tmp_path):
+    previous = [{"isin": "IE00B4L5Y983", "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
+                 "suggested_category": "Actions Monde", "found_on": "2026-12-01", "enriched_on": "2026-12-15",
+                 "perf_1y": "12.0"}]
+    rows, calls = run(monkeypatch, tmp_path, FIRDS, XETRA, previous, ["--budget", "1"])
+    assert calls == [["FR00.PA"]]                                     # le nouveau passe avant l'ancien
+    assert rows["IE00B4L5Y983"]["perf_1y"] == "12.0"                  # l'ancien garde ses données
     report = (tmp_path / "discovery.md").read_text(encoding="utf-8")
-    assert "Nouveaux ETF" in report and "Retirés" in report
+    assert "FIRDS 5" in report and "Euronext indisponible" in report

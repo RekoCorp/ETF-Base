@@ -81,3 +81,27 @@ def test_fossil_vs_renewable_and_sector_before_region():
     assert match_category("Invesco Wind Energy UCITS ETF", cats, reg) == green
     assert match_category("L&G Clean Energy UCITS ETF", cats, reg) == green
     assert match_category("iShares Core S&P 500", cats, reg) == "Actions USA"
+
+
+FIRDS_XML = b"""<?xml version="1.0"?>
+<BizData xmlns="urn:iso:std:iso:20022:tech:xsd:head.003.001.01"><Pyld><Document xmlns="urn:iso:std:iso:20022:tech:xsd:auth.017.001.02">
+<FinInstrmRptgRefDataRpt><RefData><FinInstrmGnlAttrbts><Id>FR001400U5Q4</Id><FullNm>AMUNDI PEA MSCI WORLD UCITS ETF</FullNm>
+<ClssfctnTp>CEOGEU</ClssfctnTp><NtnlCcy>EUR</NtnlCcy></FinInstrmGnlAttrbts><Issr>969500</Issr>
+<TradgVnRltdAttrbts><Id>XPAR</Id><FrstTradDt>2024-01-01</FrstTradDt></TradgVnRltdAttrbts></RefData>
+<RefData><FinInstrmGnlAttrbts><Id>FR001400U5Q4</Id><FullNm>AMUNDI PEA MSCI WORLD UCITS ETF</FullNm>
+<ClssfctnTp>CEOGEU</ClssfctnTp><NtnlCcy>EUR</NtnlCcy></FinInstrmGnlAttrbts>
+<TradgVnRltdAttrbts><Id>XETR</Id></TradgVnRltdAttrbts></RefData>
+<RefData><FinInstrmGnlAttrbts><Id>LU0000000001</Id><FullNm>SOME OPEN-END FUND</FullNm><ClssfctnTp>CIOGEU</ClssfctnTp></FinInstrmGnlAttrbts>
+<TradgVnRltdAttrbts><Id>XLUX</Id></TradgVnRltdAttrbts></RefData>
+<RefData><FinInstrmGnlAttrbts><Id>IE0000000002</Id><FullNm>CLOSED ETF</FullNm><ClssfctnTp>CEOGEU</ClssfctnTp></FinInstrmGnlAttrbts>
+<TradgVnRltdAttrbts><Id>XAMS</Id><TermntnDt>2020-01-01T00:00:00Z</TermntnDt></TradgVnRltdAttrbts></RefData>
+</FinInstrmRptgRefDataRpt></Document></Pyld></BizData>"""
+
+
+def test_firds_keeps_active_etfs_and_merges_venues():
+    import io
+    from etfbase.sources import firds
+    out = firds.parse_xml(io.BytesIO(FIRDS_XML))
+    assert list(out) == ["FR001400U5Q4"]                       # fonds non-ETF et ETF radié exclus
+    assert out["FR001400U5Q4"]["venues"] == {"XPAR", "XETR"}   # un seul ISIN, deux places
+    assert firds.venue_labels({"XPAR", "XETR", "ZZZZ"}) == "Paris, Xetra, +1 autre(s)"
