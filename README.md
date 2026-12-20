@@ -1,0 +1,57 @@
+# ETF-Base
+
+Base d'ETF **curée à la main** et **enrichie automatiquement** depuis des sources gratuites,
+pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous les yeux.
+
+## Principe
+
+| Fichier | Qui l'écrit | Contenu |
+|---|---|---|
+| `data/etfs.csv` | **Toi** | La sélection : ISIN, catégorie, PEA, TER, statut, commentaire |
+| `data/metrics.csv` | Le robot | Cotations, perf 1/3/5 ans, volatilité, drawdown, volume, cycle de vie |
+| `data/candidates.csv` | Le robot | Nouveaux ETF repérés sur Xetra, à trier par toi |
+| `docs/` | Le robot | Le tableau web filtrable (GitHub Pages) |
+
+Le robot ne modifie jamais ta sélection et ne supprime jamais rien : chaque lundi, il ouvre une
+**Pull Request** avec les nouvelles métriques, les ETF introuvables et les candidats. Tu valides.
+
+## Sources (toutes gratuites)
+
+- **OpenFIGI** (Bloomberg, officiel) : ISIN → cotations. Preuve qu'un ETF existe toujours.
+- **Deutsche Börse Xetra**, fichier public « All tradable instruments » : recensement quotidien
+  des 2 300+ ETF cotés à Francfort. Sert à confirmer les cotations et à découvrir les nouveaux.
+- **Yahoo Finance via yfinance** (non officiel) : historique de cours. Les indicateurs sont
+  calculés par le projet à partir des clôtures, pas recopiés.
+
+Ce qui reste **manuel** faute de source gratuite fiable : éligibilité PEA, TER, catégorie,
+commentaire. La validation vérifie quand même la cohérence (ex. : PEA impossible hors EEE ou pour un ETC).
+
+## Cycle de vie d'un ETF
+
+`active` → absent d'OpenFIGI **et** de Xetra 3 lundis de suite → signalé `introuvable` dans la PR
+→ tu vérifies chez l'émetteur → tu passes `status` à `closed`. Statuts : `active`, `watch`,
+`closed`, `not_eu_retail` (fonds US sans DIC PRIIPs, non achetables par un particulier UE).
+
+## Démarrage
+
+```bash
+pip install -r requirements.txt
+python -m etfbase.validate     # contrôle qualité (bloque la CI si erreur)
+python -m pytest -q
+python -m etfbase.update       # métriques (réseau requis)
+python -m etfbase.discover     # candidats Xetra
+python -m etfbase.site         # génère docs/
+```
+
+Sur GitHub :
+1. *Settings → Pages* : source `main`, dossier `/docs`.
+2. *Settings → Actions → General* : cocher « Allow GitHub Actions to create and approve pull requests ».
+3. Optionnel : créer une clé gratuite sur openfigi.com et l'ajouter en secret `OPENFIGI_API_KEY`.
+4. *Actions → Mise à jour hebdomadaire → Run workflow* pour le premier lancement.
+
+## Ajouter un ETF
+
+Copier une ligne de `data/candidates.csv` (ou en écrire une) dans `data/etfs.csv`, compléter
+catégorie, PEA, TER, commentaire. `python -m etfbase.validate` doit afficher 0 erreur.
+
+> Ceci est un outil d'information personnel, pas un conseil en investissement.

@@ -1,0 +1,32 @@
+name: Mise à jour hebdomadaire
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # chaque lundi 05:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Métriques (OpenFIGI + Xetra + Yahoo)
+        env:
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+        run: python -m etfbase.update
+      - name: Découverte de nouveaux ETF
+        run: python -m etfbase.discover || echo "Découverte en échec, voir logs"
+      - run: python -m etfbase.validate
+      - run: python -m etfbase.site
+      # Tout passe par une Pull Request : rien n'arrive sur main sans ta relecture.
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/update
+          commit-message: "data: mise à jour automatique"
+          title: "Mise à jour automatique des ETF"
+          body-path: reports/last_update.md
+          delete-branch: true

@@ -1,0 +1,25 @@
+# Seuils et sources. Tout ce qui est réglable vit ici, pas dans le code.
+lifecycle:
+  # Nombre de mises à jour consécutives où un ETF est introuvable
+  # (ni OpenFIGI, ni Xetra) avant d'être signalé "introuvable".
+  # Il n'est JAMAIS supprimé automatiquement : la décision t'appartient (via la PR).
+  missing_runs_before_flag: 3
+
+openfigi:
+  url: https://api.openfigi.com/v3/mapping
+  # Sans clé : 25 requêtes/min et 10 ISIN par requête. Avec clé gratuite : 100 ISIN/requête.
+  batch_without_key: 10
+  batch_with_key: 100
+  pause_seconds_without_key: 2.6
+  pause_seconds_with_key: 0.3
+
+xetra:
+  # Deutsche Börse a changé l'URL du fichier en novembre 2025 : on lit donc la page
+  # et on cherche le lien du CSV, plutôt que de coder l'URL en dur.
+  page_url: https://www.xetra.com/xetra-en/instruments/instruments
+  csv_link_pattern: 'href="([^"]*allTradableInstruments\.csv)"'
+
+market:
+  # Suffixes Yahoo essayés dans l'ordre pour trouver une cotation.
+  yahoo_suffixes: [".DE", ".PA", ".AS", ".MI", ".L", ""]
+  history_period: 5y
