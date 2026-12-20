@@ -7,7 +7,7 @@ roles:
   Obligations d'État: [Obligations Europe, Obligations USA, Obligations mondiales, Obligations souveraines Japon]
   Or: [Or]
   Cash: [Cash EUR, Cash USD]
-  Cyclique: [Actions Énergie, Métaux Industriels, Cuivre, Agriculture]
+  Cyclique: ["Énergie fossile (pétrole & gaz)", Métaux Industriels, Cuivre, Agriculture]
   Immobilier: [Immobilier]
   # Tout le reste (régions, facteurs, thématiques, obligations d'entreprise…) = Satellite.
 

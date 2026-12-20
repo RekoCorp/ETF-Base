@@ -15,7 +15,11 @@ categories:
   Actions Amérique Latine: [LATIN AMERICA, LATAM]
   Actions Afrique: [AFRICA]
   Actions Scandinavie: [NORDIC]
-  Actions Énergie: [ENERGY]
+  # « !MOT » : exclut la catégorie si le mot figure dans le nom (évite le mélange pétrole / éolien).
+  Énergie fossile (pétrole & gaz): [ENERG, OIL&GAS, OIL+GAS, OIL AND GAS, OIL GAS, EXPLORATION&PRODUCTION, PETROL,
+             "!CLEAN", "!RENEW", "!SOLAR", "!WIND", "!HYDROGEN", "!NEW ENERGY", "!TRANSITION", "!NUCLEAR",
+             "!URANIUM", "!GRID", "!EFFICIEN", "!COMMODITY", "!BATTER", "!STORAGE", "!GREEN", "!CLIMATE"]
+  Énergies renouvelables: [CLEAN ENERG, RENEWABLE, SOLAR, WIND ENERG, HYDROGEN, NEW ENERGY, ENERGY TRANSITION, CLEAN ENER, CLEAN EN]
   Actions Pays libres: [FREEDOM]
   Métaux Industriels: [METALS, MINING, BASIC RESOURCES]
   Agriculture: [AGRI, AGRIBUSINESS]

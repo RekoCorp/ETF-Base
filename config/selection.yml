@@ -8,7 +8,7 @@
 regional: [Actions Monde, Actions Monde Ex USA, Actions USA, Actions Europe, Actions France, Actions Japon,
            Actions Chine, Actions Inde, Actions Asie Ex-Japon, Actions Amérique Latine, Actions Afrique,
            Actions Scandinavie, Actions Pays libres]
-sector: [Actions Énergie, Semi-conducteurs & IA, Robotique & automatisation, Spatial, Réseau électrique,
+sector: [Énergie fossile (pétrole & gaz), Énergies renouvelables, Semi-conducteurs & IA, Robotique & automatisation, Spatial, Réseau électrique,
          Nucléaire & uranium, Quantique, Génomique & santé, Métaux Industriels, Cuivre, Agriculture,
          Immobilier, Dividendes]
 # Mots qui signalent une concentration sectorielle, thématique ou factorielle dans un ETF « régional ».

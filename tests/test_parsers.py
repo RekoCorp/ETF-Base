@@ -68,3 +68,16 @@ def test_euronext_empty_export_is_a_clear_error():
     from etfbase.sources import euronext
     with pytest.raises(RuntimeError, match="session de navigateur"):
         euronext.parse('"European "\n"20 Dec 2026"\n"All datapoints provided as of end of last active trading day."\n')
+
+
+def test_fossil_vs_renewable_and_sector_before_region():
+    import yaml
+    from etfbase import CONFIG
+    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+    reg = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
+    fossil, green = "Énergie fossile (pétrole & gaz)", "Énergies renouvelables"
+    assert match_category("Xtrackers MSCI USA Energy UCITS ETF 1D", cats, reg) == fossil
+    assert match_category("ISHS-ST.E.600 OIL+GAS U.ETF", cats, reg) == fossil
+    assert match_category("Invesco Wind Energy UCITS ETF", cats, reg) == green
+    assert match_category("L&G Clean Energy UCITS ETF", cats, reg) == green
+    assert match_category("iShares Core S&P 500", cats, reg) == "Actions USA"

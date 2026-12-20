@@ -29,12 +29,12 @@ def test_regional_prefers_sector_diversified_then_biggest():
 
 def test_sector_prefers_world_then_biggest():
     w = winners([
-        etf("US", "Actions Énergie", 9e9, "iShares S&P 500 Energy Sector"),
-        etf("EU", "Actions Énergie", 2e9, "iShares MSCI Europe Energy Sector"),
-        etf("W", "Actions Énergie", 1e9, "Xtrackers MSCI World Energy"),
+        etf("US", "Énergie fossile (pétrole & gaz)", 9e9, "iShares S&P 500 Energy Sector"),
+        etf("EU", "Énergie fossile (pétrole & gaz)", 2e9, "iShares MSCI Europe Energy Sector"),
+        etf("W", "Énergie fossile (pétrole & gaz)", 1e9, "Xtrackers MSCI World Energy"),
     ])
-    assert w[("Actions Énergie", "CTO")]["isin"] == "W"
-    assert "mondialement" in w[("Actions Énergie", "CTO")]["why"]
+    assert w[("Énergie fossile (pétrole & gaz)", "CTO")]["isin"] == "W"
+    assert "mondialement" in w[("Énergie fossile (pétrole & gaz)", "CTO")]["why"]
 
 
 def test_unknown_aum_ranks_last_and_no_pea_winner_if_none():

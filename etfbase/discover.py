@@ -22,10 +22,17 @@ ENRICH = ["aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann", "perf_5y"
           "vol_1y", "max_drawdown_5y", "yahoo_symbol"]
 
 
-def match_category(name, categories):
+def match_category(name, categories, regional=()):
+    """Première catégorie dont un mot-clé figure dans le nom. Les secteurs et thèmes passent avant
+    les régions : « MSCI USA Energy » est un ETF énergie, pas un ETF actions USA.
+    « A+B » : tous les morceaux requis. « !MOT » : la catégorie est exclue si MOT figure dans le nom."""
     up = name.upper()
-    for cat, words in categories.items():
-        if any(all(part.upper() in up for part in str(w).split("+")) for w in words):
+    ordered = [c for c in categories if c not in regional] + [c for c in categories if c in regional]
+    for cat in ordered:
+        words = [str(w) for w in categories[cat]]
+        if any(w.startswith("!") and w[1:].upper() in up for w in words):
+            continue
+        if any(all(part.upper() in up for part in w.split("+")) for w in words if not w.startswith("!")):
             return cat
     return ""
 
@@ -37,6 +44,7 @@ def main():
     settings = yaml.safe_load((CONFIG / "settings.yml").read_text(encoding="utf-8"))
     cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
     known = {r["isin"] for r in load_curated()}
+    regional = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
     previous = {r["isin"]: r for r in load_candidates()}
     today = dt.date.today().isoformat()
     # Plusieurs sources, fusionnées par ISIN : un ETF vu sur Xetra ET sur Euronext = une seule ligne.
@@ -65,7 +73,7 @@ def main():
             continue
         if any(w in f" {x['name'].upper()} " for w in EXCLUDE):
             continue
-        cat = match_category(x["name"], cats)
+        cat = match_category(x["name"], cats, regional)
         if not cat:
             continue
         found_on = previous.get(isin, {}).get("found_on", today)
