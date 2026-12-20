@@ -4,11 +4,18 @@ Usage : python -m etfbase.discover
 Résultat : data/candidates.csv. Rien n'entre dans la base sans ton choix : tu copies
 la ligne voulue dans data/etfs.csv. La curation, c'est la valeur du projet.
 """
+import argparse
 import datetime as dt
 import yaml
 from . import CONFIG
 from .model import load_curated, load_candidates, save_candidates
-from .sources import xetra
+from .sources import xetra, market
+
+# Produits à exclure d'office : levier, vente à découvert, couvertures quotidiennes.
+EXCLUDE = ("LEVERAGED", " LEV ", "SHORT", " 2X", " 3X", " -1X", "DAILY", "INVERSE", " BEAR", " BULL")
+
+
+ENRICH = ["aum", "history_start", "perf_1y", "perf_3y_ann", "vol_1y", "max_drawdown_5y", "yahoo_symbol"]
 
 
 def match_category(name, categories):
@@ -20,6 +27,9 @@ def match_category(name, categories):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-market", action="store_true", help="ne pas enrichir les candidats via Yahoo")
+    args = ap.parse_args()
     settings = yaml.safe_load((CONFIG / "settings.yml").read_text(encoding="utf-8"))
     cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
     known = {r["isin"] for r in load_curated()}
@@ -29,12 +39,20 @@ def main():
     for isin, x in xetra.load_etps(settings["xetra"]).items():
         if isin in known:
             continue
+        if any(w in f" {x['name'].upper()} " for w in EXCLUDE):
+            continue
         cat = match_category(x["name"], cats)
         if not cat:
             continue
         found_on = previous.get(isin, {}).get("found_on", today)
-        out.append(dict(isin=isin, name=x["name"], mnemonic=x["mnemonic"],
-                        suggested_category=cat, found_on=found_on))
+        row = dict(isin=isin, name=x["name"], mnemonic=x["mnemonic"],
+                   suggested_category=cat, found_on=found_on)
+        if not args.no_market and x["mnemonic"]:
+            mk = market.fetch([x["mnemonic"] + s for s in (".DE", ".F", "")], settings["market"]["history_period"])
+            mk.pop("_closes", None)
+            row.update({k: mk.get(k, "") for k in ENRICH})
+            row["ter"] = mk.get("ter_yahoo", "")
+        out.append(row)
     save_candidates(out)
     fresh = [c for c in out if c["found_on"] == today and c["isin"] not in previous]
     print(f"{len(out)} candidats, dont {len(fresh)} nouveaux aujourd'hui")

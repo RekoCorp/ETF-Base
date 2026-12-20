@@ -49,7 +49,7 @@ def support_checks(row, metric, cfg, today=None):
     else:
         unknown.append("ancienneté")
 
-    if role_of(row["category"], cfg, row.get("isin")) in s["core_roles"]:
+    if role_of(row["category"], cfg, row.get("isin")) in s["ter_cap_roles"]:
         evaluated += 1
         if float(row["ter"]) < s["max_ter_core"]:
             passed += 1

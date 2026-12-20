@@ -25,6 +25,18 @@ def _json(path, default):
         return default
 
 
+def build_selection():
+    import csv
+    path = DATA / "selection.csv"
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r["role"] = lada.role_of(r["category"], LCFG, r["isin"])
+    return rows
+
+
 def build_dashboard():
     pf = yaml.safe_load((CONFIG / "portfolio.yml").read_text(encoding="utf-8")) or {}
     return lada.dashboard(pf.get("positions") or [], LCFG, _json(DATA / "portfolio_corr.json", []))
@@ -62,7 +74,7 @@ def main():
     DOCS.mkdir(exist_ok=True)
     payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                "rows": build_rows(), "regime": _json(DATA / "regime.json", None),
-               "dashboard": build_dashboard()}
+               "dashboard": build_dashboard(), "selection": build_selection()}
     (DOCS / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     html = (ROOT / "etfbase" / "template.html").read_text(encoding="utf-8")
     (DOCS / "index.html").write_text(html, encoding="utf-8")

@@ -35,7 +35,8 @@ redundancy_corr: 0.90             # ch. 49 : deux lignes au-delà = une seule li
 support:
   min_aum: 100000000              # 100 M (devise du fonds, approximation)
   min_age_years: 3
-  max_ter_core: 0.25              # seulement pour les 4 briques
+  max_ter_core: 0.25              # « sur indice large » : actions et obligations seulement
+  ter_cap_roles: [Actions, Obligations d'État]
   core_roles: [Actions, Obligations d'État, Or, Cash]
 
 # Chapitres 45, 48 et 68 — signaux par moyenne mobile 7 ans (≈ 1 834 séances).

@@ -46,6 +46,7 @@
   <div class="sub" id="gen">Chargement…</div>
 </header>
 <div class="panels" id="panels"></div>
+<div class="wrap" id="selwrap"></div>
 <div class="bar">
   <input type="search" id="q" placeholder="Nom, ISIN, ticker, émetteur…">
   <select id="role"><option value="">Tous rôles (ch. 49)</option></select>
@@ -119,6 +120,28 @@ function panels(reg, db) {
   $("panels").innerHTML = h;
 }
 
+function selection(sel) {
+  if (!sel.length) return;
+  const ROLE_ORDER = ["Actions", "Obligations d'État", "Or", "Cash", "Cyclique", "Immobilier", "Crypto", "Satellite"];
+  const cats = [...new Set(sel.map(r => r.category))].sort((a, b) => {
+    const ra = sel.find(r => r.category === a).role, rb = sel.find(r => r.category === b).role;
+    return (ROLE_ORDER.indexOf(ra) - ROLE_ORDER.indexOf(rb)) || a.localeCompare(b);
+  });
+  const pick = (cat, env) => {
+    const list = sel.filter(r => r.category === cat && r.envelope === env).sort((a, b) => a.rank - b.rank);
+    if (!list.length) return `<td class="comment">—</td>`;
+    const w = list[0], alt = list.slice(1).map(r => `${r.rank}. ${r.name} (TER ${r.ter} %, score ${r.score})`).join("\n");
+    return `<td title="${esc(alt ? "Remplaçants :\n" + alt : "Pas de remplaçant")}"><div><b>${esc(w.name)}</b></div>
+      <div class="isin">${esc(w.isin)} · TER ${esc(w.ter)} % · ${w.aum_m ? fmt(+w.aum_m, 0) + " M" : "encours ?"} · ${w.age_years ? esc(w.age_years) + " ans" : "âge ?"} · score ${esc(w.score)}</div>
+      <div class="comment" style="min-width:0">${esc(w.why)}${list.length > 1 ? ` · ${list.length - 1} remplaçant(s)` : ""}</div></td>`;
+  };
+  $("selwrap").innerHTML = `<h2 style="font-size:16px;margin:8px 0">La sélection automatique — le meilleur ETF de chaque catégorie</h2>
+    <div class="sub" style="margin-bottom:8px">Filtres du ch. 69 de LA LADA (encours ≥ 100 M, ≥ 3 ans, TER &lt; 0,25 % pour les briques, or physique), puis score : frais 40, encours 25, perf nette 3 ans 15, ancienneté 10, volatilité 10. Survole un gagnant pour voir ses remplaçants.</div>
+    <table style="min-width:900px"><thead><tr><th>Rôle</th><th>Catégorie</th><th>Meilleur pour le PEA</th><th>Meilleur pour le compte-titres</th></tr></thead>
+    <tbody>${cats.map(c => `<tr><td><span class="tag">${esc(sel.find(r => r.category === c).role)}</span></td><td>${esc(c)}</td>${pick(c, "PEA")}${pick(c, "CTO")}</tr>`).join("")}</tbody></table>
+    <h2 style="font-size:16px;margin:22px 0 4px">Toute la base</h2>`;
+}
+
 function render() {
   const q = $("q").value.trim().toLowerCase(), cat = $("cat").value, role = $("role").value;
   const onlyPea = $("pea").checked, buyable = $("buyable").checked;
@@ -142,6 +165,7 @@ fetch("data.json").then(r => r.json()).then(d => {
   $("gen").textContent = `${rows.length} ETF · mis à jour le ${d.generated} · le TER en vert est le moins cher de sa catégorie`;
   [...new Set(rows.map(r => r.role))].sort().forEach(c => $("role").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
   panels(d.regime, d.dashboard);
+  selection(d.selection || []);
   [...new Set(rows.map(r => r.category))].sort().forEach(c => $("cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
   $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}">${label}</th>`).join("");
   document.querySelectorAll("th").forEach(th => th.onclick = () => {

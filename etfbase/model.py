@@ -51,4 +51,6 @@ def load_candidates():
 
 
 def save_candidates(rows):
-    _write(DATA / "candidates.csv", rows, ["isin", "name", "mnemonic", "suggested_category", "found_on"])
+    _write(DATA / "candidates.csv", rows, ["isin", "name", "mnemonic", "suggested_category", "found_on",
+                                          "ter", "aum", "history_start", "perf_1y", "perf_3y_ann",
+                                          "vol_1y", "max_drawdown_5y", "yahoo_symbol"])

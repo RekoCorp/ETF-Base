@@ -24,13 +24,16 @@ jobs:
         run: python -m etfbase.update
       - name: Découverte de nouveaux ETF
         run: python -m etfbase.discover || echo "Découverte en échec, voir logs"
+      - name: Sélection automatique des meilleurs ETF
+        run: python -m etfbase.select
       - run: python -m etfbase.validate
       - run: python -m etfbase.site
       # Tout passe par une Pull Request : rien n'arrive sur main sans ta relecture.
+      - run: cat reports/selection.md reports/last_update.md > reports/pr_body.md
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: auto/update
           commit-message: "data: mise à jour automatique"
           title: "Mise à jour automatique des ETF"
-          body-path: reports/last_update.md
+          body-path: reports/pr_body.md
           delete-branch: true
