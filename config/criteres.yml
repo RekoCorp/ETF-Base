@@ -1,0 +1,10 @@
+# CRITÈRES PERMANENTS — filtre d'entrée de la liste (décidés le 20/12/2026).
+# Ne portent que sur ce qui est fixé à la création d'un ETF et ne bouge pas avec le temps :
+# structure juridique, domicile, réplication, distribution, couverture de change.
+# (Frais, encours, performance changent : ils servent au classement, pas à l'entrée.)
+# À amender selon la procédure de la Constitution (LA LADA ch. 67) : 30 jours de carence.
+date: 2026-12-20
+structure: ucits_et_etc_physiques   # UCITS + ETC adossés à du physique ; fonds US et ETP crypto exclus
+replication_physique_pour: [Or, "Obligations d'État"]   # synthétique (swap) accepté ailleurs, dont actions PEA
+distribution: capitalisant          # parts distribuantes exclues ; part inconnue gardée et signalée
+couverture_change: afficher         # parts couvertes et non couvertes gardées, colonne « Change » affichée

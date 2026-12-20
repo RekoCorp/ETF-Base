@@ -1,4 +1,4 @@
-# ETF-Base
+# ETF Base RekoCorp
 
 Base d'ETF **curée à la main** et **enrichie automatiquement** depuis des sources gratuites,
 pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous les yeux.
@@ -17,6 +17,20 @@ pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous 
 Le robot ne modifie jamais ta base et ne supprime jamais rien : chaque lundi (et à chaque changement
 de la base), il recalcule métriques, sélection et ETF découverts, puis publie directement le site.
 Chaque version reste dans l'historique git : un retour arrière est toujours possible.
+
+## Critères permanents (filtre d'entrée)
+
+Avant d'entrer dans la liste, chaque ETF passe par `config/criteres.yml` : uniquement ce qui est
+fixé à sa création et ne change pas avec le temps.
+
+| Critère | Choix (20/12/2026) |
+|---|---|
+| Structure et domicile | Fonds UCITS + ETC adossés à du physique ; fonds US et ETP crypto exclus |
+| Réplication | Physique exigée pour l'or et les obligations d'État ; swap accepté pour les actions |
+| Distribution | Parts capitalisantes uniquement |
+| Couverture de change | Parts couvertes et non couvertes, signalées dans la colonne « Change » |
+
+Les exclus restent consultables sur le site (« Voir les exclus »), avec la raison.
 
 ## Sources (toutes gratuites)
 

@@ -51,6 +51,7 @@ def build_pool(today=None):
     for r in load_curated():
         m = metrics.get(r["isin"], {})
         pool.append(dict(isin=r["isin"], name=r["name"], category=r["category"], ter=_f(r["ter"]),
+                         distribution_manual=r.get("distribution", ""),
                          pea=r["pea"] == "true", status=r["status"], asset_type=r["asset_type"],
                          aum=_f(m.get("aum")), age=_age_years(m, today), perf_3y_ann=_f(m.get("perf_3y_ann")),
                          perf_1y=_f(m.get("perf_1y")), vol_1y=_f(m.get("vol_1y")),
@@ -67,8 +68,11 @@ def build_pool(today=None):
                          aum=_f(c.get("aum")), age=_age_years(c, today), perf_3y_ann=_f(c.get("perf_3y_ann")),
                          perf_1y=_f(c.get("perf_1y")), vol_1y=_f(c.get("vol_1y")),
                          max_drawdown_5y=_f(c.get("max_drawdown_5y")), auto_status="", source="auto (Xetra)"))
-    # Anti-doublon : une seule part par fonds (sinon Acc et Dist se disputeraient la 1re place).
+    # Critères permanents d'abord, puis anti-doublon (une seule part par fonds).
+    from . import criteria
     from .dedupe import dedupe
+    crit, cfg = criteria.load(), lada.load_cfg()
+    pool = [p for p in pool if not criteria.check(p, lada.role_of(p["category"], cfg, p["isin"]), crit)]
     kept, _ = dedupe(pool)
     return kept
 

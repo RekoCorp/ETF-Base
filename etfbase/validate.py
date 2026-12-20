@@ -30,6 +30,8 @@ def check(rows, categories, regions):
             errors.append(f"{where}: région inconnue '{r['region']}'")
         if r["status"] not in STATUSES:
             errors.append(f"{where}: statut '{r['status']}' hors {sorted(STATUSES)}")
+        if r.get("distribution", "") not in ("", "capitalisant", "distribuant"):
+            errors.append(f"{where}: distribution doit valoir capitalisant, distribuant ou rester vide")
         if r["pea"] not in ("true", "false"):
             errors.append(f"{where}: pea doit valoir true/false")
         try:

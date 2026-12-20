@@ -47,6 +47,20 @@ def _json(path, default):
         return default
 
 
+def _criteria_text():
+    from . import criteria
+    c = criteria.load()
+    structure = {"ucits_et_etc_physiques": "fonds UCITS + ETC adossés à du physique (fonds US et ETP crypto exclus)",
+                 "ucits_seulement": "fonds UCITS uniquement", "tout": "toutes structures"}[c["structure"]]
+    rep = ", ".join(c.get("replication_physique_pour") or []) or "aucune brique"
+    dist = {"capitalisant": "parts capitalisantes uniquement", "tout": "capitalisantes et distribuantes"}.get(c["distribution"], c["distribution"])
+    hedge = {"afficher": "parts couvertes et non couvertes, signalées dans la colonne Change",
+             "jamais": "parts non couvertes uniquement"}.get(c["couverture_change"], c["couverture_change"])
+    return {"date": str(c.get("date", "")), "items": [
+        ["Structure et domicile", structure], ["Réplication physique exigée pour", rep],
+        ["Distribution", dist], ["Couverture de change", hedge]]}
+
+
 def build_selection():
     import csv
     path = DATA / "selection.csv"
@@ -105,13 +119,24 @@ def build_rows():
             v = row.get(k, "")
             row[k] = float(v) if v not in ("", None) else None
         rows.append(row)
-    # Anti-doublon : une seule ligne par fonds ; les autres parts sont listées sur la ligne gardée.
-    from .dedupe import dedupe, is_accumulating
-    rows, others = dedupe(rows)
+    # 1) Critères permanents (config/criteres.yml) : filtre d'entrée, AVANT l'anti-doublon,
+    #    pour qu'une part distribuante exclue ne masque pas la part capitalisante du même fonds.
+    from . import criteria
+    crit = criteria.load()
+    for row in rows:
+        row["distribution_manual"] = row.get("distribution", "")
+        acc = criteria.distribution(row)
+        row["distribution"] = "Capitalisant" if acc else ("Distribuant" if acc is False else "À vérifier")
+        row["hedging"] = criteria.hedging(row.get("name"))
+        row["gate"] = criteria.check(row, row["role"], crit)
+    passed = [r for r in rows if not r["gate"]]
+    excluded = [r for r in rows if r["gate"]]
+    # 2) Anti-doublon : une seule ligne par fonds ; les autres parts sont listées sur la ligne gardée.
+    from .dedupe import dedupe
+    passed, others = dedupe(passed)
+    rows = passed + excluded
     for row in rows:
         row["other_classes"] = others.get(row["isin"], [])
-        acc = is_accumulating(row.get("name"))
-        row["distribution"] = "Capitalisant" if acc else ("Distribuant" if acc is False else "")
         found = row.get("found_on")
         row["is_new"] = bool(found) and (dt.date.today() - dt.date.fromisoformat(found)).days <= 30
     # Badges de sélection
@@ -139,6 +164,7 @@ def main():
     DOCS.mkdir(exist_ok=True)
     payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                "rows": build_rows(), "regime": _json(DATA / "regime.json", None),
+               "criteria": _criteria_text(),
                "dashboard": build_dashboard(), "selection": build_selection()}
     (DOCS / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     html = (ROOT / "etfbase" / "template.html").read_text(encoding="utf-8")
