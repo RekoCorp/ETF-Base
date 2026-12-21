@@ -42,25 +42,27 @@
   .scroll { overflow:auto; -webkit-overflow-scrolling:touch; }
   #main { max-height:calc(100vh - 40px); margin:0 24px 30px; border:1px solid var(--line); border-radius:10px; }
   table { border-collapse:separate; border-spacing:0; width:100%; }
-  th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
+  th, td { padding:4px 7px; font-size:13px; line-height:1.3; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
   thead th { position:sticky; top:0; z-index:2; background:var(--head); font-weight:600; color:var(--mute); font-size:11px; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; user-select:none; }
   th.sorted { color:var(--fg); } th.sorted::after { content:attr(data-dir); }
-  #main td:nth-child(1), #main th:nth-child(1) { position:sticky; left:0; background:var(--bg); z-index:1; width:40px; min-width:40px; max-width:40px; padding:4px 2px; text-align:center; }
-  #main td:nth-child(2), #main th:nth-child(2) { position:sticky; left:40px; background:var(--bg); z-index:1; min-width:230px; max-width:300px; white-space:normal; box-shadow:1px 0 0 var(--line); }
+  #main td:nth-child(1), #main th:nth-child(1) { position:sticky; left:0; background:var(--bg); z-index:1; width:30px; min-width:30px; max-width:30px; padding:2px 1px; text-align:center; }
+  #main td:nth-child(2), #main th:nth-child(2) { position:sticky; left:30px; background:var(--bg); z-index:1; min-width:240px; max-width:440px; white-space:normal; box-shadow:1px 0 0 var(--line); }
   #main th:nth-child(1), #main th:nth-child(2) { z-index:3; background:var(--head); }
-  .starbtn { font-size:20px; line-height:1; background:none; border:0; cursor:pointer; color:var(--mute); padding:6px; }
+  .starbtn { font-size:17px; line-height:1; background:none; border:0; cursor:pointer; color:var(--mute); padding:3px; }
   .starbtn.on { color:#c9a86a; }
   tr.pinned td { background:color-mix(in srgb, #c9a86a 12%, var(--bg)) !important; }
   tr.sep td { background:var(--head) !important; color:var(--mute); font-size:12px; padding:4px 10px; text-align:left !important; }
+  .nm { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #main td .isin { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .isin { color:var(--mute); font-family:ui-monospace, monospace; font-size:11.5px; }
-  .tag { display:inline-block; padding:1px 7px; border-radius:99px; background:var(--chip); font-size:12px; }
+  .isin { color:var(--mute); font-family:ui-monospace, monospace; font-size:11px; }
+  .tag { display:inline-block; padding:0 6px; border-radius:99px; background:var(--chip); font-size:11.5px; }
   .pick { display:inline-block; padding:1px 6px; border-radius:6px; font-size:11px; font-weight:600; background:var(--acc); color:var(--bg); margin-right:3px; }
   .pick.alt { background:var(--chip); color:var(--fg); font-weight:500; }
   .best { color:var(--acc); font-weight:600; } .neg { color:var(--bad); }
   .warn { color:var(--bad); font-size:12px; }
   td.comment { white-space:normal; min-width:300px; max-width:420px; color:var(--mute); font-size:13px; }
-  .links a { margin-right:8px; font-size:12.5px; white-space:nowrap; }
+  .links a { margin-right:6px; font-size:12px; white-space:nowrap; }
   tr.dim td { opacity:.55; }
   table.sel td { white-space:normal; } table.sel { min-width:760px; }
   @media (max-width: 760px) {
@@ -70,8 +72,9 @@
     .filters input, .filters select { font-size:16px; }            /* 16 px : pas de zoom automatique sur iPhone */
     .filters label.f.more { display:none; } .filters.open label.f.more { display:flex; }
     #main { margin:0 0 24px; border-radius:0; border-left:0; border-right:0; max-height:calc(100vh - 20px); }
-    th, td { padding:6px 7px; font-size:13px; }
-    #main td:nth-child(2), #main th:nth-child(2) { min-width:150px; max-width:170px; }
+    th, td { padding:3px 5px; font-size:12px; }
+    .links a { display:block; margin:0 0 2px; }
+    #main td:nth-child(2), #main th:nth-child(2) { min-width:135px; max-width:155px; }
     td.comment { min-width:240px; }
   }
   @media (min-width: 761px) { #toggle { display:none; } }
@@ -129,9 +132,10 @@ function cell(r, k) {
         : r.status === "closed" ? '<div class="warn">Fermé</div>'
         : r.auto_status === "introuvable" ? '<div class="warn">Introuvable lors des dernières mises à jour</div>' : "";
       const gate = (r.gate || []).length ? `<div class="warn">Exclu par les critères permanents : ${esc(r.gate.join(" ; "))}</div>` : "";
-      const other = (r.other_classes || []).length ? `<div class="isin" title="${esc(r.other_classes.map(o => o.isin + " " + o.name).join("\n"))}">+ ${r.other_classes.length} autre(s) part(s) du même fonds</div>` : "";
-      const pending = r.source === "auto" && !r.enriched_on && r.perf_1y == null ? '<div class="isin">Données en cours de collecte (prochains passages)</div>' : "";
-      return `<td><div>${r.is_new ? '<span class="pick">Nouveau</span> ' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${r.source === "auto" ? " · découvert" + (r.found_on ? " le " + esc(r.found_on) : "") : ""}</div>${other}${pending}${warn}${gate}</td>`;
+      const tip = [r.name, r.source === "auto" ? "Découvert" + (r.found_on ? " le " + r.found_on : "") : "",
+        (r.other_classes || []).length ? "Autres parts du même fonds :\n" + r.other_classes.map(o => o.isin + " " + o.name).join("\n") : ""].filter(Boolean).join("\n");
+      const more = (r.other_classes || []).length ? ` · +${r.other_classes.length} part${r.other_classes.length > 1 ? "s" : ""}` : "";
+      return `<td title="${esc(tip)}"><div class="nm">${r.is_new ? '<span class="pick">Nouveau</span>' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${more}</div>${warn}${gate}</td>`;
     }
     case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
     case "links": return `<td>${lnk(r)}</td>`;
