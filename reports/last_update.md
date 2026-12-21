@@ -4,7 +4,7 @@
 
 ## Régime de marché (LA LADA, ch. 45) : quadrant 2, Croissance inflationniste
 
-- Croissance (actions / pétrole) : au-dessus de la moyenne 7 ans (+24.4 %)
+- Croissance (actions / pétrole) : au-dessus de la moyenne 7 ans (+23.8 %)
 - Inflation (or / obligations longues) : au-dessus de la moyenne 7 ans (+67.8 %)
 - Or vers le haut de sa fourchette (≤ 35 %), obligations vers le bas (≥ 15 %).
 
