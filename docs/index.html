@@ -86,16 +86,10 @@
   <label class="f">Catégorie<select id="cat"><option value="">Toutes</option></select></label>
   <label class="f more">Émetteur<select id="issuer"><option value="">Tous</option></select></label>
   <label class="f more">Type<select id="atype"><option value="">Tous</option></select></label>
-  <label class="f more">Zone<select id="region"><option value="">Toutes</option></select></label>
   <label class="f more">Frais max (%)<input type="number" id="termax" min="0" step="0.05" placeholder="ex. 0,25" inputmode="decimal"></label>
   <label class="f">Trier par<select id="sort"></select></label>
   <div class="checks">
     <label><input type="checkbox" id="pea"> PEA</label>
-    <label><input type="checkbox" id="winners"> Sélectionnés seulement</label>
-    <label><input type="checkbox" id="newonly"> Nouveaux (30 jours)</label>
-    <label><input type="checkbox" id="buyable" checked> Achetables UE</label>
-    <label><input type="checkbox" id="excl"> Voir les exclus</label>
-    <label><input type="checkbox" id="auto" checked> Inclure les ETF découverts</label>
     <button id="toggle" type="button">Plus de filtres</button>
     <button id="reset" type="button">Réinitialiser</button>
     <span class="count" id="count"></span>
@@ -159,11 +153,9 @@ function render() {
   let list = rows.filter(r =>
     (!v("cat") || r.category === v("cat")) &&
     (!v("issuer") || r.issuer === v("issuer")) && (!v("atype") || r.asset_type === v("atype")) &&
-    (!v("region") || r.region === v("region")) &&
     (isNaN(termax) || (r.ter != null && r.ter <= termax)) &&
-    (!$("pea").checked || r.pea) && (!$("newonly").checked || r.is_new) && (!$("winners").checked || (r.picks || []).length) &&
-    (!$("buyable").checked || r.status === "active") &&
-    ($("auto").checked || r.source !== "auto") && ($("excl").checked ? (r.gate || []).length : !(r.gate || []).length) &&
+    (!$("pea").checked || r.pea) &&  
+    r.status === "active" && !(r.gate || []).length &&
     (!q || [r.name, r.isin, r.ticker, r.issuer, r.comment, r.category].join(" ").toLowerCase().includes(q)));
   list.sort((a, b) => {
     let x = a[sortKey], y = b[sortKey];
@@ -194,19 +186,19 @@ const fill = (id, values) => [...new Set(values.filter(Boolean))].sort((a, b) =>
 
 fetch("data.json").then(r => r.json()).then(d => {
   rows = d.rows; rows.forEach(r => rowsByIsin[r.isin] = r);
-  const winners = rows.filter(r => r.is_winner).length, nin = rows.filter(r => !(r.gate || []).length).length;
   const st = d.stats || {};
+  const winners = rows.filter(r => r.is_winner).length, nin = rows.filter(r => !(r.gate || []).length).length;
   $("gen").innerHTML = `Dernière actualisation : <b>${esc(st.updated || d.generated)}</b> · ` +
     `<b>${st.added_30d ?? 0}</b> ETF ajoutés au cours du dernier mois, sur <b>${st.shown ?? nin}</b> ETF retenus après filtres` +
     (st.baseline ? ` <span style="color:var(--mute)">(inventaire initial du ${esc(st.baseline.split("-").reverse().join("/"))})</span>` : "") +
     (st.hidden_aum ? ` <span style="color:var(--mute)">· ${st.hidden_aum} masqués tant que leur encours n'atteint pas 100 M€</span>` : "");
   if (d.criteria) {
-    $("critsum").innerHTML = `<b>Critères permanents</b> (fixés le ${esc(d.criteria.date)}) : ${nin} ETF les remplissent, ${rows.length - nin} exclus. Toucher pour le détail.`;
+    $("critsum").innerHTML = `<b>Critères permanents</b> (fixés le ${esc(d.criteria.date)}) : ${st.shown ?? nin} ETF les remplissent, ${(st.total ?? nin) - (st.shown ?? nin)} exclus. Toucher pour le détail.`;
     $("crit").innerHTML = d.criteria.items.map(([k, v]) => `<li><b>${esc(k)}</b> : ${esc(v)}</li>`).join("") +
       `<li>Ces caractéristiques sont fixées à la création de l'ETF et ne changent pas avec le temps. Frais, encours et performance servent ensuite au classement.</li>`;
   }
   fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
-  fill("atype", rows.filter(r => !(r.gate || []).length).map(r => r.asset_type)); fill("region", rows.map(r => r.region));
+  fill("atype", rows.filter(r => !(r.gate || []).length).map(r => r.asset_type));
   if (d.regime) {
     const g = d.regime;
     $("regime").innerHTML = `Régime de marché : <b>quadrant ${g.quadrant}, ${esc(g.name)}</b>. ${esc(g.tilt)} <span title="Ratios actions/pétrole et or/obligations longues contre leur moyenne 7 ans (LA LADA, ch. 45)">ⓘ</span>`;
@@ -223,10 +215,10 @@ fetch("data.json").then(r => r.json()).then(d => {
       ? [`<option value="${k}:-1">${l} ↓</option>`, `<option value="${k}:1">${l} ↑</option>`]
       : [`<option value="${k}:1">${l} A→Z</option>`]).join("");
   $("sort").addEventListener("input", e => { const [k, dd] = e.target.value.split(":"); sortKey = k; sortDir = +dd; render(); });
-  ["q","cat","issuer","atype","region","termax","pea","winners","newonly","buyable","auto","excl"].forEach(id => $(id).addEventListener("input", render));
+  ["q","cat","issuer","atype","termax","pea"].forEach(id => $(id).addEventListener("input", render));
   $("reset").onclick = () => { document.querySelectorAll("#filters input[type=search], #filters input[type=number]").forEach(i => i.value = "");
     document.querySelectorAll("#filters select:not(#sort)").forEach(s => s.selectedIndex = 0);
-    ["pea","winners","newonly","excl"].forEach(id => $(id).checked = false); $("buyable").checked = true; $("auto").checked = true; render(); };
+    $("pea").checked = false; render(); };
   render();
 });
 </script>

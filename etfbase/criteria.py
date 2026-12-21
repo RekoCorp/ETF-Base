@@ -60,6 +60,8 @@ def distribution(row):
     """Part capitalisante ? Ordre de confiance : registre officiel ESMA FIRDS (code CFI),
     puis ta base (colonne distribution), puis le nom de la part."""
     from .sources.firds import cfi_distribution
+    if row.get("asset_type") == "ETC":
+        return True          # un ETC (or, métal) ne verse jamais de dividende : capitalisant par nature
     official = cfi_distribution(row.get("cfi"))
     if official == "capitalisant":
         return True
@@ -75,6 +77,8 @@ def distribution(row):
 
 def distribution_source(row):
     from .sources.firds import cfi_distribution
+    if row.get("asset_type") == "ETC":
+        return "ETC : aucun dividende"
     if cfi_distribution(row.get("cfi")) in ("capitalisant", "distribuant"):
         return "registre ESMA (CFI)"
     if (row.get("distribution_manual") or "").strip():
@@ -120,8 +124,12 @@ def check(row, role, crit):
         reasons.append("ETC non adossé à du physique (contrats à terme ou swap)")
     if role in (crit.get("replication_physique_pour") or []) and (is_synthetic(name) or (row.get("replication_manual") or "").lower() == "synthétique"):
         reasons.append(f"réplication synthétique refusée pour la brique {role}")
-    if crit.get("distribution") == "capitalisant" and distribution(row) is False:
-        reasons.append("part distribuante")
+    if crit.get("distribution") == "capitalisant":
+        acc = distribution(row)
+        if acc is False:
+            reasons.append("part distribuante")
+        elif acc is None:
+            reasons.append("capitalisation non confirmée")
     if crit.get("achetable_france") and buyable_in_france(row) is False:
         reasons.append("non achetable en France (réservé aux professionnels, ou coté ni à Paris ni sur Xetra)")
     if crit.get("couverture_change") == "jamais" and hedging(name).startswith("Couvert"):

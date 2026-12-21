@@ -3,8 +3,8 @@ from etfbase import criteria
 CRIT = criteria.load()
 
 
-def ok(isin, name, role, atype="ETF", dist=""):
-    return criteria.check(dict(isin=isin, name=name, asset_type=atype, distribution_manual=dist), role, CRIT)
+def ok(isin, name, role, atype="ETF", dist="", cfi=""):
+    return criteria.check(dict(isin=isin, name=name, asset_type=atype, distribution_manual=dist, cfi=cfi), role, CRIT)
 
 
 def test_structure():
@@ -16,7 +16,9 @@ def test_structure():
 
 def test_replication_and_distribution():
     assert ok("IE00B4WXJJ64", "iShares Core € Govt Bond Swap", "Obligations d'État")
-    assert not ok("IE0002XZSHO1", "iShares MSCI World Swap PEA UCITS ETF", "Actions")   # swap OK en actions
+    assert not ok("IE0002XZSHO1", "iShares MSCI World Swap PEA UCITS ETF", "Actions", cfi="CEOGES")  # swap OK en actions
+    assert ok("IE0002XZSHO1", "iShares MSCI World Swap PEA UCITS ETF", "Actions") == ["capitalisation non confirmée"]
+    assert ok("IE0002XZSHO1", "Fund X", "Actions", cfi="CEOIES") == ["part distribuante"]        # registre ESMA
     assert ok("IE000CNSFAR2", "Amundi Core MSCI World UCITS ETF Dist", "Actions")
     assert ok("IE00B4WXJJ64", "iShares Core € Govt Bond UCITS ETF", "Obligations d'État", dist="distribuant")
     assert not ok("IE000BI8OT95", "Amundi Core MSCI World UCITS ETF Acc", "Actions")
@@ -41,5 +43,13 @@ def test_crypto_and_etn_never_enter():
 
 
 def test_futures_etc_excluded_and_manual_replication():
-    assert ok("DE000ETC0811", "SG ETC Gas Oil Future", "Cyclique") == ["ETC non adossé à du physique (contrats à terme ou swap)"]
+    assert "ETC non adossé à du physique (contrats à terme ou swap)" in ok("DE000ETC0811", "SG ETC Gas Oil Future", "Cyclique")
     assert criteria.replication(dict(name="Invesco Energy S&P US Select Sector", replication_manual="synthétique")).startswith("Synthétique")
+
+
+def test_professional_only_and_france():
+    from etfbase.criteria import buyable_in_france
+    assert buyable_in_france(dict(cfi="CEOGEQ", venues="Xetra")) is False      # réservé aux pros
+    assert buyable_in_france(dict(cfi="CEOGES", venues="Milan")) is False
+    assert buyable_in_france(dict(cfi="CEOGES", venues="Paris, Milan")) is True
+    assert buyable_in_france(dict(cfi="", venues="")) is None

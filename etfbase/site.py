@@ -56,7 +56,8 @@ def _criteria_text():
     structure = {"ucits_et_etc_physiques": "fonds UCITS + ETC adossés à du physique (fonds US et ETP crypto exclus)",
                  "ucits_seulement": "fonds UCITS uniquement", "tout": "toutes structures"}[c["structure"]]
     rep = ", ".join(c.get("replication_physique_pour") or []) or "aucune brique"
-    dist = {"capitalisant": "parts capitalisantes uniquement", "tout": "capitalisantes et distribuantes"}.get(c["distribution"], c["distribution"])
+    dist = {"capitalisant": "parts capitalisantes uniquement, capitalisation confirmée par le registre ESMA, ta base ou le nom de la part",
+            "tout": "capitalisantes et distribuantes"}.get(c["distribution"], c["distribution"])
     hedge = {"afficher": "parts couvertes et non couvertes, signalées dans la colonne Change",
              "jamais": "parts non couvertes uniquement"}.get(c["couverture_change"], c["couverture_change"])
     return {"date": str(c.get("date", "")), "items": [
@@ -207,10 +208,10 @@ def main():
     # « Ajoutés » = apparus après l'inventaire initial, au cours des 30 derniers jours.
     added = [r for r in shown if r.get("found_on") and r["found_on"] > baseline and r["found_on"] >= month_ago]
     stats = {"updated": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M"),
-             "added_30d": len(added), "shown": len(shown), "baseline": baseline,
+             "added_30d": len(added), "shown": len(shown), "total": len(rows), "baseline": baseline,
              "hidden_aum": sum(1 for r in rows if any(g.startswith("encours") for g in r["gate"]))}
     payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "stats": stats,
-               "rows": rows, "regime": _json(DATA / "regime.json", None),
+               "rows": shown, "regime": _json(DATA / "regime.json", None),
                "criteria": _criteria_text(),
                "dashboard": build_dashboard(), "selection": build_selection()}
     (DOCS / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
