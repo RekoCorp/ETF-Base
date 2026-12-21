@@ -4,4 +4,4 @@
 
 ## Changements de n° 1 depuis la dernière fois
 
-- **Actions France (CTO)** : Amundi CAC 40 UCITS ETF S Acc → **Amundi CAC 40 UCITS ETF Acc** (diversifié sur tous les secteurs · encours 709 M)
+- **Actions France (CTO)** : Amundi CAC 40 UCITS ETF Acc → **Amundi CAC 40 UCITS ETF S Acc** (diversifié sur tous les secteurs · encours 4 208 M)
