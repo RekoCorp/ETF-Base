@@ -1,113 +1,140 @@
 # ETF Base RekoCorp
 
-**Site : https://rekocorp.github.io/ETF-Base/** · Dépôt : https://github.com/RekoCorp/ETF-Base
+[![Mise à jour automatique](https://github.com/RekoCorp/ETF-Base/actions/workflows/update.yml/badge.svg)](https://github.com/RekoCorp/ETF-Base/actions/workflows/update.yml)
+[![CI](https://github.com/RekoCorp/ETF-Base/actions/workflows/ci.yml/badge.svg)](https://github.com/RekoCorp/ETF-Base/actions/workflows/ci.yml)
 
-Base d'ETF **curée à la main** et **enrichie automatiquement** depuis des sources gratuites,
-pour choisir le meilleur ETF de chaque catégorie avec toutes les données sous les yeux.
+**👉 Le site : https://rekocorp.github.io/ETF-Base/**
 
-## Principe
+Un tableau unique, filtrable sur PC et sur téléphone, des ETF qu'un **investisseur particulier
+français, long terme** peut réellement acheter. Le tableau se met à jour **tout seul, chaque jour** :
+un robot scanne les registres officiels européens, ajoute les nouveaux ETF qui passent les critères,
+et désigne le meilleur de chaque catégorie, pour le compte-titres et pour le PEA.
 
-| Fichier | Qui l'écrit | Contenu |
-|---|---|---|
-| `data/etfs.csv` | **Toi** | La sélection : ISIN, catégorie, PEA, TER, statut, commentaire |
-| `data/metrics.csv` | Le robot | Cotations, perf 1/3/5 ans, volatilité, drawdown, corrélation au marché mondial, volume, cycle de vie |
-| `data/candidates.csv` | Le robot | Nouveaux ETF repérés sur Xetra, à trier par toi |
-| `docs/` | Le robot | Le tableau web filtrable (GitHub Pages) |
-| `config/lada.yml` | Toi (par amendement) | Règles de LA LADA : rôles, cibles et bornes, bandes de rebalancement, critères de support |
-| `config/portfolio.yml` | Toi, chaque trimestre | Tes positions réelles : tableau de bord, corrélation, redondance |
+> Outil d'information. Ce n'est pas un conseil en investissement : vérifie toujours le DIC
+> (document d'informations clés) de l'émetteur avant d'acheter.
 
-Le robot ne modifie jamais ta base. Il tourne tout seul chez GitHub (aucun serveur nécessaire) :
-- **chaque jour** (05:47 UTC, sauf le lundi) : il relit la liste Xetra, ajoute les **nouveaux ETF** avec
-  leurs données et retire ceux qui ne sont plus cotés, puis republie le site ;
-- **chaque lundi** (05:17 UTC) et à chaque changement de la base : **mise à jour complète** des cours,
-  performances et encours de tous les ETF, puis nouvelle sélection.
-Chaque version reste dans l'historique git : un retour arrière est toujours possible.
+---
 
-## Critères permanents (filtre d'entrée)
+## Ce que fait le site
 
-Avant d'entrer dans la liste, chaque ETF passe par `config/criteres.yml` : uniquement ce qui est
-fixé à sa création et ne change pas avec le temps.
-
-| Critère | Choix (20/12/2026) |
+| Colonne | Contenu |
 |---|---|
-| Structure et domicile | Fonds UCITS + ETC adossés à du physique ; fonds US et ETP crypto exclus |
-| Réplication | Physique exigée pour l'or et les obligations d'État ; swap accepté pour les actions |
-| Distribution | Parts capitalisantes uniquement |
-| Couverture de change | Parts couvertes et non couvertes, signalées dans la colonne « Change » |
-| Type | ETF et ETC uniquement : aucune crypto, aucun ETN ; toutes devises |
-| Achetable en France | Part ouverte aux particuliers (code CFI du registre ESMA), cotée en France ou sur une plateforme européenne ou suisse |
-| Encours | 100 M€ minimum, réexaminé à chaque passage : un ETF plus petit (ou d'encours inconnu) réapparaît dès qu'il passe le seuil |
+| ★ | Mettre une ligne de côté : elle reste en haut du tableau (mémorisé sur ton appareil) |
+| ETF | Nom, ISIN, ticker ; badge « Nouveau » si découvert dans les 30 derniers jours |
+| Fiches | Lien vers la fiche de l'émetteur et vers justETF |
+| Catégorie | Actions Monde, Or, Semi-conducteurs, Énergie fossile… |
+| Encours (€) | Taille du fonds (actifs gérés), convertie en euros ; source au survol |
+| Devise | Devise de la part (EUR, USD…) |
+| PEA | Éligible au PEA |
+| Réplication | Physique ou synthétique (swap) |
+| Change | Part couverte ou non contre le risque de change |
+| Frais % | Frais courants annuels (TER) |
 
-La distribution (capitalisant/distribuant) vient en priorité du **code CFI officiel** publié par l'ESMA
-(norme ISO 10962), puis de ta base, puis du nom de la part.
+Filtres : recherche libre, catégorie, devise, PEA, et sous « Plus de filtres » : émetteur, type
+(ETF/ETC), frais maximum. Tri d'un clic sur chaque en-tête. Sous le titre : date de la dernière
+mise à jour, nombre d'ETF ajoutés sur le dernier mois, et les critères de filtrage appliqués.
+
+Le site s'installe comme une application (bouton « Installer » sur Android/Chrome/Edge ;
+Partager → « Sur l'écran d'accueil » sur iPhone) et reste lisible hors ligne.
+
+## Critères permanents (`config/criteres.yml`)
+
+Un ETF n'apparaît que s'il remplit **tous** ces critères. Ils portent sur ce qui est fixé à la
+création du fonds et ne change pas avec le temps.
+
+| Critère | Règle |
+|---|---|
+| Type | ETF ou ETC uniquement : aucune crypto, aucun ETN, aucun levier ni vente à découvert |
+| Structure | Fonds UCITS domicilié en Europe, ou ETC adossé à du physique. Fonds US et hors Europe exclus |
+| Réplication | Physique exigée pour l'or et les obligations d'État ; swap accepté pour les actions |
+| Distribution | Parts **capitalisantes** confirmées uniquement (les ETC le sont par nature) |
+| Change | Parts couvertes et non couvertes acceptées, signalées dans la colonne « Change » |
+| Achetable en France | Part ouverte aux particuliers (code CFI officiel) et cotée en France ou sur une plateforme européenne ou suisse |
+| Encours | **100 M€ minimum**, revérifié à chaque passage : un ETF plus petit, ou dont l'encours est inconnu, apparaît dès qu'il passe le seuil. Aucune liste noire |
+| Devise | Indifférente (colonne et filtre pour choisir) |
 
 ## Le meilleur de chaque catégorie (`config/selection.yml`)
 
-1. Le plus **diversifié** : un ETF régional doit couvrir tous les secteurs ; un ETF sectoriel ou
-   thématique doit couvrir le plus de régions (monde > zone > pays).
-2. Puis le **plus gros fonds** (encours converti en euros).
-3. Un gagnant **compte-titres** et un gagnant **PEA** quand un ETF éligible existe, plus deux remplaçants.
+1. Le plus **diversifié** : un ETF régional doit couvrir tous les secteurs ; un ETF sectoriel doit
+   couvrir le plus de régions possible (monde > zone > pays).
+2. À diversification égale, le **plus gros fonds** (encours en euros), puis les frais les plus bas.
+3. Un gagnant pour le **compte-titres** et un pour le **PEA** quand un ETF éligible existe.
 
-Les exclus restent consultables sur le site (« Voir les exclus »), avec la raison.
+## Comment ça marche
 
-## Sources (toutes gratuites, fusionnées par ISIN : jamais de doublon)
+```
+             ┌──────────── GitHub Actions (aucun serveur à toi) ────────────┐
+ESMA FIRDS ──┤                                                              │
+Xetra ───────┤  discover : fusion par ISIN (zéro doublon), tri gratuit      │
+SIX Suisse ──┤      │                                                       │
+Euronext ────┤      ▼                                                       │
+             │  Yahoo / OpenFIGI : cours, encours, frais (budget d'appels)  │
+             │      ▼                                                       │
+             │  criteria : critères permanents + encours ≥ 100 M€           │
+             │      ▼                                                       │
+             │  select : meilleur CTO / PEA par catégorie                   │
+             │      ▼                                                       │
+             │  site : génère docs/ → publié sur GitHub Pages               │
+             └──────────────────────────────────────────────────────────────┘
+```
 
-- **ESMA FIRDS** (régulateur européen, officiel) : chaque semaine, la liste de TOUS les ETF admis à la
-  négociation dans l'UE, toutes bourses confondues (Xetra, Paris, Amsterdam, Milan, Madrid…), avec leurs
-  places de cotation. C'est elle qui fait apparaître les ETF cotés seulement à Paris (PEA).
-- **Xetra** (Deutsche Börse) : liste quotidienne avec les codes de cotation.
-- **SIX Swiss Exchange** : liste publique des ETF cotés en Suisse (hors du registre européen).
-- **Euronext** : tentée à chaque passage, ignorée tant que son export reste vide.
+**Calendrier** (`.github/workflows/update.yml`) :
+- **chaque jour** vers 05:47 UTC (sauf lundi) : recherche des nouveaux ETF, 250 enrichissements Yahoo ;
+- **chaque lundi** vers 05:17 UTC : mise à jour complète des cours et encours, 600 enrichissements ;
+- **à chaque modification** de `data/etfs.csv`, `config/` ou `etfbase/` : relance immédiate.
 
-Tri gratuit avant tout appel : catégorie, exclusions (levier, crypto, ETN), parts distribuantes,
-une seule part par fonds. Les survivants sont ensuite enrichis via Yahoo dans la limite d'un budget
-(250 par jour, 600 le lundi) : les nouveaux d'abord, puis les plus anciens. Le tableau se remplit
-donc en quelques jours, puis reste à jour en continu.
+GitHub peut décaler les tâches planifiées de quelques heures aux heures chargées ; c'est normal.
+Chaque publication est un commit `data: …` : tout l'historique est consultable et réversible.
 
+### Sources (gratuites, fusionnées par ISIN)
 
-- **OpenFIGI** (Bloomberg, officiel) : ISIN → cotations. Preuve qu'un ETF existe toujours.
-- **Deutsche Börse Xetra**, fichier public « All tradable instruments » : recensement quotidien
-  des 2 300+ ETF cotés à Francfort. Sert à confirmer les cotations et à découvrir les nouveaux.
-- **Yahoo Finance via yfinance** (non officiel) : historique de cours. Les indicateurs sont
-  calculés par le projet à partir des clôtures, pas recopiés.
+| Source | Apporte |
+|---|---|
+| **ESMA FIRDS** (registre officiel UE, hebdomadaire) | Tous les ETF admis dans l'UE, code CFI (capitalisant/distribuant, ouvert aux particuliers), devise, places de cotation |
+| **Deutsche Börse Xetra** (quotidien) | ETF cotés à Francfort et leurs codes |
+| **SIX Swiss Exchange** | ETF cotés en Suisse |
+| **Euronext** | Tentée à chaque passage ; ignorée tant que son export public reste vide (Paris est déjà couvert par FIRDS) |
+| **OpenFIGI** (Bloomberg) | ISIN → cotations, preuve qu'un ETF existe toujours |
+| **Yahoo Finance** (via `yfinance`, non officiel) | Cours, encours, frais, nom complet |
 
-Ce qui reste **manuel** faute de source gratuite fiable : éligibilité PEA, TER, catégorie,
-commentaire. La validation vérifie quand même la cohérence (ex. : PEA impossible hors EEE ou pour un ETC).
+**Limite connue :** Yahoo ne connaît pas l'encours de tous les ETF européens, et se trompe parfois
+(il confond certains fonds UCITS avec leur équivalent américain). D'où deux garde-fous : un ETF dont
+l'encours est inconnu reste caché, et un encours vérifié et daté dans `data/etfs.csv`
+(`aum_manual_eur`, `aum_manual_date`) passe toujours avant Yahoo.
 
-## Cycle de vie d'un ETF
+## Structure du dépôt
 
-`active` → absent d'OpenFIGI **et** de Xetra 3 lundis de suite → signalé `introuvable` dans la PR
-→ tu vérifies chez l'émetteur → tu passes `status` à `closed`. Statuts : `active`, `watch`,
-`closed`, `not_eu_retail` (fonds US sans DIC PRIIPs, non achetables par un particulier UE).
+```
+config/          Les règles, modifiables sans toucher au code
+  criteres.yml     critères permanents
+  selection.yml    règle du « meilleur » et niveaux de diversification
+  categories.yml   mots-clés de classement (A+B = tous requis, !MOT = exclusion)
+  issuers.yml      liens vers les fiches émetteurs
+  settings.yml     budgets d'appels, sources
+data/            Données
+  etfs.csv         ta base curée (seul fichier écrit à la main)
+  candidates.csv   ETF découverts automatiquement (robot)
+  metrics.csv      cours et indicateurs (robot)
+  selection.csv    gagnants par catégorie (robot)
+docs/            Le site publié (généré, ne pas éditer)
+etfbase/         Le code Python (sources/, criteria, select, site, template.html…)
+reports/         Comptes rendus de chaque passage du robot
+tests/           Tests automatiques (pytest)
+```
 
-## Démarrage
+## Lancer en local
 
 ```bash
 pip install -r requirements.txt
-python -m etfbase.validate     # contrôle qualité (bloque la CI si erreur)
-python -m pytest -q
-python -m etfbase.update       # métriques (réseau requis)
-python -m etfbase.discover     # candidats Xetra
-python -m etfbase.site         # génère docs/
+python -m pytest -q            # tests
+python -m etfbase.validate     # contrôle qualité de data/etfs.csv
+python -m etfbase.discover     # découverte (réseau requis)
+python -m etfbase.select       # sélection des meilleurs
+python -m etfbase.site         # génère docs/ ; ouvrir docs/index.html via un serveur local
 ```
 
-Sur GitHub :
-1. *Settings → Pages* : source `main`, dossier `/docs`.
-2. *Settings → Actions → General* : cocher « Allow GitHub Actions to create and approve pull requests ».
-3. Optionnel : créer une clé gratuite sur openfigi.com et l'ajouter en secret `OPENFIGI_API_KEY`.
-4. *Actions → Mise à jour hebdomadaire → Run workflow* pour le premier lancement.
+Configuration GitHub (déjà faite) : *Settings → Pages* sur `main` / `docs`, Actions autorisées à
+écrire. Optionnel : clé gratuite openfigi.com en secret `OPENFIGI_API_KEY`.
 
-## Ajouter un ETF
-
-Copier une ligne de `data/candidates.csv` (ou en écrire une) dans `data/etfs.csv`, compléter
-catégorie, PEA, TER, commentaire. `python -m etfbase.validate` doit afficher 0 erreur.
-
-> Ceci est un outil d'information personnel, pas un conseil en investissement.
-
-## Sur PC et sur mobile
-
-Le site est un tableau unique (en-tête et nom de l'ETF figés, défilement horizontal au doigt sur téléphone), avec 14 filtres, le tri sur chaque colonne et, pour chaque ETF, un lien vers la fiche de l'émetteur et vers justETF. Il s'installe comme une application :
-- **Android / Chrome / Edge (PC)** : bouton « Installer l'application » en haut de la page.
-- **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
-
-La dernière version consultée reste lisible hors ligne.
+Pour ajouter un ETF à la main, corriger un encours ou changer une règle : voir
+[CONTRIBUTING.md](CONTRIBUTING.md). Historique des changements : [CHANGELOG.md](CHANGELOG.md).

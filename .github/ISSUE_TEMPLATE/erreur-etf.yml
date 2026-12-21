@@ -1,0 +1,17 @@
+name: Erreur sur un ETF
+description: Un encours, des frais, une catégorie ou un critère faux, ou un ETF qui manque
+title: "[ETF] "
+labels: [donnees]
+body:
+  - type: input
+    id: isin
+    attributes: { label: ISIN, placeholder: IE00B4L5Y983 }
+    validations: { required: true }
+  - type: textarea
+    id: probleme
+    attributes: { label: Ce qui est faux (ou manquant), description: "Ce que le site affiche, et la bonne valeur" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source qui le prouve, placeholder: "Lien vers la fiche de l'émetteur ou le DIC" }
+    validations: { required: true }

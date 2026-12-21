@@ -2,7 +2,7 @@
 lifecycle:
   # Nombre de mises à jour consécutives où un ETF est introuvable
   # (ni OpenFIGI, ni Xetra) avant d'être signalé "introuvable".
-  # Il n'est JAMAIS supprimé automatiquement : la décision t'appartient (via la PR).
+  # Il n'est JAMAIS supprimé automatiquement : la décision t'appartient (statut dans data/etfs.csv).
   missing_runs_before_flag: 3
 
 openfigi:

@@ -36,12 +36,11 @@ jobs:
         run: python -m etfbase.select
       - run: python -m etfbase.validate
       - run: python -m etfbase.site
-      # Tout passe par une Pull Request : rien n'arrive sur main sans ta relecture.
       # Publication directe : les données arrivent sur main et le site se met à jour tout seul.
       # L'historique git garde chaque version (retour arrière possible à tout moment).
       - name: Publier
         run: |
-          cat reports/selection.md reports/discovery.md reports/last_update.md > reports/pr_body.md 2>/dev/null || true
+          cat reports/selection.md reports/discovery.md reports/last_update.md > reports/resume.md 2>/dev/null || true
           git config user.name "ETF-Base (robot)"
           git config user.email "etf-base@users.noreply.github.com"
           git add -A data docs reports
