@@ -21,6 +21,9 @@ FIELDS = ["category", "envelope", "rank", "isin", "name", "score", "ter", "aum_m
           "perf_1y", "perf_3y_ann", "vol_1y", "max_drawdown_5y", "source", "why", "excluded_reason"]
 
 
+BASE = {}
+
+
 def _f(v):
     try:
         return float(v) if v not in ("", None) else None
@@ -36,6 +39,12 @@ def _age_years(m, today):
 
 
 def build_pool(today=None):
+    global BASE
+    import json
+    try:
+        BASE = json.loads((DATA / "base_venues.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        BASE = {}
     today = today or dt.date.today()
     from .fx import aum_eur
     metrics = load_metrics()
@@ -44,6 +53,7 @@ def build_pool(today=None):
         m = metrics.get(r["isin"], {})
         pool.append(dict(isin=r["isin"], name=r["name"], category=r["category"], ter=_f(r["ter"]),
                          distribution_manual=r.get("distribution", ""), region=r.get("region", ""),
+                         cfi=BASE.get(r["isin"], {}).get("cfi", ""), venues=BASE.get(r["isin"], {}).get("venues", ""),
                          fund_currency=r.get("fund_currency", ""),
                          pea=r["pea"] == "true", status=r["status"], asset_type=r["asset_type"],
                          aum=aum_eur(_f(m.get("aum")), r["name"], r.get("fund_currency")), age=_age_years(m, today), perf_3y_ann=_f(m.get("perf_3y_ann")),
@@ -60,12 +70,15 @@ def build_pool(today=None):
                          asset_type="ETF US" if domicile(c["isin"]) == "US" else "ETF",
                          aum=aum_eur(_f(c.get("aum")), name, ""), age=_age_years(c, today), perf_3y_ann=_f(c.get("perf_3y_ann")),
                          perf_1y=_f(c.get("perf_1y")), vol_1y=_f(c.get("vol_1y")),
-                         max_drawdown_5y=_f(c.get("max_drawdown_5y")), auto_status="", source="auto (Xetra)"))
+                         max_drawdown_5y=_f(c.get("max_drawdown_5y")), auto_status="", source="auto (Xetra)",
+                         cfi=c.get("cfi", ""), venues=c.get("venues", "")))
     # Critères permanents d'abord, puis anti-doublon (une seule part par fonds).
     from . import criteria
     from .dedupe import dedupe
     crit, cfg = criteria.load(), lada.load_cfg()
-    pool = [p for p in pool if not criteria.check(p, lada.role_of(p["category"], cfg, p["isin"]), crit)]
+    floor = crit.get("encours_min_eur") or 0
+    pool = [p for p in pool if not criteria.check(p, lada.role_of(p["category"], cfg, p["isin"]), crit)
+            and (not floor or (p["aum"] is not None and p["aum"] >= floor))]
     kept, _ = dedupe(pool)
     return kept
 

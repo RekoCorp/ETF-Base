@@ -35,6 +35,11 @@ fixé à sa création et ne change pas avec le temps.
 | Distribution | Parts capitalisantes uniquement |
 | Couverture de change | Parts couvertes et non couvertes, signalées dans la colonne « Change » |
 | Type | ETF et ETC uniquement : aucune crypto, aucun ETN ; toutes devises |
+| Achetable en France | Part ouverte aux particuliers (code CFI du registre ESMA) et cotée à Paris ou sur Xetra |
+| Encours | 100 M€ minimum, réexaminé à chaque passage : un ETF plus petit (ou d'encours inconnu) réapparaît dès qu'il passe le seuil |
+
+La distribution (capitalisant/distribuant) vient en priorité du **code CFI officiel** publié par l'ESMA
+(norme ISO 10962), puis de ta base, puis du nom de la part.
 
 ## Le meilleur de chaque catégorie (`config/selection.yml`)
 

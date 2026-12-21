@@ -63,6 +63,8 @@ def _criteria_text():
         ["Structure et domicile", structure], ["Réplication physique exigée pour", rep],
         ["Distribution", dist], ["Couverture de change", hedge],
         ["Type", "ETF et ETC uniquement (aucune crypto, aucun ETN), toutes devises"],
+        ["Achetable en France", "part ouverte aux particuliers (registre ESMA) et cotée à Paris ou sur Xetra"],
+        ["Encours minimum", "100 M€ ; un ETF plus petit ou d'encours inconnu réapparaît dès qu'il dépasse ce seuil"],
         ["Le meilleur de chaque catégorie", "le plus diversifié (par secteur pour une région, par région pour un secteur), puis le plus gros encours ; un gagnant compte-titres et un gagnant PEA s'il existe"]]}
 
 
@@ -121,7 +123,7 @@ def build_rows():
         if c["isin"] in known or not c.get("suggested_category"):
             continue
         row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
-                                          "venues", "sources", "enriched_on",
+                                          "venues", "sources", "enriched_on", "cfi",
                                           "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol", "found_on")}
         issuer = guess_issuer(c["name"])
@@ -151,6 +153,13 @@ def build_rows():
         row["distribution"] = "Capitalisant" if acc else ("Distribuant" if acc is False else "À vérifier")
         row["hedging"] = criteria.hedging(row.get("name"))
         row["gate"] = criteria.check(row, row["role"], crit)
+        # Encours : critère dynamique, recalculé à chaque passage (pas de liste noire).
+        floor = crit.get("encours_min_eur") or 0
+        if floor and row.get("aum_eur") is None:
+            row["gate"].append("encours inconnu : en attente de données")
+        elif floor and row["aum_eur"] < floor:
+            row["gate"].append(f"encours {row['aum_eur'] / 1e6:.0f} M€ < {floor / 1e6:.0f} M€ (réexaminé à chaque mise à jour)")
+        row["distribution_source"] = criteria.distribution_source(row)
         if row.get("asset_type") not in ("ETF", "ETC") and "type" not in " ".join(row["gate"]):
             row["gate"].append("type ni ETF ni ETC")
         from .select import diversification, load_rule
@@ -189,8 +198,19 @@ def build_rows():
 
 def main():
     DOCS.mkdir(exist_ok=True)
-    payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-               "rows": build_rows(), "regime": _json(DATA / "regime.json", None),
+    from zoneinfo import ZoneInfo
+    rows = build_rows()
+    shown = [r for r in rows if not r["gate"] and r.get("status") == "active"]
+    founds = sorted(r["found_on"] for r in rows if r.get("found_on"))
+    baseline = founds[0] if founds else ""
+    month_ago = (dt.date.today() - dt.timedelta(days=30)).isoformat()
+    # « Ajoutés » = apparus après l'inventaire initial, au cours des 30 derniers jours.
+    added = [r for r in shown if r.get("found_on") and r["found_on"] > baseline and r["found_on"] >= month_ago]
+    stats = {"updated": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M"),
+             "added_30d": len(added), "shown": len(shown), "baseline": baseline,
+             "hidden_aum": sum(1 for r in rows if any(g.startswith("encours") for g in r["gate"]))}
+    payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "stats": stats,
+               "rows": rows, "regime": _json(DATA / "regime.json", None),
                "criteria": _criteria_text(),
                "dashboard": build_dashboard(), "selection": build_selection()}
     (DOCS / "data.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")

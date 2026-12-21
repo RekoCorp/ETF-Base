@@ -57,13 +57,42 @@ def hedging(name):
 
 
 def distribution(row):
-    """Part capitalisante ? Ta base fait foi (colonne distribution), sinon le nom de la part."""
+    """Part capitalisante ? Ordre de confiance : registre officiel ESMA FIRDS (code CFI),
+    puis ta base (colonne distribution), puis le nom de la part."""
+    from .sources.firds import cfi_distribution
+    official = cfi_distribution(row.get("cfi"))
+    if official == "capitalisant":
+        return True
+    if official == "distribuant":
+        return False
     manual = (row.get("distribution_manual") or "").strip().lower()
     if manual in ("capitalisant", "acc"):
         return True
     if manual in ("distribuant", "dist"):
         return False
     return is_accumulating(row.get("name"))
+
+
+def distribution_source(row):
+    from .sources.firds import cfi_distribution
+    if cfi_distribution(row.get("cfi")) in ("capitalisant", "distribuant"):
+        return "registre ESMA (CFI)"
+    if (row.get("distribution_manual") or "").strip():
+        return "ta base"
+    return "nom de la part"
+
+
+def buyable_in_france(row):
+    """Achetable par un particulier en France : part non réservée aux professionnels (CFI) et cotée
+    à Paris ou sur Xetra, les deux places accessibles chez tous les courtiers français.
+    None = places inconnues (ETF absent du registre ESMA) : on ne conclut pas."""
+    from .sources.firds import cfi_professional_only
+    if cfi_professional_only(row.get("cfi")):
+        return False
+    venues = row.get("venues") or ""
+    if not venues:
+        return None
+    return "Paris" in venues or "Xetra" in venues
 
 
 def check(row, role, crit):
@@ -93,6 +122,8 @@ def check(row, role, crit):
         reasons.append(f"réplication synthétique refusée pour la brique {role}")
     if crit.get("distribution") == "capitalisant" and distribution(row) is False:
         reasons.append("part distribuante")
+    if crit.get("achetable_france") and buyable_in_france(row) is False:
+        reasons.append("non achetable en France (réservé aux professionnels, ou coté ni à Paris ni sur Xetra)")
     if crit.get("couverture_change") == "jamais" and hedging(name).startswith("Couvert"):
         reasons.append("part couverte en change")
     return reasons

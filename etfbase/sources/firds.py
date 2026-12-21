@@ -66,10 +66,23 @@ def parse_xml(stream, today=None):
         if terminated and terminated < today:
             continue
         rec = out.setdefault(isin, {"name": gen.get("FullNm", ""), "currency": gen.get("NtnlCcy", ""),
-                                    "venues": set()})
+                                    "cfi": cfi, "venues": set()})
         if venue:
             rec["venues"].add(venue)
     return out
+
+
+def cfi_distribution(cfi):
+    """ISO 10962, ETF (« CE ») : 4e lettre = politique de distribution.
+    G = capitalisation (croissance), I = distribution (revenu), J = mixte. Autre = inconnu."""
+    if not cfi or len(cfi) < 4 or not cfi.startswith("CE"):
+        return None
+    return {"G": "capitalisant", "I": "distribuant", "J": "mixte"}.get(cfi[3])
+
+
+def cfi_professional_only(cfi):
+    """ISO 10962, ETF : 6e lettre Q ou Y = parts réservées aux investisseurs qualifiés ou professionnels."""
+    return bool(cfi) and len(cfi) >= 6 and cfi.startswith("CE") and cfi[5] in ("Q", "Y")
 
 
 def venue_labels(mics):

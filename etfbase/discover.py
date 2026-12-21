@@ -60,7 +60,9 @@ def collect(settings):
             continue
         counts[label] = len(listed)
         for isin, x in listed.items():
-            u = universe.setdefault(isin, {"name": "", "symbols": [], "sources": [], "venues": set()})
+            u = universe.setdefault(isin, {"name": "", "symbols": [], "sources": [], "venues": set(), "cfi": ""})
+            if x.get("cfi"):
+                u["cfi"] = x["cfi"]
             u["sources"].append(label)
             # Le nom complet de FIRDS est préféré aux abréviations des bourses.
             if x.get("name") and (label == "FIRDS" or not u["name"]):
@@ -97,13 +99,15 @@ def main():
     # Places de cotation des ETF de ta base, pour le tableau.
     import json
     from . import DATA
-    base_venues = {i: {"venues": firds.venue_labels(universe[i]["venues"]), "sources": "+".join(universe[i]["sources"])}
+    base_venues = {i: {"venues": firds.venue_labels(universe[i]["venues"]), "sources": "+".join(universe[i]["sources"]),
+                       "cfi": universe[i]["cfi"]}
                    for i in known if i in universe}
     (DATA / "base_venues.json").write_text(json.dumps(base_venues, ensure_ascii=False), encoding="utf-8")
 
     # 1) Tri gratuit, sans appel réseau.
     kept, stats = {}, {"univers": len(universe), "hors catégorie": 0, "exclus (levier, crypto, ETN)": 0,
-                       "distribuants": 0, "autre part du même fonds": 0, "déjà dans ta base": 0}
+                       "distribuants": 0, "réservés aux professionnels": 0, "non cotés à Paris ni sur Xetra": 0,
+                       "autre part du même fonds": 0, "déjà dans ta base": 0}
     for isin, x in universe.items():
         if not is_valid_isin(isin):
             continue
@@ -118,8 +122,15 @@ def main():
         if not cat:
             stats["hors catégorie"] += 1
             continue
-        if is_accumulating(name) is False:
+        official = firds.cfi_distribution(x["cfi"])
+        if official == "distribuant" or (official is None and is_accumulating(name) is False):
             stats["distribuants"] += 1
+            continue
+        if firds.cfi_professional_only(x["cfi"]):
+            stats["réservés aux professionnels"] += 1
+            continue
+        if not ({"XPAR", "XETR", "XETA"} & x["venues"]):
+            stats["non cotés à Paris ni sur Xetra"] += 1
             continue
         key = (fund_key(name) or isin, cat)
         cand = dict(isin=isin, name=name, category=cat, x=x)
@@ -147,7 +158,7 @@ def main():
         row.update(isin=isin, name=old.get("name") if old.get("enriched_on") and old.get("name") else c["name"],
                    mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else old.get("mnemonic", "")),
                    suggested_category=c["category"], found_on=old.get("found_on", today),
-                   sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]))
+                   sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]), cfi=x["cfi"])
         if isin in to_enrich:
             symbols = list(dict.fromkeys(x["symbols"])) or market.resolve_symbols(isin)
             mk = market.fetch(symbols, settings["market"]["history_period"]) if symbols else {}
