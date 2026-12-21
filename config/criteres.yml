@@ -8,6 +8,6 @@ structure: ucits_et_etc_physiques   # UCITS + ETC adossés à du physique ; fond
 replication_physique_pour: [Or, "Obligations d'État"]   # synthétique (swap) accepté ailleurs, dont actions PEA
 distribution: capitalisant          # uniquement les parts dont la capitalisation est CONFIRMÉE (registre ESMA, ta base ou nom)
 couverture_change: afficher         # parts couvertes et non couvertes gardées, colonne « Change » affichée
-achetable_france: true              # part ouverte aux particuliers (CFI) et cotée à Paris ou sur Xetra
+achetable_france: true              # part ouverte aux particuliers (CFI), cotée en France ou sur une plateforme UE ou suisse
 # Critère dynamique (réexaminé à chaque mise à jour, jamais de liste noire définitive) :
 encours_min_eur: 100000000          # un ETF sous 100 M€, ou d'encours inconnu, n'apparaît pas tant qu'il ne les dépasse pas

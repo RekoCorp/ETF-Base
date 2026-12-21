@@ -65,7 +65,7 @@ def _criteria_text():
         ["Structure", "UCITS + ETC physiques"], ["Type", "ETF et ETC, sans crypto ni ETN"],
         ["Distribution", "capitalisant confirmé"], ["Réplication physique", rep.replace(", ", " et ").replace("Or", "or").replace("Obligations", "obligations")],
         ["Change", "couvert ou non (colonne Change)"],
-        ["Achetable en France", "ouvert aux particuliers, coté à Paris ou sur Xetra"],
+        ["Achetable en France", "ouvert aux particuliers, coté en France ou sur une plateforme européenne ou suisse"],
         ["Encours", "≥ 100 M€, réexaminé à chaque mise à jour"]]}
 
 

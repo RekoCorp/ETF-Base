@@ -105,3 +105,13 @@ def test_firds_keeps_active_etfs_and_merges_venues():
     assert list(out) == ["FR001400U5Q4"]                       # fonds non-ETF et ETF radié exclus
     assert out["FR001400U5Q4"]["venues"] == {"XPAR", "XETR"}   # un seul ISIN, deux places
     assert firds.venue_labels({"XPAR", "XETR", "ZZZZ"}) == "Paris, Xetra, +1 autre(s)"
+
+
+def test_six_keeps_only_etfs():
+    from etfbase.sources import six
+    text = ("ShortName;ISIN;TradingBaseCurrency;ProductLine;ValorSymbol;IssuerNameFull\n"
+            "$ High Yld Corp Bnd Enhncd Act;IE000T9NSP89;USD;ET;UHEB;iShares III plc\n"
+            "2Xideas Gl MidC Lib CHF SC;LU2001262208;CHF;PF;2XMC;Global Funds Management S.A.\n")
+    out = six.parse(text)
+    assert list(out) == ["IE000T9NSP89"]
+    assert out["IE000T9NSP89"]["mnemonic"] == "UHEB" and out["IE000T9NSP89"]["venues"] == {"XSWX"}

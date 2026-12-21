@@ -35,7 +35,7 @@ fixé à sa création et ne change pas avec le temps.
 | Distribution | Parts capitalisantes uniquement |
 | Couverture de change | Parts couvertes et non couvertes, signalées dans la colonne « Change » |
 | Type | ETF et ETC uniquement : aucune crypto, aucun ETN ; toutes devises |
-| Achetable en France | Part ouverte aux particuliers (code CFI du registre ESMA) et cotée à Paris ou sur Xetra |
+| Achetable en France | Part ouverte aux particuliers (code CFI du registre ESMA), cotée en France ou sur une plateforme européenne ou suisse |
 | Encours | 100 M€ minimum, réexaminé à chaque passage : un ETF plus petit (ou d'encours inconnu) réapparaît dès qu'il passe le seuil |
 
 La distribution (capitalisant/distribuant) vient en priorité du **code CFI officiel** publié par l'ESMA
@@ -56,6 +56,7 @@ Les exclus restent consultables sur le site (« Voir les exclus »), avec la rai
   négociation dans l'UE, toutes bourses confondues (Xetra, Paris, Amsterdam, Milan, Madrid…), avec leurs
   places de cotation. C'est elle qui fait apparaître les ETF cotés seulement à Paris (PEA).
 - **Xetra** (Deutsche Börse) : liste quotidienne avec les codes de cotation.
+- **SIX Swiss Exchange** : liste publique des ETF cotés en Suisse (hors du registre européen).
 - **Euronext** : tentée à chaque passage, ignorée tant que son export reste vide.
 
 Tri gratuit avant tout appel : catégorie, exclusions (levier, crypto, ETN), parts distribuantes,

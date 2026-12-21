@@ -19,7 +19,7 @@ VENUES = {"XETR": "Xetra", "XETA": "Xetra", "XFRA": "Francfort", "XSTU": "Stuttg
           "XMUN": "Munich", "TGAT": "Tradegate", "XPAR": "Paris", "XAMS": "Amsterdam", "XBRU": "Bruxelles",
           "ETFP": "Milan", "XMIL": "Milan", "MTAA": "Milan", "XMAD": "Madrid", "BMEX": "Madrid",
           "XWBO": "Vienne", "XDUB": "Dublin", "XLIS": "Lisbonne", "XSTO": "Stockholm", "XHEL": "Helsinki",
-          "XCSE": "Copenhague", "XOSL": "Oslo", "XWAR": "Varsovie"}
+          "XCSE": "Copenhague", "XOSL": "Oslo", "XWAR": "Varsovie", "XSWX": "SIX Suisse", "XVTX": "SIX Suisse"}
 
 
 def latest_files(session=requests, days=21):

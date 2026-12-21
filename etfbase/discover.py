@@ -4,6 +4,7 @@ Usage : python -m etfbase.discover [--budget N]
 Sources, fusionnées par ISIN (un ETF vu partout = une seule ligne, avec la liste des sources) :
   - ESMA FIRDS : registre officiel de l'UE, toutes bourses (Paris compris), noms complets, places ;
   - Xetra : liste quotidienne de Deutsche Börse, avec les codes de cotation ;
+  - SIX Swiss Exchange : ETF cotés en Suisse (hors du registre européen) ;
   - Euronext : tentée, ignorée si son export est vide.
 Ensuite, gratuitement et sans appel réseau : catégorie, exclusions (levier, crypto, ETN),
 parts distribuantes écartées, une seule part par fonds. Seuls les survivants sont enrichis via
@@ -17,7 +18,7 @@ from . import CONFIG
 from .isin import is_valid_isin
 from .model import load_curated, load_candidates, save_candidates
 from .dedupe import fund_key, is_accumulating
-from .sources import xetra, euronext, firds, market
+from .sources import xetra, euronext, firds, six, market
 
 # Produits à exclure d'office : levier, vente à découvert, couvertures quotidiennes.
 EXCLUDE = ("LEVERAGED", " LEV ", "SHORT", " 2X", " 3X", " -1X", "DAILY", "INVERSE", " BEAR", " BULL",
@@ -51,6 +52,7 @@ def collect(settings):
         ("FIRDS", firds.load_etfs, ()),
         ("Xetra", lambda: xetra.load_etps(settings["xetra"]), (".DE", ".F")),
         ("Euronext", euronext.load_etfs, (".PA", ".AS")),
+        ("SIX", six.load_etfs, (".SW",)),
     )
     for label, loader, suffixes in sources:
         try:
@@ -109,7 +111,7 @@ def main():
 
     # 1) Tri gratuit, sans appel réseau.
     kept, stats = {}, {"univers": len(universe), "hors catégorie": 0, "exclus (levier, crypto, ETN)": 0,
-                       "distribuants": 0, "réservés aux professionnels": 0, "non cotés à Paris ni sur Xetra": 0,
+                       "distribuants": 0, "réservés aux professionnels": 0,
                        "autre part du même fonds": 0, "déjà dans ta base": 0}
     for isin, x in universe.items():
         if not is_valid_isin(isin):
@@ -131,9 +133,6 @@ def main():
             continue
         if firds.cfi_professional_only(x["cfi"]):
             stats["réservés aux professionnels"] += 1
-            continue
-        if not ({"XPAR", "XETR", "XETA"} & x["venues"]):
-            stats["non cotés à Paris ni sur Xetra"] += 1
             continue
         key = (fund_key(name) or isin, cat)
         cand = dict(isin=isin, name=name, category=cat, x=x)
@@ -192,7 +191,7 @@ def main():
     if fresh:
         lines += ["## Nouveaux ETF", ""] + [f"- `{c['isin']}` {c['name']} → {c['suggested_category']}" for c in fresh] + [""]
     if gone:
-        lines += ["## Retirés (plus cotés nulle part dans l'UE)", ""] + [f"- `{c['isin']}` {c['name']}" for c in gone] + [""]
+        lines += ["## Retirés (plus cotés nulle part dans l'UE ni en Suisse)", ""] + [f"- `{c['isin']}` {c['name']}" for c in gone] + [""]
     (REPORTS / "discovery.md").write_text("\n".join(lines), encoding="utf-8")
 
 

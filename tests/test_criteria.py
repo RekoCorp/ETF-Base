@@ -50,6 +50,7 @@ def test_futures_etc_excluded_and_manual_replication():
 def test_professional_only_and_france():
     from etfbase.criteria import buyable_in_france
     assert buyable_in_france(dict(cfi="CEOGEQ", venues="Xetra")) is False      # réservé aux pros
-    assert buyable_in_france(dict(cfi="CEOGES", venues="Milan")) is False
+    assert buyable_in_france(dict(cfi="CEOGES", venues="Milan")) is True          # plateforme européenne
+    assert buyable_in_france(dict(cfi="", venues="SIX Suisse")) is True           # Suisse
     assert buyable_in_france(dict(cfi="CEOGES", venues="Paris, Milan")) is True
     assert buyable_in_france(dict(cfi="", venues="")) is None

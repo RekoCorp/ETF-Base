@@ -87,16 +87,16 @@ def distribution_source(row):
 
 
 def buyable_in_france(row):
-    """Achetable par un particulier en France : part non réservée aux professionnels (CFI) et cotée
-    à Paris ou sur Xetra, les deux places accessibles chez tous les courtiers français.
-    None = places inconnues (ETF absent du registre ESMA) : on ne conclut pas."""
+    """Achetable par un particulier en France : part non réservée aux professionnels (code CFI) et
+    cotée en France ou admise sur une plateforme de l'Union européenne ou de Suisse
+    (registre ESMA FIRDS, Xetra, SIX). None = places inconnues : on ne conclut pas."""
     from .sources.firds import cfi_professional_only
     if cfi_professional_only(row.get("cfi")):
         return False
     venues = row.get("venues") or ""
     if not venues:
         return None
-    return "Paris" in venues or "Xetra" in venues
+    return True
 
 
 def check(row, role, crit):
@@ -131,7 +131,7 @@ def check(row, role, crit):
         elif acc is None:
             reasons.append("capitalisation non confirmée")
     if crit.get("achetable_france") and buyable_in_france(row) is False:
-        reasons.append("non achetable en France (réservé aux professionnels, ou coté ni à Paris ni sur Xetra)")
+        reasons.append("non achetable en France (part réservée aux investisseurs professionnels)")
     if crit.get("couverture_change") == "jamais" and hedging(name).startswith("Couvert"):
         reasons.append("part couverte en change")
     return reasons

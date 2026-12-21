@@ -7,6 +7,7 @@ def run(monkeypatch, tmp_path, firds_list, xetra_list, previous, argv):
     monkeypatch.setattr(discover.firds, "load_etfs", lambda: firds_list)
     monkeypatch.setattr(discover.xetra, "load_etps", lambda cfg: xetra_list)
     monkeypatch.setattr(discover.euronext, "load_etfs", lambda: (_ for _ in ()).throw(RuntimeError("vide")))
+    monkeypatch.setattr(discover.six, "load_etfs", lambda: {})
     monkeypatch.setattr(discover.market, "fetch", lambda syms, period: calls.append(list(syms)) or {"perf_1y": 5.0})
     monkeypatch.setattr(discover.market, "resolve_symbols", lambda isin: [isin[:4] + ".PA"])
     monkeypatch.setattr(discover, "load_curated", lambda: [{"isin": "IE00B4ND3602"}])
