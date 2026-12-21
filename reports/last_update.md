@@ -1,10 +1,10 @@
-# Mise à jour du 2026-12-20
+# Mise à jour du 2026-12-21
 
 114 ETF suivis.
 
 ## Régime de marché (LA LADA, ch. 45) : quadrant 2, Croissance inflationniste
 
-- Croissance (actions / pétrole) : au-dessus de la moyenne 7 ans (+24.1 %)
+- Croissance (actions / pétrole) : au-dessus de la moyenne 7 ans (+21.0 %)
 - Inflation (or / obligations longues) : au-dessus de la moyenne 7 ans (+69.0 %)
 - Or vers le haut de sa fourchette (≤ 35 %), obligations vers le bas (≥ 15 %).
 
