@@ -54,3 +54,9 @@ def test_professional_only_and_france():
     assert buyable_in_france(dict(cfi="", venues="SIX Suisse")) is True           # Suisse
     assert buyable_in_france(dict(cfi="CEOGES", venues="Paris, Milan")) is True
     assert buyable_in_france(dict(cfi="", venues="")) is None
+
+
+def test_non_european_and_leveraged_never_enter():
+    assert ok("JP3027650005", "NEXT FUNDS Nikkei 225 Leveraged Index ETF", "Actions")
+    assert any("hors d'Europe" in r for r in ok("JP3027630007", "NEXT FUNDS TOPIX ETF", "Actions", cfi="CEOGES"))
+    assert ok("IE00B4L5Y983", "iShares Core MSCI World UCITS ETF USD (Acc)", "Actions", cfi="CEOGES") == []

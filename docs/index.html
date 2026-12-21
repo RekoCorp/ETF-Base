@@ -107,9 +107,8 @@
 
 <script>
 const COLS = [
-  ["star","★"],["name","ETF"],["links","Fiches"],["category","Catégorie"],["issuer","Émetteur"],
-  ["currency","Devise"],["pea","PEA"],["distribution","Distribution"],["replication","Réplication"],
-  ["hedging","Change"],["ter","Frais %",1]
+  ["star","★"],["name","ETF"],["links","Fiches"],["category","Catégorie"],["aum_eur","Encours (€)",1],
+  ["currency","Devise"],["pea","PEA"],["replication","Réplication"],["hedging","Change"],["ter","Frais %",1]
 ];
 let rows = [], rowsByIsin = {}, sortKey = "category", sortDir = 1;
 // Lignes mises de côté : gardées dans ce navigateur (chaque appareil a sa propre liste).
@@ -136,10 +135,10 @@ function cell(r, k) {
     }
     case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
     case "links": return `<td>${lnk(r)}</td>`;
+    case "aum_eur": return `<td class="num" title="Encours du fonds (actifs gérés)${r.aum_source ? " · source : " + esc(r.aum_source) : ""}">${money(r.aum_eur)}</td>`;
     case "star": { const on = saved.has(r.isin);
       return `<td><button class="starbtn ${on ? "on" : ""}" data-isin="${esc(r.isin)}" aria-label="${on ? "Retirer des lignes mises de côté" : "Mettre de côté"}" title="${on ? "Retirer des lignes mises de côté" : "Mettre de côté"}">${on ? "★" : "☆"}</button></td>`; }
     case "ter": return `<td class="num ${r.best_ter ? "best" : ""}" title="${r.best_ter ? "Moins cher de la catégorie" : ""}">${fmt(r.ter)}</td>`;
-    case "aum_eur": return `<td class="num" title="Converti en euros depuis la devise du fonds">${money(r.aum_eur)}</td>`;
     case "age_years": return `<td class="num">${fmt(r.age_years, 1)}${r.age_years >= 4.9 ? "+" : ""}</td>`;
     case "pea": return `<td>${r.pea ? '<span class="tag">PEA</span>' : ""}</td>`;
     case "ch69": return `<td class="${r.ch69_ok ? "ok" : (r.ch69_notes ? "neg" : "")}" title="${esc(r.ch69_notes || "Tous les critères évalués sont remplis")}">${esc(r.ch69)}</td>`;

@@ -126,8 +126,11 @@ def build_rows():
         row["source"] = "base"
         row.update(BASE_VENUES.get(r["isin"], {}))
         row["aum_eur"] = _aum_eur(m_aum(metrics, r["isin"]), r["name"], r.get("fund_currency"))
-        if row["aum_eur"] is None and r.get("aum_manual_eur"):
+        row["aum_source"] = "Yahoo Finance, converti en euros" if row["aum_eur"] is not None else ""
+        # Un encours vérifié et daté dans ta base passe AVANT Yahoo (qui confond parfois avec le fonds américain).
+        if r.get("aum_manual_eur"):
             row["aum_eur"] = float(r["aum_manual_eur"])      # saisi dans ta base (date dans aum_manual_date)
+            row["aum_source"] = f"saisi dans la base le {r.get('aum_manual_date', '')}"
         row.update(links(r["isin"], r["issuer"]))
         p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"
@@ -150,6 +153,7 @@ def build_rows():
                    domicile=domicile(c["isin"]), pea="PEA" in c["name"].upper())
         row["role"] = lada.role_of(row["category"], LCFG, c["isin"])
         row["aum_eur"] = _aum_eur(c.get("aum"), c["name"], "")
+        row["aum_source"] = "Yahoo Finance, converti en euros" if row["aum_eur"] is not None else ""
         p, n, fails, unknown = lada.support_checks(row if row["ter"] else dict(row, ter="0"), c, LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"
         row["ch69_ok"] = n > 0 and p == n

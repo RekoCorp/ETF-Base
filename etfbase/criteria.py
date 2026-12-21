@@ -110,9 +110,15 @@ def check(row, role, crit):
     dom = domicile(row["isin"])
     atype = row.get("asset_type", "")
     name = row.get("name", "")
+    from .discover import EXCLUDE
+    if any(w in up for w in EXCLUDE):
+        reasons.append("levier, vente à découvert, crypto ou ETN")
     if crit["structure"] in ("ucits_et_etc_physiques", "ucits_seulement"):
+        from .isin import EEA
         if dom == "US" or atype == "ETF US":
             reasons.append("fonds américain, pas UCITS")
+        elif atype == "ETF" and dom not in EEA and dom not in ("JE", "GB", "XS", "CH"):
+            reasons.append(f"fonds domicilié hors d'Europe ({dom}), pas UCITS")
         elif atype == "ETP crypto" or role == "Crypto":
             reasons.append("ETP crypto : dette de l'émetteur, pas un fonds")
         elif atype == "ETC" or dom in ("JE", "GB", "XS", "CH"):

@@ -56,8 +56,8 @@ def build_pool(today=None):
                          cfi=BASE.get(r["isin"], {}).get("cfi", ""), venues=BASE.get(r["isin"], {}).get("venues", ""),
                          fund_currency=r.get("fund_currency", ""),
                          pea=r["pea"] == "true", status=r["status"], asset_type=r["asset_type"],
-                         aum=(aum_eur(_f(m.get("aum")), r["name"], r.get("fund_currency"))
-                              if _f(m.get("aum")) is not None else _f(r.get("aum_manual_eur"))), age=_age_years(m, today), perf_3y_ann=_f(m.get("perf_3y_ann")),
+                         aum=(_f(r.get("aum_manual_eur")) if _f(r.get("aum_manual_eur")) is not None
+                              else aum_eur(_f(m.get("aum")), r["name"], r.get("fund_currency"))), age=_age_years(m, today), perf_3y_ann=_f(m.get("perf_3y_ann")),
                          perf_1y=_f(m.get("perf_1y")), vol_1y=_f(m.get("vol_1y")),
                          max_drawdown_5y=_f(m.get("max_drawdown_5y")),
                          auto_status=m.get("auto_status", ""), source="base"))
