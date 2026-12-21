@@ -7,7 +7,7 @@ CFG = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))
 CATS, REGS = set(CFG["categories"]), set(CFG["regions"])
 BASE = dict(isin="FR0011550185", name="BNP Paribas Easy S&P 500 UCITS ETF", category="Actions USA",
             asset_type="ETF", issuer="BNP Paribas", ticker="ESE", fund_currency="EUR", pea="true",
-            region="USA", ter="0.14", distribution="", replication="", liquidity_manual="", status="active", comment="", reviewed_on="")
+            region="USA", ter="0.14", aum_manual_eur="", aum_manual_date="", distribution="", replication="", liquidity_manual="", status="active", comment="", reviewed_on="")
 
 
 def test_real_data_is_clean():

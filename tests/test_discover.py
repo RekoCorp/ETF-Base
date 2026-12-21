@@ -14,6 +14,7 @@ def run(monkeypatch, tmp_path, firds_list, xetra_list, previous, argv):
     monkeypatch.setattr(discover, "load_candidates", lambda: previous)
     monkeypatch.setattr(discover, "save_candidates", lambda rows: saved.setdefault("rows", rows))
     monkeypatch.setattr("etfbase.REPORTS", tmp_path)
+    monkeypatch.setattr("etfbase.DATA", tmp_path)   # ne jamais écrire dans les vraies données
     monkeypatch.setattr(sys, "argv", ["discover"] + argv)
     discover.main()
     return {r["isin"]: r for r in saved["rows"]}, calls

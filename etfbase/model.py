@@ -8,7 +8,7 @@ import csv
 from . import DATA
 
 CURATED_FIELDS = ["isin", "name", "category", "asset_type", "issuer", "ticker", "fund_currency",
-                  "pea", "region", "ter", "distribution", "replication", "liquidity_manual", "status", "comment", "reviewed_on"]
+                  "pea", "region", "ter", "aum_manual_eur", "aum_manual_date", "distribution", "replication", "liquidity_manual", "status", "comment", "reviewed_on"]
 
 METRIC_FIELDS = ["isin", "figi_found", "figi_name", "listings", "xetra_listed", "xetra_mnemonic",
                  "yahoo_symbol", "quote_currency", "last_price", "aum", "perf_1y", "perf_3y_ann",

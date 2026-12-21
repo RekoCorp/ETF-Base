@@ -126,6 +126,8 @@ def build_rows():
         row["source"] = "base"
         row.update(BASE_VENUES.get(r["isin"], {}))
         row["aum_eur"] = _aum_eur(m_aum(metrics, r["isin"]), r["name"], r.get("fund_currency"))
+        if row["aum_eur"] is None and r.get("aum_manual_eur"):
+            row["aum_eur"] = float(r["aum_manual_eur"])      # saisi dans ta base (date dans aum_manual_date)
         row.update(links(r["isin"], r["issuer"]))
         p, n, fails, unknown = lada.support_checks(r, metrics.get(r["isin"], {}), LCFG)
         row["ch69"] = f"{p}/{n}" if n else "—"

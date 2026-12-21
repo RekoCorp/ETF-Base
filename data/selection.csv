@@ -59,6 +59,7 @@ Obligations USA,CTO,2,LU1920015523,Xtrackers II US Treasuries 1-3 UCITS ETF 1C,0
 Obligations entreprises Europe,CTO,1,LU0478205379,Xtrackers EUR Corporate Bond UCITS ETF,0,0.12,4740,16.8,1.01,2.59,3.41,-17.22,base,encours 4 740 M,
 Obligations entreprises Europe,CTO,2,LU2037748774,Amundi Index Solutions - Amundi EUR Corporate Bond 0-3Y ESG UCITS ETF DR (C),0,0.12,4006,7.0,1.47,2.93,1.82,-7.07,auto (Xetra),encours 4 006 M,
 Obligations entreprises Europe,CTO,3,LU1109943388,Xtrackers II EUR High Yield Corporate Bond UCITS ETF 1C,0,0.2,2941,9.8,1.12,3.86,4.54,-23.86,auto (Xetra),encours 2 941 M,
+Obligations souveraines Japon,CTO,1,LU0952581584,Xtrackers II Japan Govt Bond UCITS ETF,0,0.15,683,13.1,0.72,-8.69,10.36,-55.67,base,encours 683 M,
 Obligations souveraines indiennes,CTO,1,IE000YSUEJ32,L&G India INR Government Bond UCITS ETF USD Accumulating,0,0.39,502,3.2,11.19,3.43,10.13,-17.95,auto (Xetra),encours 502 M,
 Or,CTO,1,JE00B1VS3770,WisdomTree Physical Gold,0,0.39,6206,18.0,-9.01,21.45,26.96,-37.24,base,encours 6 206 M,
 Or,CTO,2,IE00BQQP9F84,VanEck Gold Miners UCITS ETF,0,0.53,4040,11.6,-1.85,36.49,49.09,-46.04,auto (Xetra),encours 4 040 M,

@@ -30,6 +30,13 @@ def check(rows, categories, regions):
             errors.append(f"{where}: région inconnue '{r['region']}'")
         if r["status"] not in STATUSES:
             errors.append(f"{where}: statut '{r['status']}' hors {sorted(STATUSES)}")
+        if r.get("aum_manual_eur"):
+            try:
+                float(r["aum_manual_eur"])
+            except ValueError:
+                errors.append(f"{where}: aum_manual_eur doit être un nombre en euros")
+            if not r.get("aum_manual_date"):
+                errors.append(f"{where}: aum_manual_date obligatoire avec un encours saisi à la main")
         if r.get("replication", "") not in ("", "physique", "synthétique"):
             errors.append(f"{where}: replication doit valoir physique, synthétique ou rester vide")
         if r.get("distribution", "") not in ("", "capitalisant", "distribuant"):
