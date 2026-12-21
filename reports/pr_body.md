@@ -1,6 +1,10 @@
 # Sélection automatique
 
 42 gagnants : 35 pour le compte-titres, 7 pour le PEA. Règle : le plus diversifié, puis le plus gros fonds (config/selection.yml).
+
+## Changements de n° 1 depuis la dernière fois
+
+- **Actions France (CTO)** : Amundi CAC 40 UCITS ETF S Acc → **Amundi CAC 40 UCITS ETF Acc** (diversifié sur tous les secteurs · encours 709 M)
 # Découverte du 2026-12-21
 
 Sources : FIRDS 8332, Xetra 3749, SIX 2171 ; incidents : Euronext indisponible : export sans ligne de données (Euronext exige une session de navigateur) ; FIRDS couvre déjà Paris
@@ -14,8 +18,8 @@ Tri : univers 8935 ; hors catégorie 5593 ; exclus (levier, crypto, ETN) 721 ; d
 
 ## Régime de marché (LA LADA, ch. 45) : quadrant 2, Croissance inflationniste
 
-- Croissance (actions / pétrole) : au-dessus de la moyenne 7 ans (+23.8 %)
-- Inflation (or / obligations longues) : au-dessus de la moyenne 7 ans (+67.8 %)
+- Croissance (actions / pétrole) : au-dessus de la moyenne 7 ans (+23.9 %)
+- Inflation (or / obligations longues) : au-dessus de la moyenne 7 ans (+67.5 %)
 - Or vers le haut de sa fourchette (≤ 35 %), obligations vers le bas (≥ 15 %).
 
 _À lire une fois par trimestre, pas entre deux revues (ch. 45, test de violation)._

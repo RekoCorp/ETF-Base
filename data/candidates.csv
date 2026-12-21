@@ -12,7 +12,7 @@ CA46438J2020,iShares S&P 500 3% Capped Index ETF USD Units,,Actions USA,2026-12-
 CA65443T2039,Ninepoint Energy Fund Series ETF,,Énergie fossile (pétrole & gaz),2026-12-21,FIRDS,+1 autre(s),CEOJLU,CAD,2026-12-21,1.8,1551341184,2021-05-11,5.85,49.34,26.89,224.73,,,27.01,-35.78,NNRG.TO
 CA74640V1022,Purpose Enhanced Dividend Fund ETF shares,,Dividendes,2026-12-21,FIRDS,+1 autre(s),CEOJLU,CAD,2026-12-21,0.8,246116448,2013-02-20,1.29,10.11,12.31,43.72,131.55,8.76,8.37,-30.64,PDIV.TO
 CA74641Y1051,Purpose SpaceX (SPCX) Yield Shares ETF – ETF SHARES,,Spatial,2026-12-21,FIRDS,+1 autre(s),CEOXXX,CAD,2026-12-21,,36186216,2026-06-16,10.18,,,,,,77.62,-50.68,SPXY.NE
-CA92205Y1051,Vanguard S&P 500 Index ETF,,Actions USA,2026-12-21,FIRDS,+1 autre(s),CECXMX,CAD,2026-12-21,0.09,36518113280,2012-11-08,6.33,14.02,19.87,86.43,310.78,15.18,15.74,-27.43,VFV.TO
+CA92205Y1051,Vanguard S&P 500 Index ETF,,Actions USA,2026-12-21,FIRDS,+1 autre(s),CECXMX,CAD,2026-12-21,0.09,36518113280,2012-11-08,6.32,14.01,19.87,86.41,310.74,15.17,15.74,-27.43,VFV.TO
 CH1233056329,UBS Carbon Compensated Gold ET ETFS,,Or,2026-12-21,FIRDS,+2 autre(s),CEOGCU,USD,2026-12-21,,,,,,,,,,,,
 CH1415798466,UBS Overnight Rate SF ETF USD acc,USDON,Cash USD,2026-12-21,FIRDS+SIX,"SIX Suisse, +3 autre(s)",CEOGEU,USD,2026-12-21,0.05,321290944,2026-11-02,0.35,,,,,,,-0.03,USDON.SW
 DE000A0S9GB0,Xetra-Gold,4GLD,Or,2026-12-20,Xetra,Xetra,,,2026-12-21,,,2009-11-13,0.94,-9.03,21.97,114.66,198.44,11.55,26.95,-36.79,4GLD.DE
@@ -32,7 +32,7 @@ DE000ETFL698,Deka Euro Corp. 0-3 Liq. UCITS Inhaber-Anteile,EFQB,Obligations ent
 DE000EWG4CR2,EUWAX GOLD CORE XAU,EWGC,Or,2026-12-20,Xetra,Xetra,,,2026-12-21,,,,,,,,,,,,
 DE000EWG4TR6,EUWAX GOLD TRACEABLE XAU,EWGT,Or,2026-12-20,Xetra,Xetra,,,2026-12-21,,,,,,,,,,,,
 DK0061137619,PortfolioMan Lundgr Inv-China kl n EUR,,Actions Chine,2026-12-21,FIRDS,Copenhague,CEOGES,EUR,2026-12-21,,,,,,,,,,,,
-DK0063179288,Maj Invest UCITS ETF Solar Wind Nuclear,,Énergies renouvelables,2026-12-21,FIRDS,"Copenhague, +7 autre(s)",CEOGES,DKK,2026-12-21,,,2024-11-18,8.77,-3.18,,,,,21.42,-28.6,MAJSWN.CO
+DK0063179288,Maj Invest UCITS ETF Solar Wind Nuclear,,Énergies renouvelables,2026-12-21,FIRDS,"Copenhague, +7 autre(s)",CEOGES,DKK,2026-12-21,,,,,,,,,,,,
 FR0007052782,Amundi CAC 40 UCITS ETF Dist,,Actions France,2026-12-20,FIRDS,"Paris, +37 autre(s)",CEOJEU,EUR,2026-12-21,0.25,4207956736,2008-01-02,1.98,4.91,6.44,32.28,121.9,8.3,14.96,-54.94,CAC.PA
 FR0010150458,BNP Paribas Easy CAC 40 ESG UCITS ETF,XEYX,Actions France,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +34 autre(s)",CEOJEU,EUR,2026-12-21,,202763760,2021-10-12,2.2,1.1,5.86,28.14,,,16.2,-23.07,XEYX.DE
 FR0010245514,Amundi Japan TOPIX II UCITS ETF EUR Dist,LYY4,Actions Japon,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +39 autre(s)",CEOJEU,EUR,2026-12-21,0.45,,2009-11-13,4.59,24.17,16.48,62.15,111.85,7.8,20.07,-28.62,LYY4.DE
@@ -63,10 +63,10 @@ FR0013412285,Amundi PEA S&P 500 Screened UCITS ETF - Acc,,Actions USA,2026-12-20
 FR0013412293,Amundi PEA S&P 500 Screened UCITS ETF - EUR Hedged Acc,,Actions USA,2026-12-20,FIRDS,"Paris, +24 autre(s)",CEOJEU,EUR,2026-12-21,,1319603712,2019-04-25,-0.92,-0.11,12.33,38.3,,,15.65,-34.33,P500H.PA
 FR0013470853,Multi Units France Amundi MSCI Europe UCITS ETF Acc,,Actions Europe,2026-12-21,FIRDS,+1 autre(s),CEXXXX,EUR,2026-12-21,,,,,,,,,,,,
 FR0014002CG3,Amundi MSCI New Energy UCITS ETF Acc,,Énergies renouvelables,2026-12-20,FIRDS,"Milan, Paris, +28 autre(s)",CEXGXX,EUR,2026-12-21,,,2026-02-23,6.51,,,,,,27.78,-27.84,FR0014002CG3.SG
-FR0014003N93,Amundi MSCI World Swap II UCITS ETF EUR Hedged Acc,,Actions Monde,2026-12-20,FIRDS,"Paris, +26 autre(s)",CEOGES,EUR,2026-12-21,,,2021-06-02,0.88,6.74,14.76,51.61,,,13.88,-23.55,WLDHC.PA
+FR0014003N93,Amundi MSCI World Swap II UCITS ETF EUR Hedged Acc,,Actions Monde,2026-12-20,FIRDS,"Paris, +26 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 FR001400KH45,Amundi PEA MSCI USA Value Advanced UCITS ETF - Acc,,Actions USA,2026-12-20,FIRDS,"Paris, +22 autre(s)",CEOGEU,EUR,2026-12-21,,42681724,2024-03-27,2.61,19.79,,,,,13.22,-23.7,USVE.PA
 FR001400YYJ0,Finanzen.net MSCI World UCITS ETF Acc,FINZ,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGEU,USD,2026-12-21,,58769640,2025-09-15,2.98,18.16,,,,,13.24,-16.34,FINZ.DE
-FR001400ZGQ9,Amundi CAC 40 UCITS ETF S Acc,,Actions France,2026-12-20,FIRDS,"Paris, +19 autre(s)",CEOGES,EUR,2026-12-21,,4207956736,2025-06-06,1.91,4.86,,,,,14.88,-11.17,CA40.PA
+FR001400ZGQ9,Amundi CAC 40 UCITS ETF S Acc,,Actions France,2026-12-20,FIRDS,"Paris, +19 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 FR001400ZGS5,Amundi PEA SP 500 Scrn UCITS ETF S-Acc,,Actions USA,2026-12-20,FIRDS,"Paris, +16 autre(s)",CEOGEU,EUR,2026-12-21,,1319603712,2025-06-06,1.64,12.31,,,,,14.9,-11.33,PSPS.PA
 FR0014017NX3,Amundi PEA Global (MSCI ACWI) UCITS ETF Acc,,Actions Monde,2026-12-20,FIRDS,"Paris, +12 autre(s)",CEOGEU,EUR,2026-12-21,,115302024,2026-07-06,3.02,,,,,,15.85,-8.59,GPEA.PA
 FR0014018UB2,CM-AM S&P 500 UCITS ETF C EUR,,Actions USA,2026-12-20,FIRDS,"Paris, +6 autre(s)",CEOGLS,EUR,2026-12-21,,272406848,2026-09-21,2.85,,,,,,23.1,-9.86,CMSP.PA
@@ -82,217 +82,217 @@ HK0000711199,CHINAAMC Hang Seng Biotech ETF,,Génomique & santé,2026-12-21,FIRD
 HK0000804119,ChinaAMC MSCI China A 50 Connect ETF,,Actions Chine,2026-12-21,FIRDS,+1 autre(s),CEOXLU,HKD,2026-12-21,0.3,523840000,2021-12-13,-14.51,-21.22,5.84,,,,24.56,-46.31,2839.HK
 HK2801040828,iShares Core MSCI China ETF,,Actions Chine,2026-12-21,FIRDS,+5 autre(s),CEOJES,HKD,2026-12-21,,10965343232,2008-01-02,-3.14,-21.58,5.55,-21.39,17.66,1.64,22.83,-67.41,2801.HK
 HK2823028546,iShares FTSE China A50 ETF,,Actions Chine,2026-12-21,FIRDS,+2 autre(s),CEOJES,HKD,2026-12-21,,10726131712,2024-04-24,-0.63,-9.85,,,,,18.05,-27.66,2823.HK
-IE00003M6Z62,Xtrackers Stoxx Europe 600 II UCITS ETF 1C,X600,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGES,EUR,2026-12-21,,39857824,2026-08-18,1.76,,,,,,12.85,-5.78,X600.DE
+IE00003M6Z62,Xtrackers Stoxx Europe 600 II UCITS ETF 1C,X600,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE00004S2680,Vanguard Funds PLC - Vanguard EUR Eurozone Government Bond 1-3 Year UCITS ETF EUR Accumulating,VEGF,Obligations Europe,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGBS,EUR,2026-12-21,,225032864,2025-03-11,0.63,1.06,,,,,1.47,-1.26,VEGF.DE
 IE0000529V99,iShares $ Treasury Bond 0-1yr UCITS ETF JPY Hedged (Acc),,Yen,2026-12-21,FIRDS,+4 autre(s),CEOGBS,JPY,2026-12-21,,,,,,,,,,,,
 IE00006UUVE1,UBS MSCI ACWI PAB ETF hAUD acc,ACPAA,Actions Monde,2026-12-21,SIX,SIX Suisse,,AUD,2026-12-21,,,,,,,,,,,,
-IE0000CRTTJ9,Amundi MSCI World ESG Broad Transition UCITS ETF EUR Hedged Acc,LWCH,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,EUR,2026-12-21,0.25,2552084992,2025-09-11,0.63,7.43,,,,,14.17,-10.26,LWCH.DE
-IE0000FCGYF9,Invesco Markets plc - Invesco S&P China A MidCap 500 Swap UCITS ETF,C5ME,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,19987150,2022-05-05,-1.24,50.16,20.56,,,,72.95,-39.1,C5ME.DE
-IE0000H445G8,VanEck New China UCITS ETF,CNIE,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.6,6505519,2021-09-24,5.5,-0.8,5.35,-20.04,,,17.29,-49.23,CNIE.F
+IE0000CRTTJ9,Amundi MSCI World ESG Broad Transition UCITS ETF EUR Hedged Acc,LWCH,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,EUR,2026-12-21,0.25,,,,,,,,,,,
+IE0000FCGYF9,Invesco Markets plc - Invesco S&P China A MidCap 500 Swap UCITS ETF,C5ME,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0000H445G8,VanEck New China UCITS ETF,CNIE,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.6,,,,,,,,,,,
 IE0000K7HU41,Xtrackers MSCI USA Information ETFS,,Actions USA,2026-12-21,FIRDS,+2 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0000MK7GG1,Goldman Sachs EUR Government Bond Active UCITS ETF EUR Acc,GEUR,Or,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGBS,EUR,2026-12-21,0.15,7801937,2025-12-22,2.09,,,,,,4.6,-5.63,GEUR.DE
-IE0000MMQ5M5,Xtrackers MSCI USA ESG UCITS ETF 2C EUR Hedged,XZME,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +26 autre(s)",CEOGES,EUR,2026-12-21,0.2,,2022-04-08,-0.74,0.48,12.24,,,,16.58,-22.41,XZME.DE
+IE0000MMQ5M5,Xtrackers MSCI USA ESG UCITS ETF 2C EUR Hedged,XZME,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +26 autre(s)",CEOGES,EUR,2026-12-21,0.2,,,,,,,,,,,
 IE0000N55FP4,iShares MSCI Europe Small Cap ETFS,ESCE,Actions Europe,2026-12-21,FIRDS+SIX,"Amsterdam, SIX Suisse, +14 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE0000RZCP41,WisdomTree Gold and Precious M ETFS,WTPM,Or,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +17 autre(s)",CEOGCS,USD,2026-12-21,,,,,,,,,,,,
 IE0000SPZI93,iShares Euro Overnight Rate Swap UCITS ETF MXN Hedged (Acc),,Cash EUR,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
 IE0000TZZ2B2,Invesco S&P 500 Equal Weight Swap UCITS ETF Acc,RSPS,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGMS,USD,2026-12-21,0.2,996155136,2025-01-17,3.34,23.95,,,,,10.77,-21.65,RSPS.DE
 IE0000U2ASV9,iShares $ Treasury Bond 3-7yr UCITS ETF GBP Hedged (Acc),,Obligations USA,2026-12-21,FIRDS,+2 autre(s),CEOGBS,GBP,2026-12-21,0.1,,2024-05-13,0.62,-0.54,,,,,3.27,-4.11,CBGA.L
 IE0000VKUF67,Fidelity EUR Corp Bond Research Enhanced PAB UCITS ETF UCITS ETF Acc,FEIA,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +20 autre(s)",CEOGBS,EUR,2026-12-21,0.2,,2024-06-18,0.86,0.57,,,,,3.29,-2.97,FEIA.DE
-IE0000VX9GN7,BNP PARIBAS Easy ICAV - BNP Paribas Easy S&P 500 Scored and Screened UCITS ETF USD CAP,IN0A,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,,,2023-07-24,-0.91,4.25,14.83,,,,15.11,-19.11,IN0A.DE
+IE0000VX9GN7,BNP PARIBAS Easy ICAV - BNP Paribas Easy S&P 500 Scored and Screened UCITS ETF USD CAP,IN0A,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0000WGENQ0,Fineco AM MSCI ACWI IMI Cyber Security UCITS ETF J Acc,,Actions Monde,2026-12-21,FIRDS,"Milan, +2 autre(s)",CEOGLS,EUR,2026-12-21,,,2026-10-12,27.33,,,,,,,-18.74,FAMMAJ.MI
-IE0000ZVYDH0,Amundi MSCI ACWI SRI PAB UCITS ETF,WELB,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,,62034400,2022-08-22,0.59,9.37,11.9,,,,17.34,-17.94,WELB.DE
-IE00016PSX47,Amundi MSCI World ESG Selection UCITS ETF ACC,MWOP,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.18,,2023-07-07,-0.73,17.89,16.77,,,,12.88,-21.85,MWOP.DE
+IE0000ZVYDH0,Amundi MSCI ACWI SRI PAB UCITS ETF,WELB,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE00016PSX47,Amundi MSCI World ESG Selection UCITS ETF ACC,MWOP,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.18,,,,,,,,,,,
 IE00019GPKX6,iShares MSCI ACWI UCITS ETF ETFS,,Actions Monde,2026-12-21,FIRDS,+2 autre(s),CEOGES,SGD,2026-12-21,,,,,,,,,,,,
-IE0001A541Y3,JPMorgan ETFs (Ireland) ICAV - Japan Research Enhanced Index Equity Active UCITS ETF JPY (acc),JJEJ,Yen,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +19 autre(s)",CEOGES,JPY,2026-12-21,0.25,,2022-10-18,0.93,12.02,18.51,,,,24.19,-21.34,JJEJ.SW
-IE0001ARVVZ9,iShares S&P 500 3% Capped UCITS ETF EUR Hedged (Acc),CEPP,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +17 autre(s)",CEOGES,EUR,2026-12-21,0.23,,2026-05-11,1.34,,,,,,14.62,-9.61,CEPP.DE
-IE0001DKJVC2,Amundi MSCI World Minimum Volatility Screened Factor UCITS ETF USD Acc,WMMV,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,USD,2026-12-21,0.25,726060672,2024-11-21,3.8,20.69,,,,,8.99,-12.96,WMMV.DE
-IE0001GSQ2O9,Amundi MSCI World ESG Broad Transition UCITS ETF Acc,LWCU,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +32 autre(s)",CEOGES,EUR,2026-12-21,0.2,2552084992,2023-12-05,11.53,26.44,18.58,,,,16.14,-19.87,LWCU.DE
+IE0001A541Y3,JPMorgan ETFs (Ireland) ICAV - Japan Research Enhanced Index Equity Active UCITS ETF JPY (acc),JJEJ,Yen,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +19 autre(s)",CEOGES,JPY,2026-12-21,0.25,,,,,,,,,,,
+IE0001ARVVZ9,iShares S&P 500 3% Capped UCITS ETF EUR Hedged (Acc),CEPP,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +17 autre(s)",CEOGES,EUR,2026-12-21,0.23,,,,,,,,,,,
+IE0001DKJVC2,Amundi MSCI World Minimum Volatility Screened Factor UCITS ETF USD Acc,WMMV,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,USD,2026-12-21,0.25,,,,,,,,,,,
+IE0001GSQ2O9,Amundi MSCI World ESG Broad Transition UCITS ETF Acc,LWCU,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +32 autre(s)",CEOGES,EUR,2026-12-21,0.2,,,,,,,,,,,
 IE0001GX77Y5,iShares $ AAA CLO Active UCITS ETF JPY Hedged (Acc),,Yen,2026-12-21,FIRDS,+4 autre(s),CEOGBS,JPY,2026-12-21,,,,,,,,,,,,
-IE0001KK9B39,iShares MSCI World Industrials Sector Advanced UCITS ETF USD (Acc),,Actions Monde,2026-12-21,FIRDS,+9 autre(s),CEOGES,USD,2026-12-21,,187142672,2026-06-29,0.75,,,,,,16.35,-13.62,WSNI.AS
-IE0001TLQX55,Xtrackers S&P 500 GARP UCITS ETF,XUGA,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,6164214,2025-11-10,4.8,17.92,,,,,13.27,-9.34,XUGA.DE
-IE0001XCFC82,HSBC MSCI Japan Islamic Screened UCITS ETF USD Acc,,Actions Japon,2026-12-20,FIRDS,"Paris, +10 autre(s)",CEOGES,USD,2026-12-21,0.3,89142232,2023-09-27,4.29,10.26,12.2,,,,26.69,-20.39,HIJP.L
-IE0001YGXFO5,iShares MSCI World Climate Transition Aware UCITS ETF USD Acc,WCTA,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +8 autre(s)",CEOGES,USD,2026-12-21,0.2,13658081,2024-09-13,-2.88,4.86,,,,,13.37,-16.88,WCTA.SW
-IE00020O1MD6,comdirect S&P All World State Street UCITS ETF USD Unhedged Acc,CD1,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGES,EUR,2026-12-21,,108880712,2026-02-09,3.57,,,,,,15.62,-8.62,CD1.DE
+IE0001KK9B39,iShares MSCI World Industrials Sector Advanced UCITS ETF USD (Acc),,Actions Monde,2026-12-21,FIRDS,+9 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0001TLQX55,Xtrackers S&P 500 GARP UCITS ETF,XUGA,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0001XCFC82,HSBC MSCI Japan Islamic Screened UCITS ETF USD Acc,,Actions Japon,2026-12-20,FIRDS,"Paris, +10 autre(s)",CEOGES,USD,2026-12-21,0.3,,,,,,,,,,,
+IE0001YGXFO5,iShares MSCI World Climate Transition Aware UCITS ETF USD Acc,WCTA,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +8 autre(s)",CEOGES,USD,2026-12-21,0.2,,,,,,,,,,,
+IE00020O1MD6,comdirect S&P All World State Street UCITS ETF USD Unhedged Acc,CD1,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE00021E4FE3,Invesco EUR Corporate Bond ESG Multi-Factor UCITS ETF EUR Acc,ECMA,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +23 autre(s)",CEOGBS,EUR,2026-12-21,,34971940,2022-06-22,0.89,0.67,2.46,,,,3.46,-8.91,ECMA.DE
 IE00028H9QJ8,Xtrackers USD Corporate Green Bond UCITS ETF 1C EUR Hedged Acc,XGUE,Obligations entreprises USA,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGBS,EUR,2026-12-21,0.25,,2021-06-24,0.2,-1.93,1.28,-6.5,,,4.41,-20.86,XGUE.DE
-IE0002DC0IL1,Fineco AM Amundi S&P 500 UCITS ETF Acc,,Actions USA,2026-12-21,FIRDS,"Milan, +7 autre(s)",CEOGES,EUR,2026-12-21,,1796800,2026-07-27,3.05,,,,,,16.56,-8.24,AQUIL.MI
-IE0002EI5AG0,Xtrackers S&P 500 Equal Weight UCITS ETF 2C EUR Hedged,XDEE,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.3,,2021-11-03,0.5,10.62,9.82,25.98,,,11.6,-22.65,XDEE.DE
+IE0002DC0IL1,Fineco AM Amundi S&P 500 UCITS ETF Acc,,Actions USA,2026-12-21,FIRDS,"Milan, +7 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
+IE0002EI5AG0,Xtrackers S&P 500 Equal Weight UCITS ETF 2C EUR Hedged,XDEE,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.3,,,,,,,,,,,
 IE0002G3KSC2,Goldman Sachs Global Credit Plus Active ETF Class EUR Hedged Acc,GCAP,Or,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +19 autre(s)",CEOGBS,EUR,2026-12-21,,,2026-05-11,0.55,,,,,,3.94,-3.71,GCAP.DE
-IE0002GFATQ6,Xtrackers S&P 500 Equal Weight UCITS ETF 3C CHF Hedged,XDEC,Actions USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +4 autre(s)",CEOGES,CHF,2026-12-21,0.3,,2024-05-10,-0.42,7.92,,,,,12.97,-19.28,XDEC.SW
+IE0002GFATQ6,Xtrackers S&P 500 Equal Weight UCITS ETF 3C CHF Hedged,XDEC,Actions USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +4 autre(s)",CEOGES,CHF,2026-12-21,0.3,,,,,,,,,,,
 IE0002MXIF34,Fidelity Clean Energy UCITS ET ETFS,,Énergies renouvelables,2026-12-21,FIRDS,+1 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE0002PG6CA6,VanEck Rare Earth and Strategic Metals UCITS ETF A USD Acc,VVMX,Métaux Industriels,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +36 autre(s)",CEOGES,USD,2026-12-21,0.59,795316992,2021-09-24,2.4,-29.52,-6.46,-54.82,,,46.47,-73.39,VVMX.F
+IE0002PG6CA6,VanEck Rare Earth and Strategic Metals UCITS ETF A USD Acc,VVMX,Métaux Industriels,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +36 autre(s)",CEOGES,USD,2026-12-21,0.59,,,,,,,,,,,
 IE0002PGH0Y5,iShares iBonds Dec 2037 Term $ Corp UCITS ETF MXN Hedged (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE0002QTP7B2,Invesco Global ex USA Enhanced Equity UCITS ETF USD Acc,IQGU,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,1909400,2026-09-28,4.39,,,,,,32.89,-15.89,IQGU.DE
-IE0002RPS3K2,Global X Hydrogen UCITS ETF USD Acc,HYCN,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.5,25329764,2022-02-09,7.52,4.05,2.65,,,,57.42,-83.22,HYCN.DE
-IE0002SCQ8X0,iShares MSCI Japan CTB Enhanced ESG UCITS ETF EUR Hedged Acc,CEB3,Actions Japon,2026-12-20,FIRDS+Xetra,"Xetra, +25 autre(s)",CEOGES,EUR,2026-12-21,0.18,,2024-08-12,2.39,19.35,,,,,22.09,-16.1,CEB3.DE
-IE0002THYAT9,UBS MSCI World ex Mega Cap UCITS ETF USD acc,WXMEG,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,USD,2026-12-21,,17968062,2025-09-08,-0.61,7.64,,,,,12.58,-10.3,WXMEG.SW
+IE0002QTP7B2,Invesco Global ex USA Enhanced Equity UCITS ETF USD Acc,IQGU,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0002RPS3K2,Global X Hydrogen UCITS ETF USD Acc,HYCN,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.5,,,,,,,,,,,
+IE0002SCQ8X0,iShares MSCI Japan CTB Enhanced ESG UCITS ETF EUR Hedged Acc,CEB3,Actions Japon,2026-12-20,FIRDS+Xetra,"Xetra, +25 autre(s)",CEOGES,EUR,2026-12-21,0.18,,,,,,,,,,,
+IE0002THYAT9,UBS MSCI World ex Mega Cap UCITS ETF USD acc,WXMEG,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0002UF1FD8,Parametric Alternatives plc - Montrose Global Leverage 125 MSCI World UCITS ETF A SEK,,Actions Monde,2026-12-21,FIRDS,"Stockholm, +5 autre(s)",CEOGMS,SEK,2026-12-21,,,2025-03-18,4.29,27.55,,,,,15.17,-17.07,MONTLEV.ST
 IE0002VEN3U3,iShares MSCI World Swap UCITS ETF EUR Hedged Acc,CEMA,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +22 autre(s)",CEOGLS,EUR,2026-12-21,0.12,,2025-06-02,0.86,7.62,,,,,13.98,-10.27,CEMA.DE
-IE0002W8NB38,iShares MSCI USA Swap UCITS ETF USD (Acc),MUSD,Actions USA,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +20 autre(s)",CEOGES,EUR,2026-12-21,0.05,,2025-03-12,1.02,8.84,,,,,14.83,-14.25,MUSD.SW
-IE0002YHUWS3,Dimensional Funds Icav - Global Ex U.S Core Equity Market Ucits ETF,DEGB,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,2026-03-20,4.99,,,,,,12.9,-6.03,DEGB.DE
-IE0003A512E4,ARK Artificial Intelligence & Robotics UCITS ETF Class A USD Accumulation,AAKI,Robotique & automatisation,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGES,USD,2026-12-21,0.75,273878080,2024-04-22,13.33,16.57,,,,,35.09,-34.87,AAKI.DE
-IE0003B4BV34,UBS MSCI USA Tech 125 Universal UCITS ETF USD acc,CSYU,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.18,26496990,2024-08-26,2.86,16.72,,,,,21.93,-28.65,CSYU.DE
-IE0003BJ2JS4,WisdomTree Uranium and Nuclear Energy UCITS ETF - USD Acc,WNUC,Nucléaire & uranium,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +32 autre(s)",CEOGES,EUR,2026-12-21,0.45,227689696,2025-03-11,7.92,-15.73,,,,,43.81,-51.48,WNUC.DE
+IE0002W8NB38,iShares MSCI USA Swap UCITS ETF USD (Acc),MUSD,Actions USA,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +20 autre(s)",CEOGES,EUR,2026-12-21,0.05,,,,,,,,,,,
+IE0002YHUWS3,Dimensional Funds Icav - Global Ex U.S Core Equity Market Ucits ETF,DEGB,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0003A512E4,ARK Artificial Intelligence & Robotics UCITS ETF Class A USD Accumulation,AAKI,Robotique & automatisation,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGES,USD,2026-12-21,0.75,,,,,,,,,,,
+IE0003B4BV34,UBS MSCI USA Tech 125 Universal UCITS ETF USD acc,CSYU,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.18,,,,,,,,,,,
+IE0003BJ2JS4,WisdomTree Uranium and Nuclear Energy UCITS ETF - USD Acc,WNUC,Nucléaire & uranium,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +32 autre(s)",CEOGES,EUR,2026-12-21,0.45,,,,,,,,,,,
 IE0003CEOZG5,JPM Global AggregateBond Active UCITS ETF - USD Hedged (acc),JAGU,Obligations mondiales,2026-12-21,FIRDS+SIX,"SIX Suisse, +3 autre(s)",CEOGBS,USD,2026-12-21,0.3,,2023-10-11,1.63,1.47,4.1,,,,3.89,-3.52,JAGU.SW
 IE0003LGI4Z6,iShares Broad $ Corp Bond UCITS ETF USD (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+10 autre(s),CEOGBS,USD,2026-12-21,0.07,34632372,2026-01-26,1.85,,,,,,3.03,-2.93,ICBD.AS
-IE0003NQ0IY5,Xtrackers MSCI World Quality ESG UCITS ETF 1C,XWEQ,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.25,274128128,2023-07-05,1.2,19.97,16.09,,,,12.71,-22.8,XWEQ.DE
-IE0003VC1PW8,UBS MSCI AC Asia ex Japan Selection UCITS ETF USD acc,AAXJSI,Actions Asie Ex-Japon,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,USD,2026-12-21,0.3,9267045,2023-06-26,-1.38,7.56,16.98,,,,22.65,-20.88,AAXJSI.SW
-IE0003WV2ME7,iShares S&P 500 Equal Weight UCITS ETF GBP Hedged (Acc),,Actions USA,2026-12-21,FIRDS,+2 autre(s),CEOGES,GBP,2026-12-21,0.17,,2022-08-02,0.68,12.7,12.1,,,,11.79,-18.3,ISPE.L
+IE0003NQ0IY5,Xtrackers MSCI World Quality ESG UCITS ETF 1C,XWEQ,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.25,,,,,,,,,,,
+IE0003VC1PW8,UBS MSCI AC Asia ex Japan Selection UCITS ETF USD acc,AAXJSI,Actions Asie Ex-Japon,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,USD,2026-12-21,0.3,,,,,,,,,,,
+IE0003WV2ME7,iShares S&P 500 Equal Weight UCITS ETF GBP Hedged (Acc),,Actions USA,2026-12-21,FIRDS,+2 autre(s),CEOGES,GBP,2026-12-21,0.17,,,,,,,,,,,
 IE00043L4HU0,iShares $ Treasury Bond 10-20yr UCITS ETF EUR Hedged (Acc),CEMC,Obligations USA,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGBS,EUR,2026-12-21,1.0,,2025-06-30,0.72,-4.57,,,,,8.15,-11.4,CEMC.DE
-IE0004993469,UBS MSCI USA ex Mega Cap UCITS ETF USD acc,USXMEG,Actions USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,USD,2026-12-21,,2430264,2025-09-08,-1.76,10.25,,,,,8.59,-8.2,USXMEG.SW
-IE0004CIQ1O4,Amundi MSCI World ESG Selection UCITS ETF HEDGED EUR ACC,MWOS,Actions Monde,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +25 autre(s)",CEOGES,EUR,2026-12-21,0.2,,2024-04-29,0.36,7.22,,,,,15.42,-17.75,MWOS.DE
-IE0004HBJKG0,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI ACWI Min TE UCITS ETF EUR Capitalisation,ESAB,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +25 autre(s)",CEOGES,EUR,2026-12-21,0.2,,2024-06-10,2.87,18.4,,,,,14.22,-20.26,ESAB.DE
+IE0004993469,UBS MSCI USA ex Mega Cap UCITS ETF USD acc,USXMEG,Actions USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0004CIQ1O4,Amundi MSCI World ESG Selection UCITS ETF HEDGED EUR ACC,MWOS,Actions Monde,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +25 autre(s)",CEOGES,EUR,2026-12-21,0.2,,,,,,,,,,,
+IE0004HBJKG0,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI ACWI Min TE UCITS ETF EUR Capitalisation,ESAB,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +25 autre(s)",CEOGES,EUR,2026-12-21,0.2,,,,,,,,,,,
 IE0004KJFX33,iShares iBonds Dec 2030 Term $ Corp UCITS ETF MXN Hedged (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE0004LE6CM5,Amundi Global Electrification Infrastructure UCITS ETF,AELE,Réseau électrique,2026-12-20,FIRDS+Xetra+SIX,"Paris, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,2796300,2026-10-05,4.61,,,,,,,-21.06,AELE.DE
-IE0004MFRED4,Xtrackers S&P 500 Equal Weight Scored & Screened UCITS ETF 1C,XZEW,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.17,,2022-12-06,2.39,24.32,14.19,,,,10.9,-23.98,XZEW.DE
+IE0004LE6CM5,Amundi Global Electrification Infrastructure UCITS ETF,AELE,Réseau électrique,2026-12-20,FIRDS+Xetra+SIX,"Paris, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0004MFRED4,Xtrackers S&P 500 Equal Weight Scored & Screened UCITS ETF 1C,XZEW,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.17,,,,,,,,,,,
 IE0004MXQ328,Goldman Sachs USD Investment Grade Corporate Bond Active UCITS ETF EUR hedgedAcc,,Or,2026-12-21,FIRDS,"Milan, +6 autre(s)",CEOGBS,EUR,2026-12-21,0.25,,2025-12-30,1.19,,,,,,4.58,-5.54,GIGH.MI
-IE0004QLESG4,iShares MSCI World Materials Sector Advanced UCITS ETF USD (Acc),,Actions Monde,2026-12-21,FIRDS,+11 autre(s),CEOGES,USD,2026-12-21,,60480212,2026-06-29,-5.87,,,,,,23.9,-15.86,WSMT.AS
-IE0004TFW0R5,Amundi MSCI USA ESG Selection Extra UCITS ETF ACC EUR HEDGED,MWOU,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,0.17,,2024-09-24,-0.95,1.6,,,,,17.2,-19.96,MWOU.DE
+IE0004QLESG4,iShares MSCI World Materials Sector Advanced UCITS ETF USD (Acc),,Actions Monde,2026-12-21,FIRDS,+11 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0004TFW0R5,Amundi MSCI USA ESG Selection Extra UCITS ETF ACC EUR HEDGED,MWOU,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,0.17,,,,,,,,,,,
 IE0004UKWWB3,HSBC MSCI World Small Cap Scre ETFS,HWSF,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +1 autre(s)",CEOGES,CHF,2026-12-21,,,,,,,,,,,,
-IE0004VOU3Y2,Goldman Sachs Alpha Enhanced World Ex USA Equity Active UCITS ETF USD Acc,GQWX,Or,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,,4768666,2026-09-29,2.05,,,,,,,-5.94,GQWX.DE
-IE00050J4789,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI USA Small Cap Min TE UCITS ET,ESAG,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,,,2025-09-26,3.02,23.28,,,,,15.51,-6.83,ESAG.DE
+IE0004VOU3Y2,Goldman Sachs Alpha Enhanced World Ex USA Equity Active UCITS ETF USD Acc,GQWX,Or,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
+IE00050J4789,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI USA Small Cap Min TE UCITS ET,ESAG,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE00052LHEF4,UBS MSCI ACWI Climate Paris Al ETFS,ACPAE,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
-IE00053WDH64,Invesco Markets II Plc - Invesco Hydrogen Economy Ucits ETF,HYDE,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,,2022-09-12,12.96,28.76,9.17,,,,30.42,-57.46,HYDE.SW
-IE00055B2JD3,ISHARES MSCI WORLD SWAP PEA UCITS ETF EUR HEDGED (ACC),,Actions Monde,2026-12-20,FIRDS,"Paris, +14 autre(s)",CEOGES,EUR,2026-12-21,0.2,2482992128,2025-11-17,0.94,6.51,,,,,14.07,-10.32,WPEH.PA
-IE00058B19U6,Amundi S&P 500 Climate Paris Aligned UCITS ETF Acc EUR HEDGED,,Actions USA,2026-12-20,FIRDS,"Paris, +20 autre(s)",CEOGES,EUR,2026-12-21,0.25,,2021-02-25,1.53,5.45,14.72,39.5,,,14.55,-30.26,PABH.PA
-IE00058MW3M8,Amundi S&P 500 Screened UCITS ETF - Acc EUR HEDGED,,Actions USA,2026-12-20,FIRDS,"Milan, Paris, +28 autre(s)",CEOGES,EUR,2026-12-21,0.28,5620462080,2020-02-12,-0.92,0.52,13.11,42.98,,,15.44,-34.88,S500H.PA
+IE00053WDH64,Invesco Markets II Plc - Invesco Hydrogen Economy Ucits ETF,HYDE,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE00055B2JD3,ISHARES MSCI WORLD SWAP PEA UCITS ETF EUR HEDGED (ACC),,Actions Monde,2026-12-20,FIRDS,"Paris, +14 autre(s)",CEOGES,EUR,2026-12-21,0.2,,,,,,,,,,,
+IE00058B19U6,Amundi S&P 500 Climate Paris Aligned UCITS ETF Acc EUR HEDGED,,Actions USA,2026-12-20,FIRDS,"Paris, +20 autre(s)",CEOGES,EUR,2026-12-21,0.25,,,,,,,,,,,
+IE00058MW3M8,Amundi S&P 500 Screened UCITS ETF - Acc EUR HEDGED,,Actions USA,2026-12-20,FIRDS,"Milan, Paris, +28 autre(s)",CEOGES,EUR,2026-12-21,0.28,,,,,,,,,,,
 IE00058NIPE4,Goldman Sachs EUR High Yield B ETFS,GXHA,Or,2026-12-20,FIRDS+Xetra,"Xetra, +17 autre(s)",CEOGBS,EUR,2026-12-21,,,,,,,,,,,,
 IE0005HWIS34,iShares iBonds Dec 2027 Term $ Treasury UCITS ETF MXN Hedged (Acc),,Obligations USA,2026-12-21,FIRDS,+5 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
 IE0005KI2KD2,SPDR Bloomberg 10+ Year U.S. Treasury Bond UCITS ETF,,Obligations USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,USD,2026-12-21,,,,,,,,,,,,
 IE0005PGDJ30,FINECO AM ESTR PLUS UCITS ETF A EUR Acc,,Cash EUR,2026-12-21,FIRDS,"Milan, +6 autre(s)",CEOGLS,EUR,2026-12-21,,262542080,2025-12-29,0.25,,,,,,0.68,-0.22,MONEY.MI
-IE0005RKXDO7,iShares € Overnight Rate Swap UCITS ETF EUR (Acc),ONSW,Cash EUR,2026-12-20,FIRDS+Xetra,"Amsterdam, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,,,2026-01-05,0.23,,,,,,0.6,-0.45,ONSW.DE
+IE0005RKXDO7,iShares € Overnight Rate Swap UCITS ETF EUR (Acc),ONSW,Cash EUR,2026-12-20,FIRDS+Xetra,"Amsterdam, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE0005YI2492,UTI India Sovereign Bond UCITS ETF A USD Accumulating Hgd,,Actions Inde,2026-12-21,FIRDS,+8 autre(s),CEOGBS,USD,2026-12-21,,20743088,2026-04-07,-0.77,,,,,,4.5,-1.96,UIGBH.AS
-IE0005YK6564,Sprott Uranium Miners UCITS ETF Accumulating,U3O8,Nucléaire & uranium,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,,303590688,2022-05-05,3.06,-15.61,-3.42,,,,45.59,-52.59,U3O8.DE
-IE000611IJM3,WisdomTree Strategic Metals UCITS ETF - EUR Hedged Acc,WENH,Métaux Industriels,2026-12-20,FIRDS+Xetra,"Xetra, +30 autre(s)",CEOGCS,EUR,2026-12-21,0.55,,2025-01-07,-2.98,-8.8,,,,,27.36,-29.11,WENH.DE
-IE00063FT9K6,iShares Copper Miners UCITS ETF,CEBS,Cuivre,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.55,424774784,2023-06-21,2.32,6.33,19.98,,,,42.25,-38.39,CEBS.DE
+IE0005YK6564,Sprott Uranium Miners UCITS ETF Accumulating,U3O8,Nucléaire & uranium,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE000611IJM3,WisdomTree Strategic Metals UCITS ETF - EUR Hedged Acc,WENH,Métaux Industriels,2026-12-20,FIRDS+Xetra,"Xetra, +30 autre(s)",CEOGCS,EUR,2026-12-21,0.55,,,,,,,,,,,
+IE00063FT9K6,iShares Copper Miners UCITS ETF,CEBS,Cuivre,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.55,,,,,,,,,,,
 IE00064N5UY4,Xtrackers Eurozone Government Bond 1-10 UCITS ETF 1C EUR,XEZG,Obligations Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +19 autre(s)",CEOGBS,EUR,2026-12-21,,25106096,2026-07-13,1.35,,,,,,2.86,-2.48,XEZG.DE
 IE00069Q7MY9,iShares USD Overnight Rate Swa ETFS,DCSH,Cash USD,2026-12-21,FIRDS+SIX,"SIX Suisse, +12 autre(s)",CEOGBS,USD,2026-12-21,,,2026-09-28,0.41,,,,,,,-0.01,DCSH.SW
 IE0006BDZN36,UBS (Irl) Fund Solutions plc - EUR Overnight Rate SF UCITS ETF (EUR) A-acc,BCFQ,Cash EUR,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +19 autre(s)",CEOGLS,EUR,2026-12-21,0.06,385946784,2025-06-18,0.28,2.69,,,,,0.48,-0.2,BCFQ.DE
 IE0006FAD976,Franklin S&P 500 Screened UCITS ETF (Accumulation Shares),FSPU,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +21 autre(s)",CEOGMS,USD,2026-12-21,0.09,4211628,2025-04-16,2.71,18.59,,,,,14.14,-8.18,FSPU.DE
-IE0006FBEDB6,JPMorgan ETFs (Ireland) ICAV - Global ex US Research Enhanced Index Equity Active UCITS ETF USD acc,JXUS,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +20 autre(s)",CEOGES,USD,2026-12-21,,,2026-07-06,2.76,,,,,,13.74,-6.21,JXUS.DE
+IE0006FBEDB6,JPMorgan ETFs (Ireland) ICAV - Global ex US Research Enhanced Index Equity Active UCITS ETF USD acc,JXUS,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +20 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0006GNB732,Xtrackers EUR High Yield Corporate Bond SRI PAB UCITS ETF 1C,XZHE,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +23 autre(s)",CEOGBS,EUR,2026-12-21,0.25,40322288,2022-06-22,1.06,-0.06,3.63,,,,5.64,-7.83,XZHE.DE
-IE0006IP4XZ8,Amundi MSCI USA ESG Broad Transition UCITS ETF Acc,LUSAC,Actions USA,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +21 autre(s)",CEOGES,USD,2026-12-21,0.07,,2024-11-18,12.72,24.02,,,,,18.32,-23.11,LUSAC.SW
+IE0006IP4XZ8,Amundi MSCI USA ESG Broad Transition UCITS ETF Acc,LUSAC,Actions USA,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +21 autre(s)",CEOGES,USD,2026-12-21,0.07,,,,,,,,,,,
 IE0006NB6WZ4,iShares $ Treasury Bond 20+yr UCITS ETF GBP Hedged (Acc),,Obligations USA,2026-12-21,FIRDS,+6 autre(s),CEOGBS,GBP,2026-12-21,0.1,,2024-03-28,0.74,-4.17,,,,,9.84,-16.84,IDGA.L
-IE0006QCIHM0,Fidelity Global Corp Bond Research Enhanced PAB UCITS ETF EUR Accumulation Hedged,FSCE,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +26 autre(s)",CEOGMS,EUR,2026-12-21,0.3,,2022-10-24,0.72,-1.58,1.09,,,,4.45,-6.94,FSCE.DE
-IE0006RFB3X2,HSBC MSCI Japan UCITS ETF USD (Acc),,Actions Japon,2026-12-20,FIRDS,"Paris, +15 autre(s)",CEOGES,EUR,2026-12-21,0.19,241336928,2022-07-19,0.52,10.6,14.97,,,,23.18,-14.98,HMJA.L
+IE0006QCIHM0,Fidelity Global Corp Bond Research Enhanced PAB UCITS ETF EUR Accumulation Hedged,FSCE,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +26 autre(s)",CEOGMS,EUR,2026-12-21,0.3,,,,,,,,,,,
+IE0006RFB3X2,HSBC MSCI Japan UCITS ETF USD (Acc),,Actions Japon,2026-12-20,FIRDS,"Paris, +15 autre(s)",CEOGES,EUR,2026-12-21,0.19,,,,,,,,,,,
 IE0006WPPA00,Infrastructure Capital Nuclear Renaissance UCITS ETF USD Acc,ASWA,Nucléaire & uranium,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +20 autre(s)",CEOGLS,USD,2026-12-21,,3409303,2026-04-02,9.15,,,,,,29.33,-29.01,ASWA.DE
 IE0006XQ3YX3,Fineco AM MSCI World Consumer Staples Sustainable Selection P-Series UCITS ETF A EUR Acc,,Actions Monde,2026-12-21,FIRDS,"Milan, +4 autre(s)",CEOGLS,EUR,2026-12-21,,21303112,2022-09-15,1.33,19.62,6.02,,,,14.8,-16.03,FAMWCS.MI
 IE0006YM7D84,Xtrackers USD High Yield Corporate Bond Screened UCITS ETF 1C,XZHY,Obligations entreprises USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +23 autre(s)",CEOGBS,USD,2026-12-21,0.25,,2022-07-12,3.27,9.05,6.08,,,,5.61,-11.51,XZHY.DE
-IE00070SLDT6,Global X U.S. Electrification UCITS ETF USD Accumulating,ZAPP,Réseau électrique,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,0.47,15572933,2026-05-18,4.06,,,,,,17.89,-13.63,ZAPP.DE
-IE000716YHJ7,Invesco FTSE All-World UCITS ETF USD Accumulation,FWIA,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,,,2023-06-29,3.0,18.42,16.82,,,,13.84,-20.96,FWIA.DE
+IE00070SLDT6,Global X U.S. Electrification UCITS ETF USD Accumulating,ZAPP,Réseau électrique,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,0.47,,,,,,,,,,,
+IE000716YHJ7,Invesco FTSE All-World UCITS ETF USD Accumulation,FWIA,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE00074AN9F4,Xtr.IEXtr.MSCI Wld II ETF     Reg.Shs 1C USD Acc. oN,XWOR,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +3 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE00075IVKF9,Sprott Junior Uranium Miners UCITS ETF USD Acc,U8NJ,Nucléaire & uranium,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +29 autre(s)",CEOGLS,USD,2026-12-21,,50000152,2024-02-26,9.03,-29.3,,,,,56.74,-64.4,U8NJ.DE
-IE0007HPIXG8,HSBC MSCI CHINA A UCITS ETF USD Hedged (Acc),,Actions Chine,2026-12-21,FIRDS,+1 autre(s),CEOGES,USD,2026-12-21,0.3,75269488,2025-06-02,1.71,-10.89,,,,,18.37,-24.27,HCAU.L
-IE0007M3MLF3,WisdomTree Global Quality Dividend Growth UCITS ETF - EUR Hedged Acc,WGRU,Dividendes,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.43,,2023-03-23,0.73,5.97,9.23,,,,13.1,-15.89,WGRU.DE
-IE0007P4PBU1,HSBC MSCI China UCITS ETF USD (Acc),H4Z6,Actions Chine,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.3,904598144,2022-07-12,-0.07,-13.54,9.34,,,,18.8,-34.35,H4Z6.F
-IE0007UE04X9,WisdomTree Strategic Metals UCITS ETF - USD Acc,WENU,Métaux Industriels,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +24 autre(s)",CEOGCS,EUR,2026-12-21,0.55,,2025-01-14,-0.52,4.29,,,,,24.56,-21.32,WENU.DE
+IE0007HPIXG8,HSBC MSCI CHINA A UCITS ETF USD Hedged (Acc),,Actions Chine,2026-12-21,FIRDS,+1 autre(s),CEOGES,USD,2026-12-21,0.3,,,,,,,,,,,
+IE0007M3MLF3,WisdomTree Global Quality Dividend Growth UCITS ETF - EUR Hedged Acc,WGRU,Dividendes,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.43,,,,,,,,,,,
+IE0007P4PBU1,HSBC MSCI China UCITS ETF USD (Acc),H4Z6,Actions Chine,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.3,,,,,,,,,,,
+IE0007UE04X9,WisdomTree Strategic Metals UCITS ETF - USD Acc,WENU,Métaux Industriels,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +24 autre(s)",CEOGCS,EUR,2026-12-21,0.55,,,,,,,,,,,
 IE0007ULLBX5,iShares iBonds Dec 2033 Term $ Corp UCITS ETF MXN Hedged (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
 IE0007VYC734,iShares iBonds Dec 2032 Term $ Corp UCITS ETF MXN Hedged (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE0007YP0PL1,BNP PARIBAS Easy ICAV - BNP Paribas Easy FTSE EPRA Nareit Global Dev Green CTBUCITSETFUCITSETFEURCAP,ESAD,Immobilier,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,0.4,43386700,2024-12-09,3.82,20.47,,,,,12.23,-16.71,ESAD.DE
-IE0008119MO8,HSBC S&P India Tech UCITS ETF EUR (Acc),H41X,Actions Inde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,0.65,15947967,2024-03-04,5.48,-8.19,,,,,20.23,-41.53,H41X.DE
+IE0007YP0PL1,BNP PARIBAS Easy ICAV - BNP Paribas Easy FTSE EPRA Nareit Global Dev Green CTBUCITSETFUCITSETFEURCAP,ESAD,Immobilier,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,0.4,,,,,,,,,,,
+IE0008119MO8,HSBC S&P India Tech UCITS ETF EUR (Acc),H41X,Actions Inde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,0.65,,,,,,,,,,,
 IE00085N1ZY7,G.S.Innovator S&P 500 Mana.F. Reg.Shs 10 EUR Acc. oN,,Actions USA,2026-12-20,FIRDS,"Xetra, +3 autre(s)",CEOGLS,EUR,2026-12-21,,,,,,,,,,,,
-IE00085PWS28,Amundi MSCI World Ex USA ETF Acc,WEXU,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.15,900237504,2024-09-09,-1.03,5.88,,,,,14.46,-13.5,WEXU.DE
+IE00085PWS28,Amundi MSCI World Ex USA ETF Acc,WEXU,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.15,,,,,,,,,,,
 IE00087GRUR0,BNP PARIBAS EASY II Bloomberg US Treasury 0-1 Year UCITS ETF USD Acc,A01U,Cash USD,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +28 autre(s)",CEOGBS,USD,2026-12-21,,,2024-10-28,0.31,3.58,,,,,0.2,-0.05,A01U.SW
 IE00089J8KM1,iShares Broad € High Yield Corp Bond UCITS ETF USD Hedged (Acc),EH1D,Obligations entreprises Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +5 autre(s)",CEOGBS,USD,2026-12-21,0.22,,2024-08-12,0.87,2.41,,,,,4.66,-4.54,EH1D.SW
-IE0008D0AIU9,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI World Equal Weight Select UCITS ETF EUR CAPITALISATION,ESAE,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,0.2,,2025-05-30,3.05,19.5,,,,,12.36,-6.7,ESAE.DE
-IE0008F9FCT2,iShares Core MSCI Europe UCITS ETF CHF Hedged (Acc),IEUC,Actions Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,0.15,,2023-07-28,0.78,10.18,10.92,,,,13.6,-15.02,IEUC.SW
-IE0008FB2WZ1,BNP Paribas Easy MSCI World ESG Filtered Min TE UCITS ETF,ASRW,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +23 autre(s)",CEOGES,USD,2026-12-21,,,2024-05-30,3.55,6.89,,,,,14.55,-16.82,ASRW.DE
+IE0008D0AIU9,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI World Equal Weight Select UCITS ETF EUR CAPITALISATION,ESAE,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,0.2,,,,,,,,,,,
+IE0008F9FCT2,iShares Core MSCI Europe UCITS ETF CHF Hedged (Acc),IEUC,Actions Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,0.15,,,,,,,,,,,
+IE0008FB2WZ1,BNP Paribas Easy MSCI World ESG Filtered Min TE UCITS ETF,ASRW,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +23 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0008GBXCA4,UBS S&P 500 Equal Weight SF UCITS ETF USD acc,BCFK,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +21 autre(s)",CEOGLS,USD,2026-12-21,0.12,17565516,2025-03-03,3.29,23.72,,,,,10.76,-22.46,BCFK.DE
 IE0008L7O3Q6,SPDR S&P 500 MXN Hdg UCITS ETF (Acc),,Actions USA,2026-12-21,FIRDS,+5 autre(s),CEOGES,MXN,2026-12-21,,,,,,,,,,,,
-IE0008RX29L5,Invesco Markets II plc - Invesco Wind Energy UCITS ETF USD Acc,WDEY,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,16873834,2025-06-19,6.65,15.59,,,,,25.57,-29.06,WDEY.DE
+IE0008RX29L5,Invesco Markets II plc - Invesco Wind Energy UCITS ETF USD Acc,WDEY,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0008U15456,iShares Core EUR Govt Bond UCITS ETF A,O630,Obligations Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +27 autre(s)",CEOGBS,EUR,2026-12-21,,,,,,,,,,,,
 IE0008UEVOE0,iShares iBonds Dec 2028 Term € Corp UCITS ETF EUR (Acc),IVOA,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +34 autre(s)",CEOGBS,EUR,2026-12-21,0.12,2485190656,2023-09-07,0.43,1.22,2.68,,,,1.98,-2.39,IVOA.DE
-IE0008YN0OY8,Xtrackers MSCI World Minimum Volatility ESG UCITS ETF 1C,XWEB,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGES,USD,2026-12-21,0.25,37465132,2023-07-05,2.58,16.41,11.69,,,,8.83,-14.73,XWEB.DE
-IE000910ZA91,HSBC MSCI World Climate Paris Aligned UCITS ETF GBP Hedged Acc,,Actions Monde,2026-12-21,FIRDS,+3 autre(s),CEOGES,GBP,2026-12-21,,,2026-04-01,0.87,,,,,,15.21,-9.3,HPWG.L
+IE0008YN0OY8,Xtrackers MSCI World Minimum Volatility ESG UCITS ETF 1C,XWEB,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGES,USD,2026-12-21,0.25,,,,,,,,,,,
+IE000910ZA91,HSBC MSCI World Climate Paris Aligned UCITS ETF GBP Hedged Acc,,Actions Monde,2026-12-21,FIRDS,+3 autre(s),CEOGES,GBP,2026-12-21,,,,,,,,,,,,
 IE00091SR7N7,iShares Global High Yield Corp Bond UCITS ETF EUR Hedged (Acc),CEBR,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra,"Xetra, +24 autre(s)",CEOGBS,EUR,2026-12-21,,,2023-09-22,0.54,-0.51,3.44,,,,4.4,-4.22,CEBR.DE
-IE00094FRAA6,Global X China Electric Vehicle and Battery UCITS ETF USD Accumulating,CAUT,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,18781620,2022-01-18,1.04,-20.3,3.23,,,,30.08,-68.79,CAUT.F
-IE00097WZHZ9,iShares FTSE All World UCITS ETF USD (Acc),FTSS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,,46349000,2026-06-15,2.81,,,,,,15.07,-8.22,FTSS.DE
-IE00098YDEH5,Amundi MSCI USA ESG Broad Transition UCITS ETF EUR Hedged Acc,LYYE,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +19 autre(s)",CEOGES,EUR,2026-12-21,,,2026-06-02,0.59,,,,,,17.3,-11.77,LYYE.DE
+IE00094FRAA6,Global X China Electric Vehicle and Battery UCITS ETF USD Accumulating,CAUT,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE00097WZHZ9,iShares FTSE All World UCITS ETF USD (Acc),FTSS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE00098YDEH5,Amundi MSCI USA ESG Broad Transition UCITS ETF EUR Hedged Acc,LYYE,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +19 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE00098ZGGO6,Ishares II PLC - Ishares Corp Bond 0-3yr Esg Ucits ETF,IU0A,Obligations entreprises USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +3 autre(s)",CEOGBS,USD,2026-12-21,,,2021-10-07,0.14,2.55,4.71,17.42,,,2.31,-4.24,IU0A.SW
-IE00099GAJC6,iShares MSCI China A UCITS ETF EUR Hedged (Acc),,Actions Chine,2026-12-21,FIRDS,"Milan, +15 autre(s)",CEOGES,EUR,2026-12-21,0.45,,2022-02-23,1.52,-13.48,6.64,,,,19.62,-32.2,CNYE.MI
-IE0009A5ADV9,Vanguard Funds PLC - Vanguard FTSE All-World Ex-U.S. UCITS ETF USD Acc,VXUS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,,250411968,2026-08-18,2.77,,,,,,28.89,-19.9,VXUS.DE
-IE0009BM62P2,Global X S&P 500 Annual Buffer UCITS ETF,5PAB,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGES,USD,2026-12-21,0.5,1269762,2023-11-07,3.33,19.05,11.34,,,,8.55,-15.74,5PAB.DE
-IE0009D15VO0,Sprott Rare Earths ex-China UCITS ETF USD Accumulating,REE,Actions Chine,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,,687588,2026-09-22,3.48,,,,,,59.55,-47.17,REE.DE
-IE0009KLWT21,Xtrackers MSCI World UCITS ETF ETFS,XWCH,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +4 autre(s)",CEOGES,CHF,2026-12-21,,,2024-06-11,3.27,5.85,,,,,13.85,-17.11,XWCH.SW
-IE0009QS7W62,iShares MSCI World Health Care Sector Advanced UCITS ETF USD Acc,WHCA,Actions Monde,2026-12-21,FIRDS+SIX,"Amsterdam, SIX Suisse, +24 autre(s)",CEOGES,USD,2026-12-21,0.18,1421924096,2021-11-05,-1.19,12.81,10.23,,,,17.13,-18.37,WHCA.SW
-IE0009TPHUV6,UBS Nuclear Economies UCITS ETF USD Acc,BCFW,Nucléaire & uranium,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,2292124,2026-02-09,8.74,,,,,,47.55,-55.51,BCFW.DE
+IE00099GAJC6,iShares MSCI China A UCITS ETF EUR Hedged (Acc),,Actions Chine,2026-12-21,FIRDS,"Milan, +15 autre(s)",CEOGES,EUR,2026-12-21,0.45,,,,,,,,,,,
+IE0009A5ADV9,Vanguard Funds PLC - Vanguard FTSE All-World Ex-U.S. UCITS ETF USD Acc,VXUS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0009BM62P2,Global X S&P 500 Annual Buffer UCITS ETF,5PAB,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGES,USD,2026-12-21,0.5,,,,,,,,,,,
+IE0009D15VO0,Sprott Rare Earths ex-China UCITS ETF USD Accumulating,REE,Actions Chine,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE0009KLWT21,Xtrackers MSCI World UCITS ETF ETFS,XWCH,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +4 autre(s)",CEOGES,CHF,2026-12-21,,,,,,,,,,,,
+IE0009QS7W62,iShares MSCI World Health Care Sector Advanced UCITS ETF USD Acc,WHCA,Actions Monde,2026-12-21,FIRDS+SIX,"Amsterdam, SIX Suisse, +24 autre(s)",CEOGES,USD,2026-12-21,0.18,,,,,,,,,,,
+IE0009TPHUV6,UBS Nuclear Economies UCITS ETF USD Acc,BCFW,Nucléaire & uranium,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE0009UAO0R2,State Street SPDR Bloomberg 1-3 Year U.S. Treasury Bond MXN Hdg UCITS ETF (Acc),,Obligations USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE0009W21NT4,UBS MSCI World Selection UCITS ETF hEUR acc,CSY7,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CEOGES,EUR,2026-12-21,,,2024-08-26,-3.18,3.22,,,,,14.64,-18.2,CSY7.F
+IE0009W21NT4,UBS MSCI World Selection UCITS ETF hEUR acc,CSY7,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE0009WWNY77,UBS S&P 500 Climate Transition ETFS,,Actions USA,2026-12-21,FIRDS,+3 autre(s),CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE0009XKZC98,iShares € Corp Bond 1-5yr UCITS ETF USD Hedged (Acc),,Obligations entreprises Europe,2026-12-21,FIRDS,+8 autre(s),CEOGBS,USD,2026-12-21,0.25,,2023-09-22,0.64,2.65,4.77,,,,1.62,-1.06,IE1C.AS
-IE0009YEDMC6,HSBC FTSE EPRA NAREIT Developed UCITS ETF CHF Hedged (ACC),HPRC,Immobilier,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,0.24,,2025-06-02,1.06,5.14,,,,,12.86,-13.49,HPRC.SW
-IE000A0GH076,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI World UCITS ETF UCITS ETF EUR CAPITALISATION,ESAN,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +29 autre(s)",CEOGES,EUR,2026-12-21,0.09,,2025-11-17,2.99,17.81,,,,,13.22,-7.58,ESAN.DE
-IE000A89Y2G7,iShares MSCI World Utilities Sector Advanced UCITS ETF USD (Acc),WUTS,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +11 autre(s)",CEOGES,USD,2026-12-21,0.18,15230962,2025-07-09,-2.29,6.4,,,,,15.02,-13.05,WUTS.SW
-IE000A9G9R73,iShares Space Technologies UCITS ETF USD Acc,ST4R,Spatial,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,,30845556,2026-06-08,11.84,,,,,,41.64,-38.09,ST4R.DE
-IE000AGFZM58,HSBC MSCI Europe Islamic Screened UCITS ETF EUR Acc,HIEU,Actions Europe,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +13 autre(s)",CEOGES,EUR,2026-12-21,0.3,157835040,2022-12-05,1.46,8.84,9.23,,,,15.87,-16.3,HIPS.L
+IE0009YEDMC6,HSBC FTSE EPRA NAREIT Developed UCITS ETF CHF Hedged (ACC),HPRC,Immobilier,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,0.24,,,,,,,,,,,
+IE000A0GH076,BNP PARIBAS Easy ICAV - BNP Paribas Easy MSCI World UCITS ETF UCITS ETF EUR CAPITALISATION,ESAN,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +29 autre(s)",CEOGES,EUR,2026-12-21,0.09,,,,,,,,,,,
+IE000A89Y2G7,iShares MSCI World Utilities Sector Advanced UCITS ETF USD (Acc),WUTS,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +11 autre(s)",CEOGES,USD,2026-12-21,0.18,,,,,,,,,,,
+IE000A9G9R73,iShares Space Technologies UCITS ETF USD Acc,ST4R,Spatial,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE000AGFZM58,HSBC MSCI Europe Islamic Screened UCITS ETF EUR Acc,HIEU,Actions Europe,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +13 autre(s)",CEOGES,EUR,2026-12-21,0.3,,,,,,,,,,,
 IE000AIFGRB9,Invesco Markets II plc - Invesco S&P World Energy Targeted & Screened UCITS ETF,WDEE,Énergie fossile (pétrole & gaz),2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +23 autre(s)",CEOGBS,USD,2026-12-21,,31643474,2023-04-17,4.83,48.42,15.49,,,,24.38,-23.77,WDEE.DE
 IE000AK4O3W6,iShares € Corp Bond 0-3yr ESG SRI UCITS ETF EUR (Acc),IE3E,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGBS,EUR,2026-12-21,0.12,,2022-05-27,0.49,1.74,2.94,,,,1.64,-3.12,IE3E.DE
-IE000AN258G4,iShares Asia Pacific Dividend UCITS ETF USD (Acc),,Dividendes,2026-12-21,FIRDS,+13 autre(s),CEOGES,USD,2026-12-21,,713273856,2025-08-04,-2.29,8.99,,,,,13.43,-12.28,IAPU.AS
-IE000ANMCD25,First Trust Bloomberg Space Economy UCITS ETF Class A USD ACC,,Spatial,2026-12-21,FIRDS,"Milan, +9 autre(s)",CEOGES,USD,2026-12-21,,3160769,2026-08-03,4.72,,,,,,28.23,-16.28,ORBT.MI
+IE000AN258G4,iShares Asia Pacific Dividend UCITS ETF USD (Acc),,Dividendes,2026-12-21,FIRDS,+13 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE000ANMCD25,First Trust Bloomberg Space Economy UCITS ETF Class A USD ACC,,Spatial,2026-12-21,FIRDS,"Milan, +9 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000ANOU8J3,iShares India INR Govt Bond UCITS ETF USD (Acc),CEB6,Obligations souveraines indiennes,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CEOGBS,USD,2026-12-21,0.35,26262172,2024-09-30,5.16,10.89,,,,,7.1,-21.72,CEB6.DE
 IE000AOK2013,iShares MSCI World IMI UCITS E ETFS,WWLD,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE000AON7ET1,ARK Space & Defence Innovation UCITS ETF A USD Acc,ARXX,Spatial,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,,34419024,2025-11-10,11.29,16.84,,,,,34.11,-29.93,ARXX.DE
+IE000AON7ET1,ARK Space & Defence Innovation UCITS ETF A USD Acc,ARXX,Spatial,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000APK27S2,iShares Global Aggregate Bond ESG SRI UCITS ETF EUR Hedged Accumulation,AEGE,Obligations mondiales,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +34 autre(s)",CEOGBS,EUR,2026-12-21,0.1,,2021-08-27,1.08,-0.67,0.99,-6.44,,,4.24,-17.22,AEGE.DE
 IE000AQ7A2X6,State Street SPDR Bloomberg Global Aggregate Bond UCITS ETF EUR Acc Hedged,SPFF,Obligations mondiales,2026-12-20,FIRDS+Xetra,"Xetra, +25 autre(s)",CEOGBS,EUR,2026-12-21,0.1,,2023-01-09,0.87,-0.44,1.08,,,,3.47,-4.76,SPFF.DE
 IE000ASR68S5,MSCI WORLD AUTOCALL INCOME UCITS ETF,,Actions Monde,2026-12-21,FIRDS,"Paris, +2 autre(s)",CEOJXU,EUR,2026-12-21,,,,,,,,,,,,
-IE000ATRYEA4,iShares MSCI USA SRI UCITS ETF EUR Hedged Accumulation,CEMI,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,0.23,,2025-09-08,1.33,8.29,,,,,16.22,-12.3,CEMI.DE
+IE000ATRYEA4,iShares MSCI USA SRI UCITS ETF EUR Hedged Accumulation,CEMI,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,0.23,,,,,,,,,,,
 IE000AXIKJM8,BNP PARIBAS EASY II MSCI USA P ETFS,AIUU,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +26 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE000AZ2HZ31,UBS MSCI World Small Cap UCITS ETF USD Acc,CNUD,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,USD,2026-12-21,0.15,52785008,2026-06-08,3.47,,,,,,13.53,-6.14,CNUD.DE
+IE000AZ2HZ31,UBS MSCI World Small Cap UCITS ETF USD Acc,CNUD,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,USD,2026-12-21,0.15,,,,,,,,,,,
 IE000AZOUN82,Franklin MSCI World Catholic Principles UCITS ETF USD Accumulation,FLXA,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +21 autre(s)",CEOGMS,USD,2026-12-21,0.27,191084736,2024-04-29,2.2,13.12,,,,,18.49,-22.44,FLXA.DE
 IE000B5MAME7,DZ BANK MSCI WORLD UCITS ETF ETFS,DZMU,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +22 autre(s)",CEOGLS,USD,2026-12-21,,,,,,,,,,,,
 IE000B92KXM1,Amundi MSCI ACWI II UCITS ETF ETFS,MWAC,Actions Monde,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +15 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE000B9PQW54,VanEck Genomics and Healthcare Innovators UCITS ETF,CURE,Génomique & santé,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.35,27133210,2022-09-02,7.08,33.79,13.24,,,,25.33,-34.22,CURE.F
+IE000B9PQW54,VanEck Genomics and Healthcare Innovators UCITS ETF,CURE,Génomique & santé,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.35,,,,,,,,,,,
 IE000BBMJ8L9,AXA IM ICE US Treasury +25Y UCITS ETF MXN Acc (H),,Obligations USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE000BI8OT95,Amundi Core MSCI World UCITS ETF Acc,MWRE,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.12,,2024-11-04,1.24,17.62,,,,,11.72,-21.68,MWRE.DE
+IE000BI8OT95,Amundi Core MSCI World UCITS ETF Acc,MWRE,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.12,,,,,,,,,,,
 IE000BIAEFK9,iShsVII-MSCI Wl.ex-USA Tg.Exc. Reg.Shs UC.ETF USD Acc. oN,WXTC,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra,"Xetra, +16 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE000BLN64M9,L&G New Energy Commodities ETF USD Acc,ENTR,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +19 autre(s)",CEOGCS,USD,2026-12-21,0.65,12899512,2024-04-22,-4.69,4.21,,,,,12.7,-16.95,ENTR.SW
-IE000BMJPF23,iShares MSCI World Consumer Staples Sector Advanced UCITS ETF USD (Acc),,Actions Monde,2026-12-21,FIRDS,+10 autre(s),CEOGES,USD,2026-12-21,,197833744,2026-06-29,-3.7,,,,,,15.95,-7.89,WSSC.AS
-IE000BMZP0I6,iShares Nuclear Energy and Uranium Mining UCITS ETF,NUUR,Nucléaire & uranium,2026-12-21,FIRDS+SIX,"SIX Suisse, +10 autre(s)",CEOGES,USD,2026-12-21,0.5,30090204,2025-12-01,2.26,,,,,,26.34,-24.17,NUUR.SW
-IE000BO2Y0T8,Xtrackers MSCI Nordic UCITS ETF 1C,XMN1,Actions Scandinavie,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Stockholm, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,0.3,,2025-02-05,1.56,14.26,,,,,15.1,-22.18,XMN1.DE
+IE000BLN64M9,L&G New Energy Commodities ETF USD Acc,ENTR,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +19 autre(s)",CEOGCS,USD,2026-12-21,0.65,,,,,,,,,,,
+IE000BMJPF23,iShares MSCI World Consumer Staples Sector Advanced UCITS ETF USD (Acc),,Actions Monde,2026-12-21,FIRDS,+10 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE000BMZP0I6,iShares Nuclear Energy and Uranium Mining UCITS ETF,NUUR,Nucléaire & uranium,2026-12-21,FIRDS+SIX,"SIX Suisse, +10 autre(s)",CEOGES,USD,2026-12-21,0.5,,,,,,,,,,,
+IE000BO2Y0T8,Xtrackers MSCI Nordic UCITS ETF 1C,XMN1,Actions Scandinavie,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Stockholm, Xetra, +24 autre(s)",CEOGES,EUR,2026-12-21,0.3,,,,,,,,,,,
 IE000BQ3SE47,Tabula Global High Yield Fallen Angels Paris-aligned Climate UCITS ETF (USD) - SEK-Hedged Accumulating,,Obligations entreprises Monde,2026-12-21,FIRDS,+5 autre(s),CEOGBS,SEK,2026-12-21,,,,,,,,,,,,
 IE000BRX9DZ0,State Street All World Enhance ETFS,SAWE,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +18 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000BUXP3M4,FTV S&P 500 Div.Ari.Tar.Inc. Reg.Shs A USD Acc. oN,KNGA,Actions USA,2026-12-21,FIRDS+Xetra,"Xetra, +16 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE000BZ1HVL2,State Street SPDR MSCI World UCITS ETF EUR H Acc,SPFH,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.17,,2023-07-20,0.78,7.93,14.48,,,,14.05,-17.95,SPFH.DE
+IE000BZ1HVL2,State Street SPDR MSCI World UCITS ETF EUR H Acc,SPFH,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.17,,,,,,,,,,,
 IE000C039BM8,iShares iBonds Dec 2036 Term $ Corp UCITS ETF MXN Hedged (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE000C5YJ791,iShares MSCI USA Leaders UCITS ETF USD (Acc),ULDE,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.12,10114998,2024-10-21,1.83,16.42,,,,,14.91,-23.87,ULDE.DE
-IE000C692SN6,HSBC MSCI World Small Cap Screened UCITS ETF USD Acc,H41G,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Paris, SIX Suisse, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.25,72988736,2022-10-25,3.05,20.98,12.11,,,,13.89,-24.84,H41G.DE
-IE000C6ITGC8,iShares Quantum Computing UCITS ETF USD (Acc),QOMP,Quantique,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.5,60772544,2025-12-15,12.46,14.05,,,,,36.1,-35.87,QOMP.DE
+IE000C5YJ791,iShares MSCI USA Leaders UCITS ETF USD (Acc),ULDE,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.12,,,,,,,,,,,
+IE000C692SN6,HSBC MSCI World Small Cap Screened UCITS ETF USD Acc,H41G,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Paris, SIX Suisse, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.25,,,,,,,,,,,
+IE000C6ITGC8,iShares Quantum Computing UCITS ETF USD (Acc),QOMP,Quantique,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.5,,,,,,,,,,,
 IE000C87OS21,Fineco AM MSCI World Semiconductors and Semiconductor Equipment 20% Capped UCITS ETF A EUR Acc,,Semi-conducteurs & IA,2026-12-21,FIRDS,"Milan, +14 autre(s)",CEOGLS,EUR,2026-12-21,,51809944,2022-09-09,2.38,43.75,47.41,,,,47.55,-39.98,FAMMWS.MI
 IE000CF2JI38,JPMORGAN ETFS (IRELAND) ICAV JPM USD High Yield Bond Active UCITS ETF - GBP Hedged (acc),,Obligations entreprises USA,2026-12-21,FIRDS,+1 autre(s),CEOGBS,GBP,2026-12-21,,,,,,,,,,,,
-IE000CH3OQ51,Invesco MSCI USA UCITS ETF EUR Hedged Acc,MXUE,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,,,2024-03-21,0.51,5.93,,,,,14.99,-18.9,MXUE.DE
-IE000CPT8DH7,BNP Paribas Easy MSCI USA UCITS ETF USD Capitalisation,ESAQ,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +10 autre(s)",CEOGES,USD,2026-12-21,,,2026-03-02,0.67,,,,,,15.8,-11.8,ESAQ.DE
-IE000CR7DJI8,iShares S&P 500 Scored and Screened UCITS ETF EUR Hedged (Acc),CBUM,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +34 autre(s)",CEOGES,EUR,2026-12-21,0.1,,2022-08-02,-1.04,1.86,12.48,,,,15.27,-19.29,CBUM.DE
+IE000CH3OQ51,Invesco MSCI USA UCITS ETF EUR Hedged Acc,MXUE,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +22 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
+IE000CPT8DH7,BNP Paribas Easy MSCI USA UCITS ETF USD Capitalisation,ESAQ,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +10 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE000CR7DJI8,iShares S&P 500 Scored and Screened UCITS ETF EUR Hedged (Acc),CBUM,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +34 autre(s)",CEOGES,EUR,2026-12-21,0.1,,,,,,,,,,,
 IE000CSAB899,iShs-iShs MSCI Wld Hi.Div.ETF Reg.Shs USD Acc. oN,HDVI,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +16 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000CZ86N65,iShares IV PLC - iShares Treasury Bond 0-3 Month UCITS ETF,,Obligations USA,2026-12-21,FIRDS,+5 autre(s),CEOGBS,MXN,2026-12-21,,,2025-02-25,0.7,11.9,,,,,1.0,-0.14,U03AMXN.MX
 IE000CZJPCH1,iShares EUR High Yield Corp Bo ETFS,EHEB,Obligations entreprises Europe,2026-12-21,FIRDS+SIX,"Amsterdam, SIX Suisse, +12 autre(s)",CEOGBS,EUR,2026-12-21,,,,,,,,,,,,
 IE000D0T0BO1,Franklin FTSE Japan UCITS ETF JPY Acc,FLXJ,Yen,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +28 autre(s)",CEOGMS,JPY,2026-12-21,0.09,3443844608,2024-07-29,4.37,23.28,,,,,20.9,-99.46,FLXJ.DE
 IE000D1DAPO5,Robeco Climate Euro Government Bond UCITS ETF EUR Accumulated,RCEG,Obligations Europe,2026-12-20,FIRDS+Xetra,"Amsterdam, Xetra, +20 autre(s)",CEOGBS,EUR,2026-12-21,,354656736,2026-03-31,1.88,,,,,,4.7,-4.87,RCEG.DE
-IE000D6810F1,iShares MSCI USA Quality Dividend Advanced UCITS ETF USD (Acc),,Actions USA,2026-12-21,FIRDS,+10 autre(s),CEOGES,USD,2026-12-21,,,2025-06-02,-1.33,12.9,,,,,16.92,-9.86,QDIA.AS
+IE000D6810F1,iShares MSCI USA Quality Dividend Advanced UCITS ETF USD (Acc),,Actions USA,2026-12-21,FIRDS,+10 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000D9WMGF0,iShares iBonds Dec 2031 Term € Corp UCITS ETF EUR (Acc),IG31,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGBS,EUR,2026-12-21,0.12,670863936,2024-11-11,1.24,0.83,,,,,3.86,-3.5,IG31.DE
 IE000DN1DKF8,DZ BANK S&P 500 UCITS ETF,DZUU,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +22 autre(s)",CEOGLS,USD,2026-12-21,,7072150,2026-06-30,2.24,,,,,,29.76,-14.49,DZUU.DE
-IE000DPO6LM8,L&G MSCI World Mid Cap UCITS ETF - USD Accumulating ETF,MIDS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,0.29,9689370,2026-02-09,3.73,,,,,,12.3,-6.56,MIDS.DE
-IE000DR59CI3,iShares Energy Storage & Hydrogen UCITS ETF USD (Acc),STOR,Énergies renouvelables,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +21 autre(s)",CEOGES,USD,2026-12-21,0.5,54605816,2025-02-10,3.6,30.62,,,,,38.05,-40.5,STOR.AS
+IE000DPO6LM8,L&G MSCI World Mid Cap UCITS ETF - USD Accumulating ETF,MIDS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,0.29,,,,,,,,,,,
+IE000DR59CI3,iShares Energy Storage & Hydrogen UCITS ETF USD (Acc),STOR,Énergies renouvelables,2026-12-20,FIRDS+SIX,"Paris, SIX Suisse, +21 autre(s)",CEOGES,USD,2026-12-21,0.5,,,,,,,,,,,
 IE000DT6MI20,Xtrackers Global High Yield Corporate Bond UCITS ETF 1C USD,XHW0,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGBS,USD,2026-12-21,,,2026-07-13,2.19,,,,,,5.07,-1.99,XHW0.DE
-IE000DVHJV46,Xtrackers S&P 500 Market Leaders UCITS ETF,XUML,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,,5367369,2025-11-10,5.2,21.74,,,,,14.4,-7.83,XUML.DE
-IE000DVLBQ03,iShares S&P 500 Equal Weight UCITS ETF EUR Hedged (Acc),EFRW,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +30 autre(s)",CEOGES,EUR,2026-12-21,0.17,,2025-05-12,0.57,11.13,,,,,11.77,-7.12,EFRW.DE
-IE000DVPTMD5,Amundi MSCI India IMI UCITS ETF USD Acc,F50C,Actions Inde,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,0.35,4917753,2026-02-23,4.26,,,,,,23.44,-25.9,F50C.DE
+IE000DVHJV46,Xtrackers S&P 500 Market Leaders UCITS ETF,XUML,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
+IE000DVLBQ03,iShares S&P 500 Equal Weight UCITS ETF EUR Hedged (Acc),EFRW,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +30 autre(s)",CEOGES,EUR,2026-12-21,0.17,,,,,,,,,,,
+IE000DVPTMD5,Amundi MSCI India IMI UCITS ETF USD Acc,F50C,Actions Inde,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,0.35,,,,,,,,,,,
 IE000E02WFD5,Franklin Templeton ICAV - Franklin U.S. Treasury 0-1 Year UCITS ETF,SHOR,Cash USD,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +26 autre(s)",CEOGBS,USD,2026-12-21,0.05,,2025-07-18,0.34,3.72,,,,,1.09,-0.56,FUST1.SW
 IE000E54DV34,iShares iBonds Dec 2034 Term $ Corp UCITS ETF MXN Hedged (Acc),,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
-IE000E6TPCH9,Invesco Markets II plc - Invesco S&P 500 Quality UCITS ETF Acc,QSPA,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +26 autre(s)",CEOGES,USD,2026-12-21,,27637712,2025-06-23,8.63,21.83,,,,,17.77,-14.98,QSPA.DE
+IE000E6TPCH9,Invesco Markets II plc - Invesco S&P 500 Quality UCITS ETF Acc,QSPA,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +26 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000E7F5IQ7,iShares Japan Equity Enhanced Active UCITS ETF JPY (Acc),,Yen,2026-12-21,FIRDS,+4 autre(s),CEOGES,JPY,2026-12-21,,,,,,,,,,,,
-IE000EBPC0Z7,Franklin MSCI China Paris Aligned Climate UCITS ETF USD Acc,FVCH,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +22 autre(s)",CEOGES,USD,2026-12-21,0.22,12585246,2022-06-15,4.05,-14.97,6.35,,,,19.96,-44.5,FVCH.DE
+IE000EBPC0Z7,Franklin MSCI China Paris Aligned Climate UCITS ETF USD Acc,FVCH,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +22 autre(s)",CEOGES,USD,2026-12-21,0.22,,,,,,,,,,,
 IE000EE3Q489,Fineco AM MSCI World Metals and Mining UCITS ETF A EUR Acc,,Métaux Industriels,2026-12-21,FIRDS,"Milan, +9 autre(s)",CEOGLS,EUR,2026-12-21,,20129876,2022-09-09,6.49,12.56,14.02,,,,36.14,-25.3,FAMAMW.MI
 IE000EHPAS96,BNP Paribas Easy MSCI World Mi ETFS,ESA7,Actions Monde,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
 IE000EI7OT25,UBS MSCI USA NSL ETF CHF L acc,USNSL,Actions USA,2026-12-21,SIX,SIX Suisse,,CHF,2026-12-21,,,,,,,,,,,,
-IE000EJ2EHO7,UBS Factor MSCI World Selection Minimum Volatility UCITS ETF USD acc,CSY9,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.25,534631744,2024-08-26,2.83,18.25,,,,,8.71,-13.92,CSY9.DE
+IE000EJ2EHO7,UBS Factor MSCI World Selection Minimum Volatility UCITS ETF USD acc,CSY9,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +25 autre(s)",CEOGES,USD,2026-12-21,0.25,,,,,,,,,,,
 IE000EKJRSZ3,Vanguard ESG USD Corporate Bon ETFS,,Obligations entreprises USA,2026-12-21,FIRDS,+4 autre(s),CEOGBS,EUR,2026-12-21,,,,,,,,,,,,
-IE000EPX8KB7,Global X S&P 500 Quarterly Tail Hedge UCITS ETF A USD Acc,SPQH,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,0.5,51656148,2023-02-21,2.27,11.17,8.4,,,,7.88,-17.68,SPQH.DE
+IE000EPX8KB7,Global X S&P 500 Quarterly Tail Hedge UCITS ETF A USD Acc,SPQH,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,0.5,,,,,,,,,,,
 IE000EQGURT5,Franklin S&P 500 Information Technology UCITS ETF USD Acc,FTTC,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +24 autre(s)",CEOGLS,USD,2026-12-21,,2558329,2026-05-11,2.14,,,,,,36.65,-22.41,FTTC.DE
 IE000ESLTCW9,Invesco Markets II plc - Invesco Euro Government Bond 7-10 Year UCITS ETF EUR Acc,EBXA,Obligations Europe,2026-12-20,FIRDS+Xetra,"Xetra, +22 autre(s)",CEOGMS,EUR,2026-12-21,,,2025-03-17,1.64,-0.33,,,,,5.33,-6.58,EBXA.DE
 IE000EUY91Y9,Xtrackers Global Corporate Bond UCITS ETF 2C EUR Hedged,XGCE,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +19 autre(s)",CEOGBS,EUR,2026-12-21,,,2026-07-13,0.33,,,,,,4.8,-3.4,XGCE.DE
-IE000F0DNOJ1,UBS MSCI World Selection UCITS ETF hCHF acc,WDESGC,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,,,2024-08-26,-1.03,2.26,,,,,14.35,-18.49,WDESGC.SW
-IE000F354Q61,Xtrackers MSCI World Small Cap UCITS ETF 1C,XSWC,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Stockholm, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.25,182825664,2025-09-01,3.68,19.38,,,,,14.33,-17.19,XSWC.DE
-IE000F3AQVD2,Fineco AM Amundi MSCI World UCITS ETF Acc,,Actions Monde,2026-12-21,FIRDS,"Milan, +4 autre(s)",CEOGES,EUR,2026-12-21,,1483070,2026-07-27,2.99,,,,,,15.55,-7.21,OMNIS.MI
+IE000F0DNOJ1,UBS MSCI World Selection UCITS ETF hCHF acc,WDESGC,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,,,,,,,,,,,,
+IE000F354Q61,Xtrackers MSCI World Small Cap UCITS ETF 1C,XSWC,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Stockholm, Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.25,,,,,,,,,,,
+IE000F3AQVD2,Fineco AM Amundi MSCI World UCITS ETF Acc,,Actions Monde,2026-12-21,FIRDS,"Milan, +4 autre(s)",CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE000F60HVH9,Amundi MSCI USA Screened UCITS ETF,,Actions USA,2026-12-20,FIRDS,"Paris, +14 autre(s)",CEOGES,USD,2026-12-21,0.05,,2025-11-10,3.29,17.1,,,,,15.42,-20.0,USAS.PA
 IE000F6G1DE0,iShares € Corp Bond 1-5yr UCITS ETF EUR (Acc),IE1A,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Xetra, +33 autre(s)",CEOGBS,EUR,2026-12-21,0.2,,2022-04-29,0.83,1.11,2.81,,,,2.39,-5.63,IE1A.DE
 IE000F9IDGB5,iShares MSCI World Swap UCITS ETF USD Acc,IWDS,Actions Monde,2026-12-20,FIRDS+SIX,"Milan, Paris, SIX Suisse, +25 autre(s)",CEOGLS,USD,2026-12-21,0.12,,2024-03-25,0.43,6.81,,,,,14.47,-17.38,IWDS.AS
@@ -446,7 +446,7 @@ IE000T9EOCL3,iShares MSCI World Small Cap CTB Enhanced ESG UCITS ETF USD Acc,CBU
 IE000T9NSP89,iShares USD High Yield Corp Bo ETFS,UHEB,Obligations entreprises USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +9 autre(s)",CEOGBS,USD,2026-12-21,,,2026-04-14,-0.81,,,,,,21.15,-4.02,UHEB.SW
 IE000TB15RC6,UBS Core MSCI World UCITS ETF hEUR acc,BCFI,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,EUR,2026-12-21,0.09,,2024-04-24,0.75,7.65,,,,,13.99,-17.77,BCFI.DE
 IE000TB7IEF3,JPMorgan Betabuilders China Ag ETFS,,Actions Chine,2026-12-21,FIRDS,+1 autre(s),CEOGBS,USD,2026-12-21,,,,,,,,,,,,
-IE000TF6B304,Vanguard Funds PLC - Vanguard USD High Yield Corporate Bond UCITS ETF USD Acc,VUYA,Obligations entreprises USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +23 autre(s)",CEOGBS,USD,2026-12-21,,29580476,2026-10-09,2.77,,,,,,,-1.24,VUYA.DE
+IE000TF6B304,Vanguard Funds PLC - Vanguard USD High Yield Corporate Bond UCITS ETF USD Acc,VUYA,Obligations entreprises USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +23 autre(s)",CEOGBS,USD,2026-12-21,,,,,,,,,,,,
 IE000TG1LGI4,UBS MSCI World Selection UCITS ETF USD acc,CSY5,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +26 autre(s)",CEOGES,USD,2026-12-21,,,2024-08-26,1.43,15.22,,,,,13.95,-21.85,CSY5.DE
 IE000TL3PL69,Xtrackers MSCI World Momentum ESG UCITS ETF 1C,XWEM,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +24 autre(s)",CEOGES,USD,2026-12-21,0.25,343313600,2023-07-05,1.84,17.59,19.79,,,,20.41,-22.8,XWEM.DE
 IE000TMA3NX9,HSBC MSCI China Robotics UCITS ETF USD Acc,BOTS,Robotique & automatisation,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,,14297881,2026-10-20,19.38,,,,,,,-21.61,BOTS.DE
@@ -503,7 +503,7 @@ IE000X9FTI22,HSBC MSCI World Islamic Screened UCITS ETF USD Acc,HIWO,Actions Mon
 IE000XD7KCJ7,Global X Solar UCITS ETF USD Acc,RA7Z,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.5,7360018,2022-02-17,-1.81,-23.14,-9.52,,,,32.22,-71.72,RA7Z.DE
 IE000XG0ZRI7,Invesco Global High Yield Corporate Bond ESG Climate Transition UCITS ETF EUR PfHdg Acc,GB1E,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +32 autre(s)",CEOGBS,EUR,2026-12-21,,,2023-04-12,0.39,-1.84,3.09,,,,4.62,-4.65,GB1E.DE
 IE000XL4IXU1,Am.ETF IC.A.MSCI ex US M.C.ETFBear.Shs USD Acc. oN,XMGU,Actions Monde Ex USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE000XNGQNH4,Allianz Smart EUR Corporate Bond 1-10Y Active UCITS ETF EUR Acc,AZC0,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +18 autre(s)",CECGBS,EUR,2026-12-21,,32627920,2026-10-12,1.1,,,,,,,-0.85,AZC0.DE
+IE000XNGQNH4,Allianz Smart EUR Corporate Bond 1-10Y Active UCITS ETF EUR Acc,AZC0,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +18 autre(s)",CECGBS,EUR,2026-12-21,,32627920,2026-10-12,1.48,,,,,,,-1.79,AZCO.SW
 IE000XRBP9E3,iShares € Govt Bond 15-30yr UCITS ETF EUR (Acc),,Obligations Europe,2026-12-21,FIRDS,"Amsterdam, +15 autre(s)",CEOGBS,EUR,2026-12-21,0.15,1263443328,2025-03-31,2.81,-2.87,,,,,9.49,-11.68,IGBY.AS
 IE000XSFZL82,iShares STOXX Europe 600 UCITS ETF EUR (Acc),E600,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +23 autre(s)",CEOGES,EUR,2026-12-21,,17888610,2026-08-10,1.59,,,,,,12.94,-5.9,E600.DE
 IE000XZSV718,State Street SPDR S&P 500 UCITS ETF USD Accumulation UnHedged,SPYL,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.03,,2023-11-02,3.08,19.18,,,,,14.02,-23.27,SPYL.DE
@@ -580,7 +580,7 @@ IE00B6YX5B26,State Street SPDR S&P Emerging Markets Dividend Aristocrats UCITS E
 IE00B7K93397,UBS Core S&P 500 UCITS ETF USD dis,UBU9,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGES,USD,2026-12-21,0.03,,2012-04-11,3.08,19.17,18.06,78.15,267.16,13.89,14.04,-33.82,UBU9.DE
 IE00B7Y34M31,WITR MU.AS.ISP500.ETP2062,US9L,Actions USA,2026-12-20,Xetra,Xetra,,,2026-12-21,,,,,,,,,,,,
 IE00B802KR88,State Street SPDR S&P 500 Low Volatility UCITS ETF,SPY1,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.35,160931088,2012-10-04,0.66,15.65,9.04,27.52,111.23,7.76,11.44,-35.3,SPY1.DE
-IE00B86MWN23,iShares Edge MSCI Europe Minimum Volatility UCITS ETF EUR (Acc),EUN0,Actions Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGDS,EUR,2026-12-21,0.25,1027508032,2013-02-18,2.31,18.23,13.69,44.07,113.13,7.86,9.77,-30.68,EUN0.DE
+IE00B86MWN23,iShares Edge MSCI Europe Minimum Volatility UCITS ETF EUR (Acc),EUN0,Actions Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGDS,EUR,2026-12-21,0.25,,,,,,,,,,,
 IE00B88DZ566,iShares S&P 500 CHF Hedged UCITS ETF (Acc),IUSC,Actions USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +7 autre(s)",CEOXMS,CHF,2026-12-21,0.2,1032212480,2012-12-03,0.08,3.89,12.69,34.99,164.77,10.23,14.79,-35.1,IUSC.SW
 IE00B8BVCK12,iShares MSCI World CHF Hedged UCITS ETF (Acc),IWDC,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +5 autre(s)",CEOXMS,CHF,2026-12-21,0.55,2007246592,2012-11-30,0.62,5.17,12.3,36.87,138.6,9.09,13.91,-33.1,IWDC.SW
 IE00B8FHGS14,iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc),IQQ0,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGES,USD,2026-12-21,0.3,,2012-11-30,3.57,18.61,11.46,41.24,109.89,7.7,8.69,-28.65,IQQ0.DE
@@ -613,7 +613,7 @@ IE00BDGV0746,UBS MSCI USA Select Factor Mix UCITS ETF hEUR acc,USMUFE,Actions US
 IE00BDQZN550,UBS MSCI ACWI Universal UCITS ETF hGBP acc,AWESGG,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +3 autre(s)",CEOGES,GBP,2026-12-21,0.3,,2018-06-07,-1.67,7.86,17.09,54.64,,,14.65,-32.24,AWESGG.SW
 IE00BDR55471,UBS MSCI ACWI Socially Responsible UCITS ETF USD acc,AW1P,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.28,,2022-02-24,3.24,21.89,16.26,,,,16.93,-23.64,AW1P.DE
 IE00BDR55703,UBS MSCI ACWI Socially Responsible UCITS ETF hUSD acc,AWSRIW,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +3 autre(s)",CEOGMS,USD,2026-12-21,0.33,,2017-12-20,2.48,21.18,16.92,47.48,,,15.31,-31.18,AWSRIW.SW
-IE00BDVPNV63,WisdomTree Enhanced Commodity ex-Agriculture UCITS ETF EUR Hedged Acc,EXAG,Agriculture,2026-12-20,FIRDS+Xetra,"Xetra, +32 autre(s)",CEOGCS,USD,2026-12-21,0.6,,2021-07-07,-3.21,12.75,12.91,42.53,,,23.0,-35.04,EXAG.DE
+IE00BDVPNV63,WisdomTree Enhanced Commodity ex-Agriculture UCITS ETF EUR Hedged Acc,EXAG,Agriculture,2026-12-20,FIRDS+Xetra,"Xetra, +32 autre(s)",CEOGCS,USD,2026-12-21,0.6,,,,,,,,,,,
 IE00BF20LF40,iShares MSCI Europe Mid Cap UCITS ETF EUR (Acc),,Actions Europe,2026-12-21,FIRDS,+17 autre(s),CEOGMS,EUR,2026-12-21,0.15,621029056,2017-05-22,2.03,18.38,16.63,52.18,,,12.31,-37.48,EUMD.L
 IE00BF2FNF39,Invesco US Treasury Bond 7-10 Year UCITS ETF CHF H Acc,TRXC,Obligations USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGLS,CHF,2026-12-21,,,2024-02-20,0.6,-5.86,,,,,3.74,-10.31,TRXC.SW
 IE00BF2FNH52,Invesco US Treasury Bond 1-3 Year UCITS ETF USD Acc,TRX3,Obligations USA,2026-12-20,FIRDS+Xetra,"Xetra, +22 autre(s)",CEOGLS,USD,2026-12-21,,,2024-02-20,2.67,11.35,,,,,10.97,-10.92,TRX3.DE
@@ -667,12 +667,12 @@ IE00BHZPJ783,iShares MSCI Europe CTB Enhanced ESG UCITS ETF EUR Acc,EDM6,Actions
 IE00BJ0KDQ92,Xtrackers MSCI World UCITS ETF 1C,XDWD,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,0.12,,2014-08-15,2.96,18.28,16.79,68.43,207.55,11.89,13.24,-33.55,XDWD.DE
 IE00BJ5CMD00,Goldman Sachs ActiveBeta Emerg ETFS,,Or,2026-12-21,FIRDS,+2 autre(s),CEOGES,EUR,2026-12-21,,,,,,,,,,,,
 IE00BJ5CNR11,Goldman Sachs ActiveBeta Paris-Aligned Sustainable US Large Cap Equity UCITS ETF USD Acc,GACA,Or,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +20 autre(s)",CEOGMS,USD,2026-12-21,0.19,146379744,2019-10-08,-0.39,15.0,15.39,62.07,,,15.65,-33.77,GACA.F
-IE00BJ5JMP33,Ishares PLC - Ishares Treasury Bond 0-1 year UCITS ETF,,Cash USD,2026-12-21,FIRDS,+1 autre(s),CEOGBS,MXN,2026-12-21,,,2019-08-21,0.51,7.01,9.3,59.71,,,1.19,-2.62,IB1MXXN.MX
+IE00BJ5JMP33,Ishares PLC - Ishares Treasury Bond 0-1 year UCITS ETF,,Cash USD,2026-12-21,FIRDS,+1 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
 IE00BJ5JPG56,iShares MSCI China UCITS ETF USD Acc,ICGA,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +37 autre(s)",CEOGES,USD,2026-12-21,0.4,2303279616,2019-06-25,0.66,-12.56,9.25,-7.96,,,19.29,-57.41,ICGA.F
-IE00BJK3WF00,JPM BetaBuilders US Treasury Bond 0-1 yr UCITS ETF USD Acc,BBLL,Obligations USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGBS,USD,2026-12-21,0.1,,2019-07-16,2.92,13.63,5.29,27.18,,,5.63,-12.16,BBLL.DE
-IE00BJK55C48,iShares € High Yield Corp Bond ESG SRI UCITS ETF EUR (Acc),AYE2,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Amsterdam, Milan, Xetra, +33 autre(s)",CEOGBS,EUR,2026-12-21,0.25,,2021-04-01,1.1,0.0,5.54,11.62,,,4.22,-16.48,AYE2.DE
-IE00BJK9HD13,JPMorgan ETFs (Ireland) ICAV BetaBuilders EUR Govt Bond UCITS ETF EUR Acc,BBEG,Obligations Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGBS,EUR,2026-12-21,0.1,23084612,2019-04-25,1.69,-0.32,1.11,-13.17,,,4.3,-22.72,BBEG.SW
-IE00BJK9HH50,JPMorgan ETFs (Ireland) ICAV BetaBuilders US Treasury Bond UCITS ETF USD Acc,BBTR,Obligations USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGBS,USD,2026-12-21,0.1,,2019-05-03,3.07,8.96,2.8,2.11,,,5.77,-18.09,BBTR.F
+IE00BJK3WF00,JPM BetaBuilders US Treasury Bond 0-1 yr UCITS ETF USD Acc,BBLL,Obligations USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGBS,USD,2026-12-21,0.1,,,,,,,,,,,
+IE00BJK55C48,iShares € High Yield Corp Bond ESG SRI UCITS ETF EUR (Acc),AYE2,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra,"Amsterdam, Milan, Xetra, +33 autre(s)",CEOGBS,EUR,2026-12-21,0.25,,,,,,,,,,,
+IE00BJK9HD13,JPMorgan ETFs (Ireland) ICAV BetaBuilders EUR Govt Bond UCITS ETF EUR Acc,BBEG,Obligations Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGBS,EUR,2026-12-21,0.1,,,,,,,,,,,
+IE00BJK9HH50,JPMorgan ETFs (Ireland) ICAV BetaBuilders US Treasury Bond UCITS ETF USD Acc,BBTR,Obligations USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGBS,USD,2026-12-21,0.1,,,,,,,,,,,
 IE00BJQRDK83,Invesco MSCI World Universal Screened UCITS ETF,ESGW,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +26 autre(s)",CEOGES,USD,2026-12-21,0.19,308490400,2019-06-19,-2.3,14.24,15.18,58.1,,,13.92,-32.77,ESGW.F
 IE00BJQRDM08,Invesco MSCI USA Universal Screened UCITS ETF,ESGU,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.09,,2019-06-19,-2.07,14.69,15.7,61.51,,,14.15,-32.84,ESGU.F
 IE00BJXRT813,State Street SPDR MSCI World Value UCITS ETF,,Actions Monde,2026-12-21,FIRDS,"Amsterdam, +21 autre(s)",CEOGES,USD,2026-12-21,0.25,238201808,2020-09-02,2.55,16.75,16.71,83.86,,,14.38,-28.59,VALW.L
@@ -684,27 +684,27 @@ IE00BK5BCH80,L&G Clean Energy UCITS ETF USD Acc,RENW,Énergies renouvelables,202
 IE00BK5BR626,Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation,VGWE,Dividendes,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGES,USD,2026-12-21,,15353976832,2020-06-03,2.1,22.1,16.68,67.75,,,10.09,-16.43,VGWE.DE
 IE00BK5H8015,State Street SPDR STOXX Europe 600 SRI UCITS ETF EUR Acc,ZPDX,Actions Europe,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.12,686389568,2019-09-30,1.17,11.54,11.75,50.57,,,14.36,-35.97,ZPDX.DE
 IE00BK6NC407,iShares Core € Corp Bond UCITS ETF CHF Hedged (Acc),IECH,Obligations entreprises Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +5 autre(s)",CEOGBS,CHF,2026-12-21,0.25,,2019-07-30,0.97,-1.76,0.66,-9.69,,,3.51,-17.89,IECH.SW
-IE00BK6Q9938,JPM BetaBuilders US Treasury Bond UCITS ETF - GBP Hedged (acc),,Obligations USA,2026-12-21,FIRDS,+5 autre(s),CEOGBS,GBP,2026-12-21,0.1,,2019-05-16,0.6,-0.79,1.73,-7.06,,,4.0,-21.54,BBTP.L
+IE00BK6Q9938,JPM BetaBuilders US Treasury Bond UCITS ETF - GBP Hedged (acc),,Obligations USA,2026-12-21,FIRDS,+5 autre(s),CEOGBS,GBP,2026-12-21,0.1,,,,,,,,,,,
 IE00BK72HJ67,UBS MSCI World Socially Responsible UCITS ETF USD acc,4UBH,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CEOGES,USD,2026-12-21,0.22,,2021-03-02,2.36,16.59,13.39,50.09,,,15.57,-23.65,4UBH.DE
 IE00BK72HM96,UBS MSCI World Socially Responsible UCITS ETF hEUR acc,4UB1,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +21 autre(s)",CEOGES,EUR,2026-12-21,0.27,,2020-05-07,0.11,6.68,11.31,36.39,,,16.39,-30.48,4UB1.DE
 IE00BK7XZ629,iShares $ Treasury Bond 1-3yr UCITS ETF CHF Hedged (Acc),IBTC,Obligations USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGBS,CHF,2026-12-21,0.1,,2019-06-26,0.03,-2.31,-0.41,-8.18,,,1.54,-10.59,IBTC.SW
-IE00BK7Y2Q41,iShares $ Corp Bond UCITS ETF CHF Hedged (Acc),LQCE,Obligations entreprises USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGBS,CHF,2026-12-21,0.25,,2019-06-26,0.45,-5.82,-1.2,-22.89,,,6.14,-28.78,LQCE.SW
+IE00BK7Y2Q41,iShares $ Corp Bond UCITS ETF CHF Hedged (Acc),LQCE,Obligations entreprises USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGBS,CHF,2026-12-21,0.25,,,,,,,,,,,
 IE00BK7Y2R57,iShares $ Treasury Bond 7-10yr UCITS ETF CHF Hedged (Acc),IDTC,Obligations USA,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGBS,CHF,2026-12-21,0.1,,2019-06-26,0.51,-5.58,-1.5,-24.28,,,5.09,-31.36,IDTC.SW
 IE00BK80XL30,Invesco MSCI China All Shares Connect UCITS ETF,MCHN,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.35,116885328,2021-03-08,4.3,-9.35,9.76,-11.55,,,19.2,-45.79,MCHN.DE
-IE00BKFB6K94,UBS MSCI China A SF UCITS ETF USD acc,CNUA,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGDS,USD,2026-12-21,0.3,130904344,2020-02-18,4.27,6.12,15.38,5.42,,,19.8,-37.81,CNUA.DE
+IE00BKFB6K94,UBS MSCI China A SF UCITS ETF USD acc,CNUA,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGDS,USD,2026-12-21,0.3,,,,,,,,,,,
 IE00BKLTRN76,L&G MSCI Europe Select UCITS ETF - EUR Accumulating ETF,DELF,Actions Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +26 autre(s)",CEOGES,EUR,2026-12-21,0.1,1452569984,2020-01-27,-1.3,10.34,11.5,38.98,,,14.4,-34.47,DELF.F
 IE00BKM4H312,iShares MSCI USA Quality Dividend Advanced UCITS ETF USD (Dist),QDVD,Dividendes,2026-12-20,FIRDS+Xetra,"Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.35,,2014-06-13,2.63,23.36,15.85,69.1,171.04,10.48,12.28,-32.58,QDVD.DE
 IE00BKPJY434,KraneShares ICBCUBS China Technology & Semiconductor STAR 50 Index UCITS ETF USD,KSRE,Actions Chine,2026-12-20,FIRDS+Xetra,"Xetra, +21 autre(s)",CEOGLS,USD,2026-12-21,0.82,,2021-05-26,6.47,13.19,16.3,-24.79,,,48.08,-69.82,KSRE.DE
 IE00BKPJY541,KraneShares ICBCUBS China Technology & Semiconductor STAR 50 Index UCITS ETF EUR,,Semi-conducteurs & IA,2026-12-21,FIRDS,"Milan, +14 autre(s)",CEOGLS,USD,2026-12-21,0.82,,2021-07-21,7.04,10.51,16.75,-15.99,,,46.98,-64.28,KSTR.MI
 IE00BKPSFC54,iShares MSCI World Quality Dividend Advanced UCITS ETF USD Acc,,Dividendes,2026-12-21,FIRDS,+22 autre(s),CEOGES,USD,2026-12-21,0.38,2431674880,2020-05-14,-0.07,13.77,16.07,64.67,,,13.49,-21.23,WQDA.AS
-IE00BKPSFD61,iShares China CNY Bond UCITS ETF USD Acc,,Obligations chinoises,2026-12-20,FIRDS,"Paris, +24 autre(s)",CEOGBS,USD,2026-12-21,0.35,,2020-05-14,0.22,8.47,6.2,14.05,,,3.26,-11.35,CYBA.AS
+IE00BKPSFD61,iShares China CNY Bond UCITS ETF USD Acc,,Obligations chinoises,2026-12-20,FIRDS,"Paris, +24 autre(s)",CEOGBS,USD,2026-12-21,0.35,,,,,,,,,,,
 IE00BKPT2R27,iShares US Property Yield UCITS ETF USD (Acc),,Immobilier,2026-12-21,FIRDS,+10 autre(s),CEOGRS,USD,2026-12-21,,634239936,2025-08-04,1.33,11.43,,,,,13.93,-13.25,IUSI.AS
 IE00BKPTXQ89,Alerian Midstream Energy Dividend UCITS ETF,JMLP,Énergie fossile (pétrole & gaz),2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOJES,USD,2026-12-21,0.4,80638592,2020-08-07,6.59,43.51,22.8,147.74,,,22.23,-22.29,JMLP.DE
 IE00BKPX3K41,iShares MSCI AC Far East ex-Japan UCITS ETF USD Acc,IS3Z,Actions Asie Ex-Japon,2026-12-20,FIRDS+Xetra,"Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.74,1488097664,2026-06-29,2.98,,,,,,38.02,-30.19,IS3Z.DE
 IE00BKS7L097,Invesco S&P 500 Scored & Screened ETF Acc,5ESG,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,,,2020-03-17,-3.43,10.31,14.67,64.43,,,13.17,-24.07,5ESG.F
 IE00BKSCBX74,UBS MSCI World Small Cap Socially Responsible UCITS ETF USD acc,UIMS,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.23,821041920,2021-08-19,2.28,17.75,10.39,35.55,,,15.05,-26.18,UIMS.DE
-IE00BKT6BH25,iShares € Corp Bond ex-Financials 1-5yr ESG SRI UCITS ETF EUR (Acc),,Obligations entreprises Europe,2026-12-21,FIRDS,"Amsterdam, +24 autre(s)",CEOGBS,EUR,2026-12-21,0.2,1350164480,2019-09-26,0.69,0.88,2.59,4.65,,,2.2,-9.24,IX5A.AS
-IE00BKT6VQ12,iShares China CNY Bond UCITS ETF EUR Hedged Acc,,Obligations chinoises,2026-12-21,FIRDS,"Amsterdam, +21 autre(s)",CEOGBS,EUR,2026-12-21,0.4,,2021-02-24,0.52,4.03,4.74,22.02,,,2.77,-1.81,CYBE.AS
+IE00BKT6BH25,iShares € Corp Bond ex-Financials 1-5yr ESG SRI UCITS ETF EUR (Acc),,Obligations entreprises Europe,2026-12-21,FIRDS,"Amsterdam, +24 autre(s)",CEOGBS,EUR,2026-12-21,0.2,,,,,,,,,,,
+IE00BKT6VQ12,iShares China CNY Bond UCITS ETF EUR Hedged Acc,,Obligations chinoises,2026-12-21,FIRDS,"Amsterdam, +21 autre(s)",CEOGBS,EUR,2026-12-21,0.4,,,,,,,,,,,
 IE00BKVL7331,iShares Edge MSCI USA Minimum Volatility Advanced UCITS ETF USD (Acc),MVEA,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +29 autre(s)",CEOGES,USD,2026-12-21,0.2,139166608,2020-04-24,4.17,20.12,10.24,41.91,,,9.93,-17.47,MVEA.DE
 IE00BKVL7778,iShares Edge MSCI World Minimum Volatility Advanced UCITS ETF USD (Acc),MVEW,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.3,,2020-04-24,3.87,20.74,11.9,44.09,,,8.95,-13.19,MVEW.DE
 IE00BKVL7D31,iShares Edge MSCI Europe Minimum Volatility Advanced UCITS ETF EUR (Acc),MVEE,Actions Europe,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +31 autre(s)",CEOGES,EUR,2026-12-21,0.25,67501096,2020-04-17,1.74,19.85,12.22,39.07,,,10.56,-20.2,MVEE.DE
@@ -728,13 +728,13 @@ IE00BL25JM42,Xtrackers MSCI World Value UCITS ETF 1C,XDEV,Actions Monde,2026-12-
 IE00BL25JN58,Xtrackers MSCI World Minimum Volatility UCITS ETF 1C,XDEB,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.25,1703394944,2014-09-05,3.65,18.5,11.56,41.82,110.44,7.72,8.7,-28.57,XDEB.DE
 IE00BL25JP72,Xtrackers MSCI World Momentum UCITS ETF 1C,XDEM,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +33 autre(s)",CEOGES,USD,2026-12-21,0.25,2048994944,2014-09-05,3.34,15.27,19.28,66.65,250.93,13.38,24.87,-30.93,XDEM.DE
 IE00BL4KKV31,iShares III Public Limited Company - iShares Core MSCI Japan IMI UCITS ETF,,Actions Japon,2026-12-21,FIRDS,+1 autre(s),CEOGES,MXN,2026-12-21,,,2020-04-07,-5.93,191.99,61.45,,,,42.41,-18.46,IJPAXN.MX
-IE00BLCH1X54,Invesco US Treasury Bond 0-1 Year UCITS ETF EUR Hdg Acc,T1EU,Obligations USA,2026-12-20,FIRDS+Xetra,"Xetra, +32 autre(s)",CEOGBS,EUR,2026-12-21,0.1,,2020-03-30,0.17,1.9,2.45,8.92,,,2.94,-3.32,T1EU.DE
+IE00BLCH1X54,Invesco US Treasury Bond 0-1 Year UCITS ETF EUR Hdg Acc,T1EU,Obligations USA,2026-12-20,FIRDS+Xetra,"Xetra, +32 autre(s)",CEOGBS,EUR,2026-12-21,0.1,,,,,,,,,,,
 IE00BLCHJH52,Global X Renewable Energy Producers UCITS ETF USD Acc,R4RU,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.5,8141281,2021-12-09,10.3,3.75,0.13,-18.04,,,19.2,-54.8,R4RU.DE
-IE00BLDGH553,iShares € Govt Bond Climate UCITS ETF EUR (Acc),SECA,Obligations Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGBS,EUR,2026-12-21,0.09,,2020-10-01,1.79,-0.3,0.37,-10.33,,,4.68,-22.52,SECA.DE
+IE00BLDGH553,iShares € Govt Bond Climate UCITS ETF EUR (Acc),SECA,Obligations Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +33 autre(s)",CEOGBS,EUR,2026-12-21,0.09,,,,,,,,,,,
 IE00BLF5J545,iShares USD Corp Bond Interest ETFS,,Obligations entreprises USA,2026-12-21,FIRDS,+1 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
 IE00BLRB0242,Invesco Markets II plc - Invesco Global Clean Energy UCITS ETF Acc,G1CE,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGLS,USD,2026-12-21,0.6,88210480,2021-03-01,10.88,-3.22,-1.59,-34.02,,,27.37,-74.86,G1CE.DE
-IE00BLRPPW17,Vanguard Funds Plc - Vanguard Ultra-Short U.S. Treasury Ucits ETF,,Obligations USA,2026-12-21,FIRDS,+3 autre(s),CEOGBS,MXN,2026-12-21,,,2021-02-08,0.6,6.91,9.49,,,,1.64,-2.03,VMSTXN.MX
-IE00BLRPQL76,L&G China CNY Bond UCITS ETF,DRGN,Obligations chinoises,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGBU,USD,2026-12-21,0.3,,2020-12-09,3.76,19.61,6.92,18.94,,,7.66,-13.86,DRGN.DE
+IE00BLRPPW17,Vanguard Funds Plc - Vanguard Ultra-Short U.S. Treasury Ucits ETF,,Obligations USA,2026-12-21,FIRDS,+3 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
+IE00BLRPQL76,L&G China CNY Bond UCITS ETF,DRGN,Obligations chinoises,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGBU,USD,2026-12-21,0.3,,,,,,,,,,,
 IE00BLSN7P11,UBS S&P 500 ESG Elite UCITS ETF USD acc,AW1C,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGES,USD,2026-12-21,0.15,,2021-02-18,5.15,30.31,19.85,89.23,,,17.08,-22.4,AW1C.DE
 IE00BLSN7W87,UBS S&P 500 ESG Elite UCITS ETF hEUR acc,AW1B,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +27 autre(s)",CEOGES,EUR,2026-12-21,0.2,,2021-03-12,1.2,16.39,16.5,55.64,,,18.74,-28.84,AW1B.F
 IE00BM67HK77,Xtrackers MSCI World Health Care UCITS ETF 1C,XDWH,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Stockholm, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,0.25,4443926528,2016-04-18,2.98,23.68,10.54,41.41,152.72,9.71,15.75,-26.08,XDWH.DE
@@ -747,22 +747,22 @@ IE00BM67HV82,Xtrackers MSCI World Industrials UCITS ETF 1C,XDWI,Actions Monde,20
 IE00BM8QRZ79,Invesco Solar Energy UCITS ETF,S0LR,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,,123050928,2021-08-06,4.36,-14.46,-9.49,-43.19,,,38.15,-73.43,S0LR.DE
 IE00BM8QS095,Invesco MSCI China Technology All Shares Stock Connect UCITS ETF,ICNT,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,,123274240,2021-06-11,0.93,-21.46,6.86,-29.05,,,23.98,-63.93,ICNT.DE
 IE00BM8R0N95,Global X Genomics & Biotechnology UCITS ETF USD Acc,GN0M,Génomique & santé,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +29 autre(s)",CEOGES,USD,2026-12-21,0.5,133271840,2021-11-11,10.58,55.89,13.09,-4.02,,,32.25,-67.19,GN0M.DE
-IE00BM97MV06,Xtrackers US Treasuries Ultrashort Bond UCITS ETF,,Obligations USA,2026-12-21,FIRDS,+2 autre(s),CEOGBS,MXN,2026-12-21,,,2023-07-19,2.93,,,,,,5.46,-0.17,XTMXXN.MX
+IE00BM97MV06,Xtrackers US Treasuries Ultrashort Bond UCITS ETF,,Obligations USA,2026-12-21,FIRDS,+2 autre(s),CEOGBS,MXN,2026-12-21,,,,,,,,,,,,
 IE00BMDBMV87,Invesco Markets II plc - Invesco MSCI Japan Universal Screened UCITS ETF,ESGJ,Actions Japon,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +21 autre(s)",CEOGFS,USD,2026-12-21,0.19,12909500,2022-02-18,4.48,23.78,17.08,,,,21.05,-17.3,ESGJ.DE
 IE00BMDBMW94,Invesco Markets II plc - Invesco MSCI Europe Ex UK Universal Screened UCITS ETF,ESGX,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +19 autre(s)",CEOGFS,EUR,2026-12-21,0.16,13150438,2021-03-10,2.93,13.85,13.13,50.72,,,14.43,-23.58,ESGX.DE
-IE00BMDFDY08,iShares $ High Yield Corp Bond ESG SRI UCITS ETF EUR Hedged (Acc),UEEF,Obligations entreprises USA,2026-12-20,FIRDS+Xetra,"Xetra, +34 autre(s)",CEOGBS,EUR,2026-12-21,0.27,,2020-08-19,-0.01,-1.88,3.38,4.92,,,5.0,-17.82,UEEF.DE
+IE00BMDFDY08,iShares $ High Yield Corp Bond ESG SRI UCITS ETF EUR Hedged (Acc),UEEF,Obligations entreprises USA,2026-12-20,FIRDS+Xetra,"Xetra, +34 autre(s)",CEOGBS,EUR,2026-12-21,0.27,,,,,,,,,,,
 IE00BMDH1538,VanEck Hydrogen Economy UCITS ETF A USD,HDR0,Énergies renouvelables,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.55,90611704,2021-03-31,2.49,15.59,-2.38,-54.28,,,36.22,-80.29,HDR0.DE
 IE00BMDPBY65,Franklin STOXX Europe 600 Paris Aligned Climate UCITS ETF,FLXP,Actions Europe,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,EUR,2026-12-21,0.15,34659104,2020-07-29,1.83,11.53,8.08,33.26,,,14.65,-20.91,FLXP.DE
 IE00BMDPBZ72,Franklin S&P 500 Paris Aligned Climate UCITS ETF,FLX5,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,USD,2026-12-21,0.07,358533888,2020-07-30,1.58,18.14,17.44,69.77,,,14.82,-22.12,FLX5.F
 IE00BMDV7578,JPM China A Research Enhanced Index Equity Active UCITS ETF - USD (acc),JREC,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +21 autre(s)",CEOGES,USD,2026-12-21,0.4,19913268,2022-02-21,3.0,3.25,11.22,,,,18.68,-36.7,JREC.DE
 IE00BMDX0M10,CSIF IE MSCI World ESG Leaders ETFS,,Actions Monde,2026-12-21,FIRDS,+1 autre(s),CEOGES,USD,2026-12-21,,,,,,,,,,,,
-IE00BMFJGP26,iShares Core € Govt Bond UCITS ETF CHF Hedged Acc,IEGC,Obligations Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +5 autre(s)",CEOGBS,CHF,2026-12-21,0.12,,2020-05-14,1.47,-2.98,-1.31,-21.45,,,4.62,-25.01,IEGC.SW
+IE00BMFJGP26,iShares Core € Govt Bond UCITS ETF CHF Hedged Acc,IEGC,Obligations Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +5 autre(s)",CEOGBS,CHF,2026-12-21,0.12,,,,,,,,,,,
 IE00BMFNWC33,SOLAR ENERGY UCITS ETF - ACCUMULATING,,Énergies renouvelables,2026-12-21,FIRDS,Milan,CEOGLS,USD,2026-12-21,,,,,,,,,,,,
 IE00BMG6Z448,iShares MSCI EM ex China UCITS ETF USD Acc,84X0,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +34 autre(s)",CEOGES,USD,2026-12-21,0.25,6338118656,2023-11-03,3.65,33.53,19.88,,,,30.74,-22.15,84X0.DE
 IE00BMH5T269,iShares Edge MSCI World Minimum Volatility Advanced UCITS ETF CHF Hedged Acc,MVEC,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGES,CHF,2026-12-21,0.35,,2021-02-24,1.76,8.63,8.12,20.46,,,10.69,-19.67,MVEC.SW
 IE00BMH5Y327,Global X Data Center REITS & Digital Infrastructure UCITS ETF USD Acc,V9N,Immobilier,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.5,343524448,2021-12-09,6.97,35.06,22.03,61.12,,,26.3,-29.89,V9N.DE
-IE00BMTX1Y45,iShares S&P 500 Swap UCITS ETF USD (Acc),I500,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGDS,USD,2026-12-21,0.07,,2020-09-24,3.09,19.28,18.22,79.97,,,14.02,-23.24,I500.DE
-IE00BMV3LS66,iShares € Corp Bond 0-3yr ESG SRI UCITS ETF CHF Hedged (Acc),IE0C,Obligations entreprises Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGBS,CHF,2026-12-21,0.17,,2021-04-09,0.18,-0.79,0.67,-0.94,,,1.48,-5.41,IE0C.SW
+IE00BMTX1Y45,iShares S&P 500 Swap UCITS ETF USD (Acc),I500,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Amsterdam, Milan, SIX Suisse, Xetra, +32 autre(s)",CEOGDS,USD,2026-12-21,0.07,,,,,,,,,,,
+IE00BMV3LS66,iShares € Corp Bond 0-3yr ESG SRI UCITS ETF CHF Hedged (Acc),IE0C,Obligations entreprises Europe,2026-12-21,FIRDS+SIX,"SIX Suisse, +2 autre(s)",CEOGBS,CHF,2026-12-21,0.17,,,,,,,,,,,
 IE00BMVB5K07,Vanguard LifeStrategy 20% Equity UCITS ETF (EUR) Accumulating,V20A,Cash EUR,2026-12-20,FIRDS+Xetra,"Amsterdam, Milan, Xetra, +30 autre(s)",CEOGLS,EUR,2026-12-21,,116123816,2020-12-08,0.8,1.99,3.89,1.83,,,4.21,-18.32,V20A.F
 IE00BMVB5M21,Vanguard LifeStrategy 40% Equity UCITS ETF (EUR) Accumulating,V40A,Cash EUR,2026-12-20,FIRDS+Xetra,"Amsterdam, Milan, Xetra, +33 autre(s)",CEOGLS,EUR,2026-12-21,,336374912,2020-12-10,1.42,5.97,7.01,15.77,,,6.1,-16.17,V40A.DE
 IE00BMVB5P51,Vanguard LifeStrategy 60% Equity UCITS ETF (EUR) Accumulating,V60A,Cash EUR,2026-12-20,FIRDS+Xetra,"Amsterdam, Milan, Xetra, +34 autre(s)",CEOGLS,EUR,2026-12-21,,1214813952,2020-12-08,0.7,8.89,9.95,29.16,,,8.91,-15.63,V60A.F
@@ -775,7 +775,7 @@ IE00BMW42298,iShares MSCI Europe Consumer Discretionary Sector UCITS ETF,ESIC,Ac
 IE00BMW42306,iShares MSCI Europe Financials Sector UCITS ETF,ESIF,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.18,663411392,2020-11-18,-1.17,11.98,27.28,132.52,,,19.43,-22.93,ESIF.DE
 IE00BMW42413,iShares MSCI Europe Information Technology Sector UCITS ETF,ESIT,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.18,254333680,2020-11-18,1.72,29.11,14.71,54.99,,,32.89,-38.33,ESIT.DE
 IE00BMW42520,iShares MSCI Europe Industrials Sector UCITS ETF EUR Acc,ESIN,Actions Europe,2026-12-20,FIRDS+Xetra,"Xetra, +33 autre(s)",CEOGES,EUR,2026-12-21,0.18,1026673408,2021-05-14,3.86,9.46,16.21,70.84,,,21.62,-29.12,ESIN.DE
-IE00BMX0B631,Vanguard USD Treasury Bond UCITS ETF EUR Hedged Accumulation,VDTE,Obligations USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +34 autre(s)",CEOGBS,EUR,2026-12-21,,,2020-08-31,0.41,-2.26,0.03,-11.59,,,3.8,-22.68,VDTE.DE
+IE00BMX0B631,Vanguard USD Treasury Bond UCITS ETF EUR Hedged Accumulation,VDTE,Obligations USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +34 autre(s)",CEOGBS,EUR,2026-12-21,,,,,,,,,,,,
 IE00BMXC7V63,iShares S&P 500 Paris-Aligned Climate UCITS ETF USD Acc,UQAB,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.1,378244480,2022-03-29,3.33,17.13,16.75,,,,14.17,-23.2,UQAB.DE
 IE00BMXC7W70,iShares MSCI World Paris-Aligned Climate UCITS ETF USD Acc,WPAB,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.2,702606528,2025-08-25,2.78,14.95,,,,,13.61,-8.94,WPAB.DE
 IE00BMY76136,Xtrackers MSCI World ESG UCITS ETF 2C - EUR Hedged,XZWE,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +30 autre(s)",CEOGES,EUR,2026-12-21,0.25,,2020-09-09,-0.5,2.28,12.35,42.44,,,15.7,-26.58,XZWE.DE
@@ -784,11 +784,11 @@ IE00BMYHQM42,State Street SPDR Bloomberg Euro Government Bond UCITS ETF EUR Acc,
 IE00BN4Q0370,UBS MSCI World ex USA Climate Paris Aligned UCITS ETF USD acc,AW10,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.12,71914464,2021-03-11,1.89,13.52,15.58,61.62,,,14.51,-19.92,AW10.DE
 IE00BN4Q0602,UBS MSCI USA Climate Paris Aligned UCITS ETF USD acc,AW16,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +31 autre(s)",CEOGES,USD,2026-12-21,0.12,141581104,2021-03-09,3.92,16.79,15.7,64.25,,,16.6,-24.99,AW16.DE
 IE00BN4Q0X77,UBS MSCI Japan Climate Paris Aligned UCITS ETF JPY acc,AW15,Yen,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +30 autre(s)",CEOGES,JPY,2026-12-21,0.16,,2021-03-11,5.87,16.2,10.04,22.45,,,22.02,-99.45,AW15.DE
-IE00BN7JCJ33,JPMorgan ETFs Ireland ICAV - JPM USD IG Corporate Bond Active UCITS ETF - GBP Hedged (acc),,Obligations entreprises USA,2026-12-21,FIRDS,+2 autre(s),CEOGBS,GBP,2026-12-21,0.08,,2022-01-20,0.58,-1.2,2.82,,,,4.54,-19.44,JRUP.L
+IE00BN7JCJ33,JPMorgan ETFs Ireland ICAV - JPM USD IG Corporate Bond Active UCITS ETF - GBP Hedged (acc),,Obligations entreprises USA,2026-12-21,FIRDS,+2 autre(s),CEOGBS,GBP,2026-12-21,0.08,,,,,,,,,,,
 IE00BNC0M350,UBS MSCI USA Universal UCITS ETF USD acc,AW1F,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +20 autre(s)",CEOGES,USD,2026-12-21,0.12,3810560,2021-08-06,3.43,19.58,17.65,71.04,,,14.93,-23.95,AW1F.DE
 IE00BNC0MD55,UBS MSCI Japan Universal UCITS ETF JPY acc,AW1I,Yen,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +28 autre(s)",CEOGES,JPY,2026-12-21,0.17,1207564416,2021-08-06,4.45,23.08,16.79,60.07,,,21.53,-19.66,AW1I.DE
 IE00BNC0MH93,UBS MSCI EM ex China Socially Responsible UCITS ETF USD acc,AW1J,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CEOGES,USD,2026-12-21,0.2,19562068,2024-03-20,4.47,37.83,,,,,31.15,-23.85,AW1J.DE
-IE00BNDS1R53,Vanguard Funds PLC - Vanguard ESG Global Corporate Bond UCITS ETF CHF Hedged Acc,V3GX,Obligations entreprises Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +4 autre(s)",CEOGBS,CHF,2026-12-21,0.15,,2021-05-20,0.28,-3.89,-0.35,-15.82,,,4.61,-20.98,V3GX.SW
+IE00BNDS1R53,Vanguard Funds PLC - Vanguard ESG Global Corporate Bond UCITS ETF CHF Hedged Acc,V3GX,Obligations entreprises Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +4 autre(s)",CEOGBS,CHF,2026-12-21,0.15,,,,,,,,,,,
 IE00BNGFMX61,Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc,FJPR,Yen,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CEOGES,JPY,2026-12-21,0.3,25127036928,2020-12-01,4.22,23.22,15.54,58.91,,,22.14,-99.26,FJPR.DE
 IE00BNGJJT35,Invesco S&P 500 Equal Weight Index ETF Acc,SP2Q,Actions USA,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +35 autre(s)",CEOGES,USD,2026-12-21,0.2,1848913536,2021-04-09,3.31,23.77,13.51,50.72,,,10.81,-22.73,SP2Q.DE
 IE00BNTVVR89,Gold Miners Screened UCITS ETF,ZSG0,Or,2026-12-20,FIRDS+Xetra+SIX,"Milan, Paris, SIX Suisse, Xetra, +30 autre(s)",CEOGLS,USD,2026-12-21,,56950848,2021-07-15,64.52,64.52,33.22,154.11,,,64.52,-38.57,ZSG0.DE
@@ -877,7 +877,7 @@ LU0514695187,Xtrackers MSCI India Swap UCITS ETF 1C,XCS5,Actions Inde,2026-12-20
 LU0514695690,Xtrackers MSCI China UCITS ETF 1C,XCS6,Actions Chine,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +35 autre(s)",CECGMS,USD,2026-12-21,0.65,1493613824,2011-10-04,2.65,-13.75,9.2,-10.13,20.64,1.89,19.06,-56.31,XCS6.DE
 LU0524480265,Xtrackers II iBoxx Eurozone Government Bond Yield Plus UCITS ETF 1C,XY4P,Obligations Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +32 autre(s)",CECGMS,EUR,2026-12-21,0.15,1354305664,2010-09-22,1.98,-1.26,1.01,-6.75,5.18,0.51,5.19,-20.52,XY4P.DE
 LU0533032859,Amundi MSCI World Financials UCITS ETF EUR Acc,LYPD,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +34 autre(s)",CECGMS,EUR,2026-12-21,0.3,,2010-10-19,-0.17,13.1,20.18,77.58,169.74,10.43,14.66,-42.1,LYPD.DE
-LU0533033071,Amundi MSCI World Financials UCITS ETF USD Acc,LYFINW,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +14 autre(s)",CECGMS,USD,2026-12-21,0.3,,2026-10-12,-3.86,,,,,,,-11.3,LYFINW.SW
+LU0533033071,Amundi MSCI World Financials UCITS ETF USD Acc,LYFINW,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +14 autre(s)",CECGMS,USD,2026-12-21,0.3,,,,,,,,,,,
 LU0533033238,Amundi MSCI World Health Care UCITS ETF EUR Acc,LYPE,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +36 autre(s)",CECGMS,EUR,2026-12-21,0.3,,2010-10-19,3.05,23.62,10.42,40.03,149.54,9.58,15.81,-25.95,LYPE.DE
 LU0533033311,Amundi MSCI World Health Care UCITS ETF USD Acc,LYHLTW,Actions Monde,2026-12-21,FIRDS+SIX,"SIX Suisse, +14 autre(s)",CECGMS,USD,2026-12-21,0.3,,2010-11-24,-3.5,12.04,10.07,30.96,160.05,10.03,14.68,-23.14,LYHLTW.SW
 LU0533033667,Amundi MSCI World Information Technology UCITS ETF EUR Acc,LYPG,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Paris, Xetra, +36 autre(s)",CECGMS,EUR,2026-12-21,0.3,,2010-10-19,2.67,22.81,22.81,110.62,563.26,20.83,27.69,-31.83,LYPG.DE
@@ -1081,7 +1081,7 @@ LU2873560564,Amundi Core Stoxx Europe 600 UCITS ETF USD Hedged Acc,,Actions Euro
 LU2914157412,Amundi Core MSCI Japan UCITS ETF USD Hedged Acc,AMEV,Actions Japon,2026-12-20,FIRDS+Xetra,"Xetra, +13 autre(s)",CECGMS,USD,2026-12-21,0.14,,2024-12-16,2.57,18.92,,,,,23.36,-18.66,AMEV.DE
 LU2924149862,Amundi Index Solutions - Amundi Global Treasury Bond UCITS ETF USD Hedged Acc,GTSB,Obligations USA,2026-12-20,FIRDS+Xetra,"Xetra, +11 autre(s)",CECGMS,USD,2026-12-21,0.12,,2025-02-04,0.97,1.09,,,,,2.87,-3.24,GTSB.DE
 LU2924150019,Amundi Index Solutions - Amundi Global Corporate Bond UCITS ETF USD Hedged Acc,USBD,Obligations entreprises Monde,2026-12-20,FIRDS+Xetra,"Xetra, +7 autre(s)",CECGMS,USD,2026-12-21,0.17,,2025-02-04,0.9,0.45,,,,,3.55,-3.49,USBD.DE
-LU2924150282,Amundi Index Solutions - Amundi Euro Government Low Duration Tilted Green Bond UCITS ETF Acc,LWGB,Obligations Europe,2026-12-20,FIRDS+Xetra,"Xetra, +22 autre(s)",CEOGBS,EUR,2026-12-21,0.14,3856647,2025-01-30,1.34,0.23,,,,,3.46,-3.37,LWGB.DE
+LU2924150282,Amundi Index Solutions - Amundi Euro Government Low Duration Tilted Green Bond UCITS ETF Acc,LWGB,Obligations Europe,2026-12-20,FIRDS+Xetra,"Xetra, +22 autre(s)",CEOGBS,EUR,2026-12-21,0.14,,,,,,,,,,,
 LU2970735911,Amundi Core EUR High Yield Bond UCITS ETF Acc,AEHY,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +25 autre(s)",CEOGBS,EUR,2026-12-21,0.15,,2025-07-15,0.84,0.88,,,,,3.99,-3.15,AEHY.DE
 LU2991918421,MUL-Amu.S&P 500 Equal Weight Act.Nom. U.ETF USD Acc. oN,EQSU,Actions USA,2026-12-20,FIRDS+Xetra,"Xetra, +30 autre(s)",CECGMS,USD,2026-12-21,,,,,,,,,,,,
 LU2993390504,BNP PARIBAS EASY - S&P 500 II UCITS ETF CAPITALISATION,EDEE,Actions USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +15 autre(s)",CECGMS,USD,2026-12-21,,,2025-07-28,-0.56,8.59,,,,,8.56,-7.92,EDEE.DE
@@ -1111,12 +1111,12 @@ LU3125583602,BNP PARIBAS EASY - MSCI Japan Min TE UCITS ETF GBP CAPITALISATION,,
 LU3147499878,Yis MSCI World Universal UCITS ETF USD Accumulation,,Actions Monde,2026-12-21,FIRDS,"Milan, +6 autre(s)",CECJMS,USD,2026-12-21,0.19,,2026-06-08,2.35,,,,,,15.39,-7.15,YIWUU.MI
 LU3147499951,Yis MSCI World Selection UCITS ETF USD Accumulation,CN2B,Actions Monde,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +15 autre(s)",CECJMS,USD,2026-12-21,0.19,,2026-11-02,1.39,,,,,,,-7.79,CN2B.DE
 LU3173209654,BNP Paribas Easy MSCI World II UCITS ETF EUR Accumulation,EEAF,Actions Monde,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +23 autre(s)",CECGMS,EUR,2026-12-21,,,2026-02-02,3.07,,,,,,13.6,-7.58,EEAF.DE
-LU3206582846,Amundi Core MSCI World Swap UCITS ETF Acc,AHYW,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CECGES,USD,2026-12-21,0.2,,2026-10-26,0.99,,,,,,,-22.88,AHYX.SW
+LU3206582846,Amundi Core MSCI World Swap UCITS ETF Acc,AHYW,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +27 autre(s)",CECGES,USD,2026-12-21,0.2,,,,,,,,,,,
 LU3206582929,Amundi Core MSCI World Swap UCITS ETF EUR Hedged Acc,AHYY,Actions Monde,2026-12-20,FIRDS+Xetra,"Xetra, +20 autre(s)",CECGES,EUR,2026-12-21,0.22,,2025-12-16,0.76,8.48,,,,,14.01,-10.39,AHYY.DE
 LU3215530521,BNP Paribas Easy Bloomberg US Treasury 7-10Y UCITS ETF Accumulating,EEAJ,Obligations USA,2026-12-20,FIRDS+Xetra+SIX,"SIX Suisse, Xetra, +5 autre(s)",CECGMS,USD,2026-12-21,,10437717,2026-03-16,0.84,,,,,,5.77,-5.34,EEAJ.DE
 LU3227156927,YAS Robotics Active UCITS ETF USD Acc,,Robotique & automatisation,2026-12-21,FIRDS,"Milan, +9 autre(s)",CECGMS,EUR,2026-12-21,,76701712,2026-11-02,7.47,,,,,,,-14.97,YARA2.MI
 LU3238224508,Amundi Core Global Aggregate Bond UCITS ETF CHF Hegded Acc,GACHF,Obligations mondiales,2026-12-21,SIX,SIX Suisse,,CHF,2026-12-21,,,2026-01-13,0.9,,,,,,2.58,-5.21,GACHF.SW
-LU3254330601,Amundi Global ex-US Government Bond UCITS ETF USD Hedged Acc,,Actions Monde Ex USA,2026-12-21,FIRDS,+1 autre(s),CEOGBU,USD,2026-12-21,,403957408,2026-03-26,1.78,,,,,,4.31,-3.66,LU3254330601-USD.LU
+LU3254330601,Amundi Global ex-US Government Bond UCITS ETF USD Hedged Acc,,Actions Monde Ex USA,2026-12-21,FIRDS,+1 autre(s),CEOGBU,USD,2026-12-21,,,,,,,,,,,,
 LU3256186639,BNP Paribas Easy MSCI World Ex USA UCITS ETF EUR Capitalisation,EEAR,Actions Monde,2026-12-20,FIRDS+Xetra,"Paris, Xetra, +19 autre(s)",CECGMS,EUR,2026-12-21,,,2026-07-13,2.29,,,,,,12.51,-6.29,EEAR.DE
 LU3256186803,BNP Paribas Easy MSCI ChinaA UCITS ETF EUR Capitalisation,,Actions Chine,2026-12-20,FIRDS,"Paris, +7 autre(s)",CECGES,USD,2026-12-21,,,2026-07-13,3.45,,,,,,20.08,-13.0,PANDA.PA
 LU3281687312,onemarkets MSCI Europe Universal UCITS ETF EUR Acc,CCNA,Actions Europe,2026-12-20,FIRDS+Xetra,"Milan, Xetra, +27 autre(s)",CECGMS,EUR,2026-12-21,,151115024,2026-07-13,1.32,,,,,,11.87,-5.76,CCNA.DE
@@ -1137,7 +1137,7 @@ LU3357226557,SSGA Luxembourg SICAV - State Street Global High Yield Bond Screene
 LU3367672022,Xtrackers II EUR High Yield Corporate Bond Active UCITS ETF 1C,XAHY,Obligations entreprises Europe,2026-12-20,FIRDS+Xetra+SIX,"Milan, SIX Suisse, Xetra, +22 autre(s)",CECGMS,EUR,2026-12-21,,238514848,2026-07-22,0.5,,,,,,6.25,-4.66,XAHY.DE
 LU3405679278,Amundi Core MSCI ACWI Swap UCITS ETF Acc,WIDE,Actions Monde,2026-12-20,FIRDS+Xetra+SIX,"Paris, SIX Suisse, Xetra, +20 autre(s)",CECGMS,USD,2026-12-21,,118383880,2026-10-26,3.01,,,,,,,-17.18,WIDE.DE
 LU3480681058,YAS Semiconductors Active ETFS,,Semi-conducteurs & IA,2026-12-21,FIRDS,"Milan, +6 autre(s)",CECGMS,EUR,2026-12-21,,,,,,,,,,,,
-LU3496782841,BNP Paribas Easy - MSCI Europe UCITS ETF USD Capitalisation,,Actions Europe,2026-12-21,FIRDS,+5 autre(s),CECGES,EUR,2026-12-21,,,2026-09-21,-4.76,,,,,,12.44,-5.59,UEFU.PA
+LU3496782841,BNP Paribas Easy - MSCI Europe UCITS ETF USD Capitalisation,,Actions Europe,2026-12-21,FIRDS,+5 autre(s),CECGES,EUR,2026-12-21,,,,,,,,,,,,
 LU3501967577,UBS CORE BBG US TREASURY 1-10 CMN  SERIES ETF,,Obligations USA,2026-12-21,FIRDS,+5 autre(s),CECJMS,NOK,2026-12-21,,,,,,,,,,,,
 LU3520602916,AMUNDI INDEX US CORP SRI UCITS ETF DR - USD CMN SERIES ETF,,Actions Monde Ex USA,2026-12-20,FIRDS,"Paris, +4 autre(s)",CEOJXU,EUR,2026-12-21,,,,,,,,,,,,
 LU3552802251,Xtr.II-Eurozone Gov.Bd 0-1 ETF Act.Por. 2C flatex EUR Acc. oN,XEZF,Cash EUR,2026-12-20,FIRDS+Xetra,"Xetra, +10 autre(s)",CEOGBS,EUR,2026-12-21,,,,,,,,,,,,
@@ -1156,7 +1156,7 @@ US00162Q6769,Alerian Energy Infrastructure ETF,,Énergie fossile (pétrole & gaz
 US00214Q3020,ARK Genomic Revolution ETF,,Génomique & santé,2026-12-21,FIRDS,+10 autre(s),CEOGLS,USD,2026-12-21,0.75,1685986176,2014-10-31,18.28,64.3,14.58,-20.8,194.18,11.39,49.0,-83.59,ARKG
 US00214Q8078,ARK Space & Defense Innovation ETF,,Spatial,2026-12-21,FIRDS,+8 autre(s),CEOJLS,USD,2026-12-21,0.75,609667520,2021-03-30,11.5,5.97,24.82,57.77,,,36.28,-43.61,ARKX
 US0032631006,abrdn Physical Precious Metals Basket Shares ETF,,Métaux Industriels,2026-12-21,FIRDS,+6 autre(s),CEOJLS,USD,2026-12-21,0.6,2039707648,2010-10-22,-90.19,-92.5,-45.04,-82.49,-74.53,-12.78,99.15,-94.72,GLTR
-US00326A1043,abrdn Physical Gold Shares ETF,,Or,2026-12-21,FIRDS,+7 autre(s),CECJLS,USD,2026-12-21,0.17,6208461824,2009-09-09,-1.15,-16.66,20.88,100.52,205.68,11.82,29.94,-45.51,SGOL
+US00326A1043,abrdn Physical Gold Shares ETF,,Or,2026-12-21,FIRDS,+7 autre(s),CECJLS,USD,2026-12-21,0.17,6208461824,2009-09-09,-1.08,-16.6,20.91,100.67,205.9,11.83,29.94,-45.51,SGOL
 US02072L3758,TBG Dividend Focus ETF,,Dividendes,2026-12-21,FIRDS,+1 autre(s),CEOGLS,USD,2026-12-21,0.45,342155552,2023-11-07,0.9,16.32,14.86,,,,11.64,-14.76,TBG
 US14020W1062,Capital Group Dividend Value ETF,,Dividendes,2026-12-21,FIRDS,+2 autre(s),CEOJLU,USD,2026-12-21,0.33,37988319232,2022-02-24,3.14,11.24,18.91,,,,15.58,-21.81,CGDV
 US14021L1098,Capital Group Dividend Growers ETF,,Dividendes,2026-12-21,FIRDS,+1 autre(s),CEOJLS,USD,2026-12-21,0.47,5954839040,2023-09-28,0.34,6.85,13.4,,,,11.94,-10.52,CGDG
@@ -1167,7 +1167,7 @@ US2189461922,Corgi Lithography & Semiconductor Photonics 2x Daily ETF,,Semi-cond
 US2189467705,Corgi Quantum Computing ETF ETFS,,Quantique,2026-12-21,FIRDS,+1 autre(s),CEOJLS,USD,2026-12-21,0.35,13216687,2026-05-06,55.01,,,,,,76.78,-63.21,CQTM
 US2330511435,Xtrackers S&P 500 Scored & Screened ETF,,Actions USA,2026-12-21,FIRDS,+2 autre(s),CEOJLS,USD,2026-12-21,0.1,2766481664,2019-06-26,1.07,5.03,15.41,63.1,,,16.78,-33.38,SNPE
 US2330511500,Xtrackers MSCI USA Selection Equity ETF,,Actions USA,2026-12-21,FIRDS,+2 autre(s),CEOJMS,USD,2026-12-21,0.09,428419904,2019-03-08,0.82,5.43,15.86,61.07,,,17.25,-34.1,USSG
-US2330515071,Xtrackers MSCI Japan Hedged Equity ETF,,Actions Japon,2026-12-21,FIRDS,+2 autre(s),CEMJLS,USD,2026-12-21,0.45,677174016,2011-06-09,4.42,20.84,25.27,155.89,284.64,14.42,22.23,-31.3,DBJP
+US2330515071,Xtrackers MSCI Japan Hedged Equity ETF,,Actions Japon,2026-12-21,FIRDS,+2 autre(s),CEMJLS,USD,2026-12-21,0.45,677174016,2011-06-09,4.23,20.62,25.19,155.43,283.94,14.4,22.22,-31.3,DBJP
 US2330515154,Xtrackers FTSE Developed ex US Multifactor ETF,,Actions Monde Ex USA,2026-12-21,FIRDS,+1 autre(s),CEOXXX,USD,2026-12-21,0.24,54254404,2015-12-18,-1.06,7.88,13.82,44.28,118.55,8.13,15.36,-36.47,DEEF
 US2330518208,Xtrackers MSCI All World ex US Hedged Equity ETF,,Actions Monde,2026-12-21,FIRDS,+1 autre(s),CEXXMX,USD,2026-12-21,0.4,360597824,2014-01-27,1.97,12.57,17.39,71.23,168.52,10.38,17.08,-31.44,DBAW
 US2330518539,Xtrackers MSCI Europe Hedged Equity ETF,,Actions Europe,2026-12-21,FIRDS,+2 autre(s),CEOJLS,EUR,2026-12-21,0.46,792472832,2013-10-01,2.66,15.39,15.21,71.84,178.27,10.78,14.43,-34.5,DBEU
@@ -1200,7 +1200,7 @@ US3160928400,Fidelity High Dividend ETF,,Dividendes,2026-12-21,FIRDS,+2 autre(s)
 US3160928574,Fidelity MSCI Real Estate Index ETF,,Immobilier,2026-12-21,FIRDS,+1 autre(s),CEOJRS,USD,2026-12-21,0.084,1405338624,2015-02-05,2.27,11.34,6.24,2.84,77.32,5.9,14.5,-42.61,FREL
 US33733E8315,First Trust Indxx Aerospace & Defense ETF,,Spatial,2026-12-21,FIRDS,+2 autre(s),CEOJLS,USD,2026-12-21,0.6,499954496,2022-10-26,10.8,6.82,21.15,,,,27.45,-25.22,MISL
 US33733E8497,FT Vest Gold Strategy Quarterly Buffer ETF,,Or,2026-12-21,FIRDS,+1 autre(s),CEOJLS,USD,2026-12-21,0.91,53256384,2021-01-21,-0.35,-10.41,14.09,64.98,,,15.06,-18.16,BGLD
-US33734G1085,First Trust S&P REIT Index Fund,,Immobilier,2026-12-21,FIRDS,+1 autre(s),CECJRS,USD,2026-12-21,0.5,216838816,2007-05-10,2.37,16.54,8.66,15.01,79.83,6.04,13.87,-71.95,FRI
+US33734G1085,First Trust S&P REIT Index Fund,,Immobilier,2026-12-21,FIRDS,+1 autre(s),CECJRS,USD,2026-12-21,0.5,216838816,2007-05-10,2.54,16.73,8.72,15.2,80.12,6.06,13.88,-71.95,FRI
 US33734X8121,First Trust Indxx Global Agriculture ETF,,Agriculture,2026-12-21,FIRDS,+1 autre(s),CEOXMX,USD,2026-12-21,0.7,13758107,2010-03-31,-1.13,5.88,4.58,2.34,44.2,3.73,15.27,-90.89,FTAG
 US33736G1067,First Trust Global Wind Energy ETF,,Énergies renouvelables,2026-12-21,FIRDS,+6 autre(s),CEOJLS,USD,2026-12-21,0.6,176197856,2008-06-27,2.19,7.52,11.83,16.56,125.73,8.48,21.38,-79.84,FAN
 US33737J1253,First Trust Latin America AlphaDEX Fund,,Actions Amérique Latine,2026-12-21,FIRDS,+1 autre(s),CEOJLS,USD,2026-12-21,0.8,96569136,2011-04-20,2.45,7.88,8.81,72.52,94.44,6.88,27.1,-57.96,FLN
@@ -1337,7 +1337,7 @@ US46429B2676,iShares U.S. Treasury Bond ETF,,Obligations USA,2026-12-21,FIRDS,+6
 US46429B5984,iShares MSCI India ETF,,Actions Inde,2026-12-21,FIRDS,+11 autre(s),CEOJLS,USD,2026-12-21,0.61,7603914240,2012-02-03,1.11,-1.3,3.09,18.58,113.67,7.89,16.41,-45.07,INDA
 US46429B6149,iShares MSCI India Small-Cap ETF,,Actions Inde,2026-12-21,FIRDS,+6 autre(s),CEOJLS,USD,2026-12-21,0.74,749903488,2012-02-09,3.48,6.82,4.67,34.58,152.09,9.69,19.28,-60.5,SMIN
 US46429B6719,iShares MSCI China ETF,,Actions Chine,2026-12-21,FIRDS,+8 autre(s),CEOJLS,USD,2026-12-21,0.59,5413842944,2011-03-31,0.82,-20.46,7.37,-18.09,23.15,2.1,19.61,-62.84,MCHI
-US46429B6974,iShares MSCI USA Min Vol Factor ETF,,Actions USA,2026-12-21,FIRDS,+7 autre(s),CEMJLS,USD,2026-12-21,0.15,24024406016,2011-10-20,2.23,9.78,11.18,39.89,168.82,10.39,10.29,-33.1,USMV
+US46429B6974,iShares MSCI USA Min Vol Factor ETF,,Actions USA,2026-12-21,FIRDS,+7 autre(s),CEMJLS,USD,2026-12-21,0.15,24024406016,2011-10-20,2.27,9.83,11.19,39.96,168.94,10.4,10.29,-33.1,USMV
 US46434G8226,iShares MSCI Japan ETF,,Actions Japon,2026-12-21,FIRDS,+8 autre(s),CEOJLS,USD,2026-12-21,0.49,23281797120,1996-03-18,3.09,12.78,15.37,49.07,113.57,7.88,23.23,-58.89,EWJ
 US46434G8481,iShares MSCI Global Metals & Mining Producers ETF,,Métaux Industriels,2026-12-21,FIRDS,+7 autre(s),CEOJCS,USD,2026-12-21,0.39,2003507840,2012-02-02,3.22,1.37,8.9,46.74,161.53,10.09,33.92,-68.87,PICK
 US46434G8556,iShares MSCI Global Gold Miners ETF,,Or,2026-12-21,FIRDS,+5 autre(s),CEOJRS,USD,2026-12-21,0.39,2044852096,2012-02-02,7.93,-6.4,42.06,187.1,352.69,16.3,53.22,-79.47,RING
@@ -1429,7 +1429,7 @@ US85208P3038,Sprott Uranium Miners ETF,,Nucléaire & uranium,2026-12-21,FIRDS,+3
 US85208P5017,Sprott Junior Copper Miners ETF,,Cuivre,2026-12-21,FIRDS,+2 autre(s),CEOJLS,USD,2026-12-21,0.75,99206392,2023-02-02,-11.49,-25.01,24.01,,,,49.96,-47.86,COPJ
 US85208P8086,Sprott Junior Uranium Miners ETF,,Nucléaire & uranium,2026-12-21,FIRDS,+2 autre(s),CEOJCS,USD,2026-12-21,0.8,266174736,2023-02-02,8.11,-36.64,-11.81,,,,60.44,-68.04,URNJ
 US85208P8326,Sprott Rare Earths Ex-China ETF,,Actions Chine,2026-12-21,FIRDS,+2 autre(s),CEOJCS,USD,2026-12-21,0.65,67234352,2026-04-15,5.87,,,,,,49.55,-55.82,REXC
-US85208P8573,Sprott Active Metals & Miners ETF,,Métaux Industriels,2026-12-21,FIRDS,+2 autre(s),CEOGCS,USD,2026-12-21,0.99,57212752,2025-09-10,4.8,-19.12,,,,,43.92,-47.46,METL
+US85208P8573,Sprott Active Metals & Miners ETF,,Métaux Industriels,2026-12-21,FIRDS,+2 autre(s),CEOGCS,USD,2026-12-21,0.99,,,,,,,,,,,
 US85208P8656,Sprott Active Gold & Silver Miners ETF,,Or,2026-12-21,FIRDS,+1 autre(s),CEOJLS,USD,2026-12-21,0.9,144422192,2025-02-20,8.93,-8.78,,,,,55.9,-41.17,GBUG
 US85208P8813,Sprott Copper Miners ETF,,Cuivre,2026-12-21,FIRDS,+2 autre(s),CEOJLS,USD,2026-12-21,0.66,188608128,2024-03-06,0.79,-8.54,,,,,50.49,-44.37,COPP
 US85210B1026,Sprott Gold Miners ETF,,Or,2026-12-21,FIRDS,+2 autre(s),CEOJLS,USD,2026-12-21,0.46,567209408,2014-07-15,7.36,-5.88,38.54,168.89,278.66,14.24,52.37,-54.95,SGDM
