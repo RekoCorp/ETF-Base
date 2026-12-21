@@ -9,6 +9,8 @@
   le plus diversifié, puis le plus gros fonds.
 - Site : tableau unique compact (PC et mobile), colonnes ★, ETF, Fiches, Catégorie, Encours (€),
   Devise, PEA, Réplication, Change, Frais ; application installable, lisible hors ligne.
+- Publication du robot à l'épreuve des conflits : si main bouge pendant un passage, il repart de la
+  dernière version, y remet ses données et réessaie (jusqu'à 5 fois).
 - Encours vérifié dans la base prioritaire sur Yahoo (correction du VanEck Semiconductor).
 
 ## 0.1.0 — 20/12/2026 : première version
