@@ -17,6 +17,7 @@ NUM = ["ter", "last_price", "aum", "aum_eur", "perf_1m", "perf_5y", "perf_10y", 
 
 LCFG = lada.load_cfg()
 BASE_VENUES = {}
+BASELINE = ""
 from .select import load_rule as _load_rule
 RULE = _load_rule()
 ISSUERS = yaml.safe_load((CONFIG / "issuers.yml").read_text(encoding="utf-8")) or {}
@@ -61,12 +62,11 @@ def _criteria_text():
     hedge = {"afficher": "parts couvertes et non couvertes, signalées dans la colonne Change",
              "jamais": "parts non couvertes uniquement"}.get(c["couverture_change"], c["couverture_change"])
     return {"date": str(c.get("date", "")), "items": [
-        ["Structure et domicile", structure], ["Réplication physique exigée pour", rep],
-        ["Distribution", dist], ["Couverture de change", hedge],
-        ["Type", "ETF et ETC uniquement (aucune crypto, aucun ETN), toutes devises"],
-        ["Achetable en France", "part ouverte aux particuliers (registre ESMA) et cotée à Paris ou sur Xetra"],
-        ["Encours minimum", "100 M€ ; un ETF plus petit ou d'encours inconnu réapparaît dès qu'il dépasse ce seuil"],
-        ["Le meilleur de chaque catégorie", "le plus diversifié (par secteur pour une région, par région pour un secteur), puis le plus gros encours ; un gagnant compte-titres et un gagnant PEA s'il existe"]]}
+        ["Structure", "UCITS + ETC physiques"], ["Type", "ETF et ETC, sans crypto ni ETN"],
+        ["Distribution", "capitalisant confirmé"], ["Réplication physique", rep.replace(", ", " et ").replace("Or", "or").replace("Obligations", "obligations")],
+        ["Change", "couvert ou non (colonne Change)"],
+        ["Achetable en France", "ouvert aux particuliers, coté à Paris ou sur Xetra"],
+        ["Encours", "≥ 100 M€, réexaminé à chaque mise à jour"]]}
 
 
 def build_selection():
@@ -90,13 +90,27 @@ from .fx import aum_eur as _aum_eur
 
 
 
+def share_currency(row):
+    """Devise de la part : registre ESMA (FIRDS) d'abord, puis ta base, puis la devise écrite dans le nom."""
+    import re
+    if row.get("currency"):
+        return row["currency"]
+    if row.get("source") == "base" and row.get("fund_currency"):
+        return row["fund_currency"]
+    found = re.findall(r"(?<![A-Z])(USD|EUR|GBP|CHF|JPY)(?![A-Z])", (row.get("name") or "").upper())
+    return found[-1] if found else ""
+
+
 def m_aum(metrics, isin):
     v = metrics.get(isin, {}).get("aum", "")
     return float(v) if v not in ("", None) else None
 
 
 def build_rows():
-    global BASE_VENUES
+    global BASE_VENUES, BASELINE
+    from .model import load_candidates as _lc
+    _f = sorted(c["found_on"] for c in _lc() if c.get("found_on"))
+    BASELINE = _f[0] if _f else ""
     BASE_VENUES = _json(DATA / "base_venues.json", {})
     metrics = load_metrics()
     rows = []
@@ -124,7 +138,7 @@ def build_rows():
         if c["isin"] in known or not c.get("suggested_category"):
             continue
         row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
-                                          "venues", "sources", "enriched_on", "cfi",
+                                          "venues", "sources", "enriched_on", "cfi", "currency",
                                           "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol", "found_on")}
         issuer = guess_issuer(c["name"])
@@ -161,6 +175,7 @@ def build_rows():
         elif floor and row["aum_eur"] < floor:
             row["gate"].append(f"encours {row['aum_eur'] / 1e6:.0f} M€ < {floor / 1e6:.0f} M€ (réexaminé à chaque mise à jour)")
         row["distribution_source"] = criteria.distribution_source(row)
+        row["currency"] = share_currency(row)
         if row.get("asset_type") not in ("ETF", "ETC") and "type" not in " ".join(row["gate"]):
             row["gate"].append("type ni ETF ni ETC")
         from .select import diversification, load_rule
@@ -175,7 +190,7 @@ def build_rows():
     for row in rows:
         row["other_classes"] = others.get(row["isin"], [])
         found = row.get("found_on")
-        row["is_new"] = bool(found) and (dt.date.today() - dt.date.fromisoformat(found)).days <= 30
+        row["is_new"] = bool(found) and found > BASELINE and (dt.date.today() - dt.date.fromisoformat(found)).days <= 30
     # Badges de sélection
     for s in build_selection():
         for row in rows:

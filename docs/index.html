@@ -76,8 +76,8 @@
 <header>
   <h1>ETF Base RekoCorp <button class="install" id="install">Installer l'application</button></h1>
   <div class="sub" id="gen" style="font-size:14px;color:var(--fg)">Chargement…</div>
-  <details class="sub" id="critbox"><summary id="critsum">Critères permanents</summary><ul id="crit" style="margin:4px 0 0;padding-left:18px"></ul></details>
-  <div class="sub" id="regime"></div>
+  <div class="sub" id="critbox"><b>Critères de filtrage appliqués :</b> <span id="crit"></span></div>
+  <div class="sub" id="active"></div>
   <div class="offline" id="offline">Hors ligne : affichage de la dernière version enregistrée.</div>
 </header>
 
@@ -86,8 +86,8 @@
   <label class="f">Catégorie<select id="cat"><option value="">Toutes</option></select></label>
   <label class="f more">Émetteur<select id="issuer"><option value="">Tous</option></select></label>
   <label class="f more">Type<select id="atype"><option value="">Tous</option></select></label>
+  <label class="f">Devise<select id="ccy"><option value="">Toutes</option></select></label>
   <label class="f more">Frais max (%)<input type="number" id="termax" min="0" step="0.05" placeholder="ex. 0,25" inputmode="decimal"></label>
-  <label class="f">Trier par<select id="sort"></select></label>
   <div class="checks">
     <label><input type="checkbox" id="pea"> PEA</label>
     <button id="toggle" type="button">Plus de filtres</button>
@@ -102,9 +102,9 @@
 
 <script>
 const COLS = [
-  ["name","ETF"],["picks","Sélection"],["links","Fiches"],["category","Catégorie"],["asset_type","Type"],
-  ["issuer","Émetteur"],["region","Zone"],["venues","Places de cotation"],["pea","PEA"],["distribution","Distribution"],
-  ["replication","Réplication"],["hedging","Change"],["diversification","Diversification"],["ter","Frais %",1]
+  ["name","ETF"],["links","Fiches"],["category","Catégorie"],["asset_type","Type"],["issuer","Émetteur"],
+  ["region","Zone"],["currency","Devise"],["pea","PEA"],["distribution","Distribution"],["replication","Réplication"],
+  ["hedging","Change"],["ter","Frais %",1]
 ];
 let rows = [], rowsByIsin = {}, sortKey = "category", sortDir = 1;
 const $ = id => document.getElementById(id);
@@ -139,6 +139,7 @@ function cell(r, k) {
     case "hedging": return `<td class="${r.hedging.startsWith("Couvert") ? "best" : ""}">${esc(r.hedging)}</td>`;
     case "distribution": return `<td class="${r.distribution === "À vérifier" ? "neg" : (r.distribution_source === "registre ESMA (CFI)" ? "ok" : "")}" title="${r.distribution === "À vérifier" ? "Non identifiée : vérifier sur la fiche émetteur" : "Source : " + esc(r.distribution_source)}">${esc(r.distribution)}${r.distribution_source === "registre ESMA (CFI)" ? " ✓" : ""}</td>`;
     case "venues": return `<td title="${esc(r.sources ? "Vu dans : " + r.sources.replace(/\+/g, ", ") : "")}">${esc(r.venues || "—")}</td>`;
+    case "currency": return `<td>${esc(r.currency || "—")}</td>`;
     case "issuer": case "asset_type": case "region": case "domicile": case "fund_currency": case "diversification": return `<td>${esc(r[k])}</td>`;
     case "replication": return `<td class="${(r.replication || "").startsWith("Synth") ? "neg" : ""}" title="${(r.replication || "").includes("présumé") ? "Aucune mention de swap dans le nom : à confirmer sur la fiche émetteur" : ""}">${esc(r.replication)}</td>`;
     case "perf_5y": case "perf_10y": { const v = r[k], a = r[k === "perf_5y" ? "perf_5y_ann" : "perf_10y_ann"];
@@ -147,12 +148,20 @@ function cell(r, k) {
   }
 }
 
+const FILTER_LABELS = {q: "Recherche", cat: "Catégorie", issuer: "Émetteur", atype: "Type", ccy: "Devise", termax: "Frais max (%)"};
+function showActive() {
+  const parts = Object.entries(FILTER_LABELS).filter(([id]) => $(id).value).map(([id, l]) => `${l} : <b>${esc($(id).value)}</b>`);
+  if ($("pea").checked) parts.push("<b>PEA uniquement</b>");
+  $("active").innerHTML = parts.length ? "Tes filtres : " + parts.join(" · ") : "";
+}
+
 function render() {
+  showActive();
   const q = $("q").value.trim().toLowerCase(), v = id => $(id).value;
   const termax = parseFloat(String(v("termax")).replace(",", "."));
   let list = rows.filter(r =>
     (!v("cat") || r.category === v("cat")) &&
-    (!v("issuer") || r.issuer === v("issuer")) && (!v("atype") || r.asset_type === v("atype")) &&
+    (!v("issuer") || r.issuer === v("issuer")) && (!v("ccy") || r.currency === v("ccy")) && (!v("atype") || r.asset_type === v("atype")) &&
     (isNaN(termax) || (r.ter != null && r.ter <= termax)) &&
     (!$("pea").checked || r.pea) &&  
     r.status === "active" && !(r.gate || []).length &&
@@ -170,7 +179,6 @@ function render() {
   $("body").innerHTML = list.map(r => `<tr class="${r.status !== "active" ? "dim" : ""}">${COLS.map(c => cell(r, c[0])).join("")}</tr>`).join("");
   $("count").textContent = `${list.length} / ${rows.length} ETF`;
   document.querySelectorAll("#head th").forEach(th => { const on = th.dataset.k === sortKey; th.classList.toggle("sorted", on); th.dataset.dir = on ? (sortDir > 0 ? " ↑" : " ↓") : ""; });
-  $("sort").value = sortKey + ":" + sortDir;
 }
 
 // Application installable (PC et mobile) + consultation hors ligne.
@@ -193,16 +201,11 @@ fetch("data.json").then(r => r.json()).then(d => {
     (st.baseline ? ` <span style="color:var(--mute)">(inventaire initial du ${esc(st.baseline.split("-").reverse().join("/"))})</span>` : "") +
     (st.hidden_aum ? ` <span style="color:var(--mute)">· ${st.hidden_aum} masqués tant que leur encours n'atteint pas 100 M€</span>` : "");
   if (d.criteria) {
-    $("critsum").innerHTML = `<b>Critères permanents</b> (fixés le ${esc(d.criteria.date)}) : ${st.shown ?? nin} ETF les remplissent, ${(st.total ?? nin) - (st.shown ?? nin)} exclus. Toucher pour le détail.`;
-    $("crit").innerHTML = d.criteria.items.map(([k, v]) => `<li><b>${esc(k)}</b> : ${esc(v)}</li>`).join("") +
-      `<li>Ces caractéristiques sont fixées à la création de l'ETF et ne changent pas avec le temps. Frais, encours et performance servent ensuite au classement.</li>`;
+    $("crit").innerHTML = d.criteria.items.map(([k, v]) => `<b>${esc(k)}</b> : ${esc(v)}`).join(" · ");
   }
+
   fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
-  fill("atype", rows.filter(r => !(r.gate || []).length).map(r => r.asset_type));
-  if (d.regime) {
-    const g = d.regime;
-    $("regime").innerHTML = `Régime de marché : <b>quadrant ${g.quadrant}, ${esc(g.name)}</b>. ${esc(g.tilt)} <span title="Ratios actions/pétrole et or/obligations longues contre leur moyenne 7 ans (LA LADA, ch. 45)">ⓘ</span>`;
-  }
+  fill("atype", rows.map(r => r.asset_type)); fill("ccy", rows.map(r => r.currency));
   $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}">${label}</th>`).join("");
   document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
     const k = th.dataset.k; if (k === "links") return;
@@ -211,11 +214,7 @@ fetch("data.json").then(r => r.json()).then(d => {
     if (["ter", "vol_1y"].includes(k) && sortKey !== k) sortDir = 1;
     sortKey = k; render();
   });
-  $("sort").innerHTML = COLS.filter(c => !["comment", "links"].includes(c[0])).flatMap(([k, l, num]) => num
-      ? [`<option value="${k}:-1">${l} ↓</option>`, `<option value="${k}:1">${l} ↑</option>`]
-      : [`<option value="${k}:1">${l} A→Z</option>`]).join("");
-  $("sort").addEventListener("input", e => { const [k, dd] = e.target.value.split(":"); sortKey = k; sortDir = +dd; render(); });
-  ["q","cat","issuer","atype","termax","pea"].forEach(id => $(id).addEventListener("input", render));
+  ["q","cat","issuer","atype","ccy","termax","pea"].forEach(id => $(id).addEventListener("input", render));
   $("reset").onclick = () => { document.querySelectorAll("#filters input[type=search], #filters input[type=number]").forEach(i => i.value = "");
     document.querySelectorAll("#filters select:not(#sort)").forEach(s => s.selectedIndex = 0);
     $("pea").checked = false; render(); };

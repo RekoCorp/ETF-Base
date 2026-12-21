@@ -60,9 +60,12 @@ def collect(settings):
             continue
         counts[label] = len(listed)
         for isin, x in listed.items():
-            u = universe.setdefault(isin, {"name": "", "symbols": [], "sources": [], "venues": set(), "cfi": ""})
+            u = universe.setdefault(isin, {"name": "", "symbols": [], "sources": [], "venues": set(), "cfi": "",
+                                           "currency": ""})
             if x.get("cfi"):
                 u["cfi"] = x["cfi"]
+            if x.get("currency") and not u["currency"]:
+                u["currency"] = x["currency"]
             u["sources"].append(label)
             # Le nom complet de FIRDS est préféré aux abréviations des bourses.
             if x.get("name") and (label == "FIRDS" or not u["name"]):
@@ -100,7 +103,7 @@ def main():
     import json
     from . import DATA
     base_venues = {i: {"venues": firds.venue_labels(universe[i]["venues"]), "sources": "+".join(universe[i]["sources"]),
-                       "cfi": universe[i]["cfi"]}
+                       "cfi": universe[i]["cfi"], "currency": universe[i]["currency"]}
                    for i in known if i in universe}
     (DATA / "base_venues.json").write_text(json.dumps(base_venues, ensure_ascii=False), encoding="utf-8")
 
@@ -158,7 +161,8 @@ def main():
         row.update(isin=isin, name=old.get("name") if old.get("enriched_on") and old.get("name") else c["name"],
                    mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else old.get("mnemonic", "")),
                    suggested_category=c["category"], found_on=old.get("found_on", today),
-                   sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]), cfi=x["cfi"])
+                   sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]), cfi=x["cfi"],
+                   currency=x["currency"] or old.get("currency", ""))
         if isin in to_enrich:
             symbols = list(dict.fromkeys(x["symbols"])) or market.resolve_symbols(isin)
             mk = market.fetch(symbols, settings["market"]["history_period"]) if symbols else {}
