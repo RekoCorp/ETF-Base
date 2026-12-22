@@ -16,7 +16,7 @@ et désigne le meilleur de chaque catégorie, pour le compte-titres et pour le P
 ## La liste : le meilleur ETF de chaque catégorie
 
 <!-- LISTE:DEBUT -->
-_Mise à jour automatique le 22/12/2026 à 12:36 · 33 catégories · 321 ETF retenus sur 1573 examinés._
+_Mise à jour automatique le 22/12/2026 à 12:41 · 33 catégories · 321 ETF retenus sur 1573 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -41,12 +41,12 @@ _Mise à jour automatique le 22/12/2026 à 12:36 · 33 catégories · 321 ETF re
 | Agriculture | Compte-titres | [iShares Agribusiness UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00B6R52143) | `IE00B6R52143` | 490 M€ | 0,55 % | Physique | USD | 15 ans | +1,8 % | -37,1 % |
 | Cash EUR | Compte-titres | [Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=LU0290358497) | `LU0290358497` | 25,4 Md€ | 0,10 % | Swap | EUR | 19 ans | — | -3,7 % |
 | Cash EUR | PEA | [Amundi PEA Euro Court Terme UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=FR0013346681) | `FR0013346681` | 235 M€ | 0,25 % | Physique | EUR | 8 ans | -1,6 % | -24,3 % |
-| Cash USD | Compte-titres | [Xtrackers II USD Overnight Rate Swap UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0321465469) | `LU0321465469` | 400 M€ | 0,10 % | Swap | USD | 19 ans | +5,1 % | -37,3 % |
+| Cash USD | Compte-titres | [Xtrackers II USD Overnight Rate Swap UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0321465469) | `LU0321465469` | 400 M€ | 0,10 % | Swap | USD | 19 ans | +5,2 % | -37,3 % |
 | Cuivre | Compte-titres | [Global X Copper Miners UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0003Z9E2Y3) | `IE0003Z9E2Y3` | 799 M€ | 0,55 % | Physique | USD | 5 ans | +13,9 % | -39,1 % |
-| Dividendes | Compte-titres | [Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation](https://www.justetf.com/fr/etf-profile.html?isin=IE00BK5BR626) | `IE00BK5BR626` | 14,4 Md€ | — | Physique | USD | 6 ans | — | -16,4 % |
+| Dividendes | Compte-titres | [Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation](https://www.justetf.com/fr/etf-profile.html?isin=IE00BK5BR626) | `IE00BK5BR626` | 14,3 Md€ | — | Physique | USD | 6 ans | — | -16,4 % |
 | Génomique & santé | Compte-titres | [Global X Genomics & Biotechnology UCITS ETF USD Acc](https://www.justetf.com/fr/etf-profile.html?isin=IE00BM8R0N95) | `IE00BM8R0N95` | 125 M€ | 0,50 % | Physique | USD | 5 ans | — | -67,2 % |
-| Immobilier | Compte-titres | [State Street SPDR Dow Jones Global Real Estate UCITS ETF USD Cap](https://www.justetf.com/fr/etf-profile.html?isin=IE00BH4GR342) | `IE00BH4GR342` | 406 M€ | 0,40 % | Physique | USD | 7 ans | — | -43,0 % |
-| Métaux Industriels | Compte-titres | [VanEck Global Mining UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BDFBTQ78) | `IE00BDFBTQ78` | 1,8 Md€ | 0,50 % | Physique | USD | 8 ans | +12,8 % | -40,0 % |
+| Immobilier | Compte-titres | [State Street SPDR Dow Jones Global Real Estate UCITS ETF USD Cap](https://www.justetf.com/fr/etf-profile.html?isin=IE00BH4GR342) | `IE00BH4GR342` | 405 M€ | 0,40 % | Physique | USD | 7 ans | — | -43,0 % |
+| Métaux Industriels | Compte-titres | [VanEck Global Mining UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BDFBTQ78) | `IE00BDFBTQ78` | 1,8 Md€ | 0,50 % | Physique | USD | 8 ans | +12,7 % | -40,0 % |
 | Nucléaire & uranium | Compte-titres | [VanEck Uranium and Nuclear Technologies UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE000M7V94E1) | `IE000M7V94E1` | 1,5 Md€ | 0,55 % | Physique | USD | 3 ans | — | -48,3 % |
 | Obligations Europe | Compte-titres | [Amundi Euro Government Tilted Green Bond UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=LU1681046261) | `LU1681046261` | 3,8 Md€ | 0,14 % | Physique | EUR | 8 ans | — | -22,9 % |
 | Obligations USA | Compte-titres | [Xtrackers II US Treasuries 1-3 UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=LU1920015523) | `LU1920015523` | 182 M€ | 0,06 % | Physique | USD | 5 ans | — | -11,6 % |
@@ -56,7 +56,7 @@ _Mise à jour automatique le 22/12/2026 à 12:36 · 33 catégories · 321 ETF re
 | Quantique | Compte-titres | [VanEck Quantum Computing UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0007Y8Y157) | `IE0007Y8Y157` | 665 M€ | 0,55 % | Physique | USD | ⚠️ 1 an | — | -40,4 % |
 | Robotique & automatisation | Compte-titres | [iShares Automation & Robotics UCITS ETF USD (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE00BYZK4552) | `IE00BYZK4552` | 4,8 Md€ | 0,40 % | Physique | USD | 10 ans | — | -35,5 % |
 | Réseau électrique | Compte-titres | [Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=IE000O7Q2E56) | `IE000O7Q2E56` | 155 M€ | — | Physique | USD | ⚠️ < 1 an | — | -25,5 % |
-| Semi-conducteurs & IA | Compte-titres | [VanEck Semiconductor UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BMC38736) | `IE00BMC38736` | 6,3 Md€ | 0,35 % | Physique | USD | 6 ans | +25,8 % | -39,4 % |
+| Semi-conducteurs & IA | Compte-titres | [VanEck Semiconductor UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BMC38736) | `IE00BMC38736` | 6,3 Md€ | 0,35 % | Physique | USD | 6 ans | +25,7 % | -39,4 % |
 | Spatial | Compte-titres | [VanEck Space Innovators UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE000YU9K6K2) | `IE000YU9K6K2` | 1,4 Md€ | 0,55 % | Physique | USD | 4 ans | — | -54,6 % |
 | Énergie fossile (pétrole & gaz) | Compte-titres | [Xtrackers MSCI World Energy UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=IE00BM67HM91) | `IE00BM67HM91` | 1,9 Md€ | 0,25 % | Physique | USD | 10 ans | +18,6 % | -61,4 % |
 | Énergies renouvelables | Compte-titres | [iShares Global Clean Energy Transition UCITS ETF USD (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE000U58J0M1) | `IE000U58J0M1` | 2,7 Md€ | 0,65 % | Physique | USD | ⚠️ 2 ans | — | -38,0 % |
