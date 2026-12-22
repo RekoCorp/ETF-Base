@@ -241,7 +241,9 @@ def main():
     import shutil
     for f in (ROOT / "etfbase" / "static").iterdir():   # manifeste, service worker, icônes
         shutil.copy(f, DOCS / f.name)
-    print(f"docs/ généré : {len(payload['rows'])} lignes")
+    from . import liste
+    n = liste.write(shown, stats)
+    print(f"docs/ généré : {len(payload['rows'])} lignes ; LISTE.md et README : {n} gagnants")
 
 
 if __name__ == "__main__":

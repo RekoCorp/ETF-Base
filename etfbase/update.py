@@ -106,6 +106,8 @@ def main():
             bases = [b for b in dict.fromkeys([mnemo, r["ticker"]]) if b]
             candidates = [b + s for b in bases for s in cfg["market"]["yahoo_suffixes"]]
             mk = market.fetch(candidates, cfg["market"]["history_period"])
+            if not mk:   # aucun ticker connu ne marche : on cherche les cotations européennes par ISIN
+                mk = market.fetch(market.resolve_symbols(r["isin"]), cfg["market"]["history_period"])
             if mk:
                 closes = mk.pop("_closes", None)
                 m.update(mk)

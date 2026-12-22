@@ -58,7 +58,7 @@ jobs:
             python -m etfbase.select
             python -m etfbase.validate
             python -m etfbase.site
-            git add -A data docs reports
+            git add -A data docs reports README.md LISTE.md
             if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
             git commit -qm "data: $KIND $(date -u +%F)"
             if git push origin HEAD:main; then echo "Publié (essai $attempt)"; exit 0; fi

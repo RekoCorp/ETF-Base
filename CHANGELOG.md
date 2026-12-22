@@ -1,5 +1,15 @@
 # Historique
 
+## 1.1.0 — 22/12/2026 : la liste sur GitHub
+
+- `LISTE.md` et la page d'accueil du dépôt affichent le meilleur ETF de chaque catégorie (compte-titres
+  et PEA) avec encours, frais, réplication, devise, historique, performance et pire baisse sur 5 ans.
+  Régénérée par le robot à chaque passage ; ⚠️ signale moins de 3 ans d'historique.
+- Fiabilité : les cotations américaines (jumeaux de même ticker) ne sont plus jamais utilisées pour un
+  ETF UCITS, et les chiffres déjà enregistrés depuis ces cotations sont ignorés.
+- Classement corrigé : « ex China » sort d'Actions Chine, « JPY » (devise de la part) ne classe plus en
+  Yen, « Aerospace » ne classe plus en Spatial ; une règle corrigée s'applique dès le passage suivant.
+
 ## 1.0.0 — 21/12/2026 : projet validé
 
 - Découverte automatique quotidienne : ESMA FIRDS, Xetra, SIX, Euronext, fusionnés par ISIN.

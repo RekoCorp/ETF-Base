@@ -6,3 +6,8 @@ def test_conversion_uses_fund_currency():
     assert fx.aum_eur(1e9, "Amundi PEA S&P 500", "EUR") == 1e9
     assert fx.aum_eur(None, "x") is None
     assert fx.fund_currency("iShares Core S&P 500 UCITS ETF USD (Acc)") == "USD"
+
+
+def test_us_twin_listing_is_never_used_for_a_ucits_etf():
+    from etfbase.sources.market import european
+    assert european(["SMH", "SMH.L", "VVSM.DE", "COPX"]) == ["SMH.L", "VVSM.DE"]

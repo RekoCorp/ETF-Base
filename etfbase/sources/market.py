@@ -83,6 +83,14 @@ def portfolio_closes(positions, period):
 PREFERRED = (".DE", ".PA", ".AS", ".MI", ".F", ".L", ".SW")
 
 
+def european(symbols):
+    """Seulement les cotations européennes (symbole Yahoo avec suffixe de bourse : .DE, .PA…).
+    Un symbole sans suffixe est une cotation américaine : pour un ETF UCITS, c'est presque
+    toujours son JUMEAU américain (même ticker, ex. SMH, COPX, GRID), dont l'encours, l'âge et
+    les performances n'ont rien à voir avec la version européenne."""
+    return [s for s in symbols if "." in s]
+
+
 def resolve_symbols(isin, limit=6):
     """Symboles Yahoo d'un ISIN (pour un ETF vu seulement dans FIRDS, sans ticker connu)."""
     import yfinance as yf
@@ -90,7 +98,7 @@ def resolve_symbols(isin, limit=6):
         quotes = yf.Search(isin, max_results=10).quotes or []
     except Exception:
         return []
-    syms = [q.get("symbol", "") for q in quotes if q.get("symbol")]
+    syms = european([q.get("symbol", "") for q in quotes if q.get("symbol")])
     syms.sort(key=lambda s: next((i for i, sfx in enumerate(PREFERRED) if s.endswith(sfx)), len(PREFERRED)))
     return syms[:limit]
 
@@ -110,7 +118,7 @@ def fetch(symbol_candidates, period, enough_rows=2520):
     ce qui fausse la perf longue et le critère d'ancienneté (ch. 69)."""
     import yfinance as yf  # import local : la validation/les tests n'en dépendent pas
     best_sym, best_hist, best_t = None, None, None
-    for sym in symbol_candidates:
+    for sym in european(symbol_candidates):
         try:
             t = yf.Ticker(sym)
             hist = t.history(period=period, auto_adjust=True)

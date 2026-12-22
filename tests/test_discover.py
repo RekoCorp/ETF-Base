@@ -11,7 +11,7 @@ def run(monkeypatch, tmp_path, firds_list, xetra_list, previous, argv):
     monkeypatch.setattr(discover.market, "fetch", lambda syms, period: calls.append(list(syms)) or {"perf_1y": 5.0})
     monkeypatch.setattr(discover.market, "resolve_symbols", lambda isin: [isin[:4] + ".PA"])
     monkeypatch.setattr(discover, "load_curated", lambda: [{"isin": "IE00B4ND3602"}])
-    monkeypatch.setattr(discover, "load_candidates", lambda: previous)
+    monkeypatch.setattr(discover, "load_candidates", lambda **k: previous)
     monkeypatch.setattr(discover, "save_candidates", lambda rows: saved.setdefault("rows", rows))
     monkeypatch.setattr("etfbase.REPORTS", tmp_path)
     monkeypatch.setattr("etfbase.DATA", tmp_path)   # ne jamais écrire dans les vraies données
@@ -49,3 +49,22 @@ def test_budget_new_first_then_oldest(monkeypatch, tmp_path):
     assert rows["IE00B4L5Y983"]["perf_1y"] == "12.0"                  # l'ancien garde ses données
     report = (tmp_path / "discovery.md").read_text(encoding="utf-8")
     assert "FIRDS 5" in report and "Euronext indisponible" in report
+
+
+def test_ex_china_leaves_china_category():
+    from etfbase.discover import match_category
+    import yaml
+    from etfbase import CONFIG
+    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+    assert match_category("iShares MSCI China UCITS ETF", cats) == "Actions Chine"
+    assert match_category("iShares MSCI EM ex China UCITS ETF", cats) != "Actions Chine"
+
+
+def test_currency_and_space_words_do_not_mislead():
+    from etfbase.discover import match_category
+    import yaml
+    from etfbase import CONFIG
+    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+    assert match_category("Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc", cats) == "Actions Japon"
+    assert match_category("iShares Global Aerospace & Defence UCITS ETF", cats) != "Spatial"
+    assert match_category("VanEck Space Innovators UCITS ETF", cats) == "Spatial"

@@ -47,3 +47,18 @@ def test_thematic_uses_base_region_before_name():
     assert select.diversification(dict(category="Spatial", name="VanEck Space Innovators", region="Monde"), rule)[0] == 2
     assert select.diversification(dict(category="Génomique & santé", name="Invesco NASDAQ Biotech", region=""), rule)[0] == 0
     assert "non précisée" in select.diversification(dict(category="Spatial", name="Some Space Fund", region=""), rule)[1]
+
+
+def test_liste_block_replaces_only_between_markers(tmp_path, monkeypatch):
+    from etfbase import liste
+    monkeypatch.setattr(liste, "ROOT", tmp_path)
+    (tmp_path / "README.md").write_text(f"avant\n{liste.START}\nvieux\n{liste.END}\naprès\n", encoding="utf-8")
+    row = {"isin": "IE00B4L5Y983", "name": "iShares Core MSCI World", "category": "Actions Monde",
+           "picks": ["CTO#1", "PEA#2"], "aum_eur": 1.2e11, "ter": 0.2, "replication": "Physique (présumé)",
+           "currency": "USD", "age_years": 2.0, "perf_5y_ann": 11.2, "max_drawdown_5y": -20.0}
+    stats = {"updated": "22/12/2026 à 07:00", "shown": 1, "total": 9}
+    assert liste.write([row], stats) == 1
+    text = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert text.startswith("avant\n") and text.endswith("après\n") and "vieux" not in text
+    assert "120,0 Md€" in text and "⚠️ 2 ans" in text and "+11,2 %" in text and "PEA" not in text.split("| Compte-titres |")[0][-20:]
+    assert (tmp_path / "LISTE.md").exists()

@@ -38,16 +38,48 @@ def load_curated():
     return _read(DATA / "etfs.csv")
 
 
+MARKET_FIELDS = ("aum", "last_price", "perf_1m", "perf_1y", "perf_3y_ann", "perf_5y", "perf_5y_ann", "perf_10y",
+                 "perf_10y_ann", "vol_1y", "max_drawdown_5y", "corr_world_1y", "corr_portfolio_1y",
+                 "avg_volume_3m", "history_start", "quote_currency", "ter_yahoo", "long_name")
+
+
+def _drop_us_twin(r):
+    """Données Yahoo venues d'une cotation américaine (symbole sans suffixe de bourse) : c'est le
+    jumeau américain du fonds UCITS, ses chiffres sont faux pour nous. On les traite comme inconnus."""
+    sym = r.get("yahoo_symbol") or ""
+    if sym and "." not in sym:
+        for k in MARKET_FIELDS:
+            if k in r:
+                r[k] = ""
+        r["yahoo_symbol"] = ""
+    return r
+
+
 def load_metrics():
-    return {r["isin"]: r for r in _read(DATA / "metrics.csv")}
+    return {r["isin"]: _drop_us_twin(r) for r in _read(DATA / "metrics.csv")}
 
 
 def save_metrics(metrics: dict):
     _write(DATA / "metrics.csv", metrics.values(), METRIC_FIELDS)
 
 
-def load_candidates():
-    return _read(DATA / "candidates.csv")
+def load_candidates(recategorize=True):
+    """Candidats découverts. Si le nom d'un candidat tombe sous une exclusion (« !MOT ») de sa
+    catégorie dans les règles ACTUELLES de config/categories.yml, il est reclassé tout de suite,
+    sans attendre la prochaine découverte (ex. un ETF « ex China » sort d'« Actions Chine »)."""
+    rows = [_drop_us_twin(r) for r in _read(DATA / "candidates.csv")]
+    if recategorize and rows:
+        import yaml
+        from . import CONFIG
+        from .discover import match_category
+        cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+        regional = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
+        for r in rows:
+            up = f" {r.get('name', '').upper()} "
+            bans = [w[1:].upper() for w in cats.get(r.get("suggested_category"), []) if w.startswith("!")]
+            if any(b in up for b in bans):
+                r["suggested_category"] = match_category(r.get("name", ""), cats, regional) or ""
+    return rows
 
 
 def save_candidates(rows):

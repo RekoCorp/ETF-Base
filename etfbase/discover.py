@@ -92,7 +92,7 @@ def main():
     cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
     known = {r["isin"] for r in load_curated()}
     regional = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
-    previous = {r["isin"]: r for r in load_candidates()}
+    previous = {r["isin"]: r for r in load_candidates(recategorize=False)}
     today = dt.date.today().isoformat()
 
     universe, problems, counts = collect(settings)
