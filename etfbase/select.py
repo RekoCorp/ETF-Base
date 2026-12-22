@@ -24,6 +24,9 @@ FIELDS = ["category", "envelope", "rank", "isin", "name", "score", "ter", "aum_m
 BASE = {}
 
 
+from .criteria import is_pea_name
+
+
 def _f(v):
     try:
         return float(v) if v not in ("", None) else None
@@ -54,6 +57,7 @@ def build_pool(today=None):
         pool.append(dict(isin=r["isin"], name=r["name"], category=r["category"], ter=_f(r["ter"]),
                          distribution_manual=r.get("distribution", ""), region=r.get("region", ""),
                          cfi=BASE.get(r["isin"], {}).get("cfi", ""), venues=BASE.get(r["isin"], {}).get("venues", ""),
+                         official_name=BASE.get(r["isin"], {}).get("official_name", ""),
                          fund_currency=r.get("fund_currency", ""),
                          pea=r["pea"] == "true", status=r["status"], asset_type=r["asset_type"],
                          aum=(_f(r.get("aum_manual_eur")) if _f(r.get("aum_manual_eur")) is not None
@@ -67,12 +71,12 @@ def build_pool(today=None):
             continue
         name = c.get("name", "")
         pool.append(dict(isin=c["isin"], name=name, category=c["suggested_category"], ter=_f(c.get("ter")),
-                         pea="PEA" in name.upper(), status="active",
+                         pea=is_pea_name(name), status="active",
                          asset_type="ETF US" if domicile(c["isin"]) == "US" else "ETF",
                          aum=aum_eur(_f(c.get("aum")), name, ""), age=_age_years(c, today), perf_3y_ann=_f(c.get("perf_3y_ann")),
                          perf_1y=_f(c.get("perf_1y")), vol_1y=_f(c.get("vol_1y")),
                          max_drawdown_5y=_f(c.get("max_drawdown_5y")), auto_status="", source="auto (Xetra)",
-                         cfi=c.get("cfi", ""), venues=c.get("venues", "")))
+                         cfi=c.get("cfi", ""), venues=c.get("venues", ""), official_name=c.get("official_name", "")))
     # Critères permanents d'abord, puis anti-doublon (une seule part par fonds).
     from . import criteria
     from .dedupe import dedupe
@@ -112,7 +116,10 @@ def diversification(p, rule):
         elif _has(name, rule["multi_region_words"]):
             lvl = 1
         else:
-            return 1, "zone non précisée dans le nom (à vérifier)"
+            # Aucun pays ni zone dans le nom : un ETF thématique UCITS couvre alors presque toujours
+            # le monde entier (ex. « iShares Automation & Robotics »). Le dire « non précisé » le
+            # faisait perdre à tort contre un fonds plus petit.
+            return 2, "secteur diversifié mondialement (présumé : aucune zone dans le nom)"
         return lvl, {2: "secteur diversifié mondialement", 1: "secteur diversifié sur une zone",
                      0: "secteur concentré sur un pays"}[lvl]
     if cat in rule["regional"]:

@@ -60,3 +60,22 @@ def test_non_european_and_leveraged_never_enter():
     assert ok("JP3027650005", "NEXT FUNDS Nikkei 225 Leveraged Index ETF", "Actions")
     assert any("hors d'Europe" in r for r in ok("JP3027630007", "NEXT FUNDS TOPIX ETF", "Actions", cfi="CEOGES"))
     assert ok("IE00B4L5Y983", "iShares Core MSCI World UCITS ETF USD (Acc)", "Actions", cfi="CEOGES") == []
+
+
+def test_mixed_cfi_french_fund_read_from_official_name():
+    from etfbase.criteria import distribution
+    row = {"asset_type": "ETF", "cfi": "CEOJEU", "name": "Amundi PEA MSCI Europe UCITS ETF",
+           "official_name": "AMUNDI PEA MSCI EUROPE UCITS ETF ACC"}
+    assert distribution(row) is True
+    row["official_name"] = "BNP PARIBAS EASY STOXX EUROPE 600 UCITS ETF EUR C"
+    assert distribution(row) is True
+    row["official_name"] = "SOME FUND UCITS ETF DIST"
+    assert distribution(row) is False
+    row["official_name"] = ""
+    assert distribution(row) is None
+
+
+def test_pea_word_not_letters():
+    from etfbase.criteria import is_pea_name
+    assert is_pea_name("Amundi PEA S&P 500 UCITS ETF Acc") and is_pea_name("iShares MSCI World Swap PEA UCITS ETF")
+    assert not is_pea_name("iShares European Property Yield UCITS ETF")

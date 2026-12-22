@@ -68,3 +68,13 @@ def test_currency_and_space_words_do_not_mislead():
     assert match_category("Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc", cats) == "Actions Japon"
     assert match_category("iShares Global Aerospace & Defence UCITS ETF", cats) != "Spatial"
     assert match_category("VanEck Space Innovators UCITS ETF", cats) == "Spatial"
+
+
+def test_word_after_ex_never_classifies():
+    from etfbase.discover import match_category
+    import yaml
+    from etfbase import CONFIG
+    cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
+    assert match_category("Amundi Bloomberg Equal-weight Commodity ex Agriculture", cats) != "Agriculture"
+    assert match_category("Xtrackers MSCI World ex USA UCITS ETF", cats) == "Actions Monde Ex USA"
+    assert match_category("Dimensional Global Ex U.S Core Equity", cats) == "Actions Monde Ex USA"

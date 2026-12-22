@@ -9,6 +9,9 @@ from .isin import is_valid_isin, domicile, EEA
 from .model import load_curated, STATUSES, CURATED_FIELDS
 
 
+from .criteria import is_pea_name
+
+
 def check(rows, categories, regions):
     errors, warnings = [], []
     seen = set()
@@ -59,7 +62,7 @@ def check(rows, categories, regions):
             warnings.append(f"{where}: fonds US, normalement inaccessible aux particuliers UE (PRIIPs)")
         if dom == "US" and "UCITS" in r["name"].upper():
             errors.append(f"{where}: 'UCITS' dans le nom d'un fonds domicilié aux USA")
-        if "PEA" in r["name"].upper() and r["pea"] != "true":
+        if is_pea_name(r["name"]) and r["pea"] != "true":
             warnings.append(f"{where}: 'PEA' dans le nom mais pea=false")
     return errors, warnings
 

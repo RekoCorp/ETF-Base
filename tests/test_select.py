@@ -46,7 +46,7 @@ def test_thematic_uses_base_region_before_name():
     rule = select.load_rule()
     assert select.diversification(dict(category="Spatial", name="VanEck Space Innovators", region="Monde"), rule)[0] == 2
     assert select.diversification(dict(category="Génomique & santé", name="Invesco NASDAQ Biotech", region=""), rule)[0] == 0
-    assert "non précisée" in select.diversification(dict(category="Spatial", name="Some Space Fund", region=""), rule)[1]
+    assert "présumé" in select.diversification(dict(category="Spatial", name="Some Space Fund", region=""), rule)[1]
 
 
 def test_liste_block_replaces_only_between_markers(tmp_path, monkeypatch):

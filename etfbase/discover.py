@@ -12,6 +12,7 @@ Yahoo, dans la limite d'un budget d'appels par passage : les nouveaux d'abord, p
 Résultat : data/candidates.csv + reports/discovery.md.
 """
 import argparse
+import re
 import datetime as dt
 import yaml
 from . import CONFIG
@@ -30,17 +31,30 @@ ENRICH = ["aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann", "perf_5y"
           "vol_1y", "max_drawdown_5y", "yahoo_symbol"]
 
 
+def _ex(text):
+    return re.sub(r"\bEX[\s-]+([A-Z&]+)", r"EX_\1", text.upper())
+
+
+def _contains(up, keyword):
+    """Le mot-clé figure dans le nom, mais pas juste après « ex » (« ex China » n'est pas la Chine)."""
+    return re.search(r"(?<!EX_)" + re.escape(_ex(keyword)), up) is not None
+
+
 def match_category(name, categories, regional=()):
     """Première catégorie dont un mot-clé figure dans le nom. Les secteurs et thèmes passent avant
     les régions : « MSCI USA Energy » est un ETF énergie, pas un ETF actions USA.
     « A+B » : tous les morceaux requis. « !MOT » : la catégorie est exclue si MOT figure dans le nom."""
-    up = name.upper()
+    # « ex China », « ex Agriculture », « ex-USA » : ce qui suit « ex » est ce que l'ETF n'a PAS.
+    # Ces mots ne doivent jamais faire entrer l'ETF dans la catégorie correspondante ; on les
+    # remplace par un marqueur (« EX_CHINA ») que seule une règle écrite pour eux (EX CHINA,
+    # « Actions Monde Ex USA ») reconnaît.
+    up = _ex(name)
     ordered = [c for c in categories if c not in regional] + [c for c in categories if c in regional]
     for cat in ordered:
         words = [str(w) for w in categories[cat]]
-        if any(w.startswith("!") and w[1:].upper() in up for w in words):
+        if any(w.startswith("!") and _contains(up, w[1:]) for w in words):
             continue
-        if any(all(part.upper() in up for part in w.split("+")) for w in words if not w.startswith("!")):
+        if any(all(_contains(up, part) for part in w.split("+")) for w in words if not w.startswith("!")):
             return cat
     return ""
 
@@ -105,7 +119,8 @@ def main():
     import json
     from . import DATA
     base_venues = {i: {"venues": firds.venue_labels(universe[i]["venues"]), "sources": "+".join(universe[i]["sources"]),
-                       "cfi": universe[i]["cfi"], "currency": universe[i]["currency"]}
+                       "cfi": universe[i]["cfi"], "currency": universe[i]["currency"],
+                       "official_name": universe[i]["name"]}
                    for i in known if i in universe}
     (DATA / "base_venues.json").write_text(json.dumps(base_venues, ensure_ascii=False), encoding="utf-8")
 
@@ -161,7 +176,8 @@ def main():
                    mnemonic=(x["symbols"][0].split(".")[0] if x["symbols"] else old.get("mnemonic", "")),
                    suggested_category=c["category"], found_on=old.get("found_on", today),
                    sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]), cfi=x["cfi"],
-                   currency=x["currency"] or old.get("currency", ""))
+                   currency=x["currency"] or old.get("currency", ""),
+                   official_name=x["name"] or old.get("official_name", ""))
         if isin in to_enrich:
             symbols = list(dict.fromkeys(x["symbols"])) or market.resolve_symbols(isin)
             mk = market.fetch(symbols, settings["market"]["history_period"]) if symbols else {}

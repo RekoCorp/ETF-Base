@@ -56,6 +56,13 @@ def hedging(name):
     return "Couvert"
 
 
+def is_pea_name(name):
+    """Éligible PEA d'après le nom : le MOT « PEA » (« Amundi PEA S&P 500 », « … Swap PEA … »).
+    Jamais les lettres P-E-A au milieu d'un mot : « EuroPEAn » n'est pas un ETF PEA."""
+    import re
+    return re.search(r"(?<![A-Z])PEA(?![A-Z])", (name or "").upper()) is not None
+
+
 def distribution(row):
     """Part capitalisante ? Ordre de confiance : registre officiel ESMA FIRDS (code CFI),
     puis ta base (colonne distribution), puis le nom de la part."""
@@ -72,7 +79,14 @@ def distribution(row):
         return True
     if manual in ("distribuant", "dist"):
         return False
-    return is_accumulating(row.get("name"))
+    # Code CFI « mixte » (J) ou absent : fréquent pour les fonds français (FCP/SICAV), dont le
+    # prospectus autorise les deux. On lit alors le nom OFFICIEL de la part dans le registre ESMA
+    # (« … UCITS ETF Acc », « … EUR C », « … Capitalisation »), puis le nom affiché.
+    for name in (row.get("official_name"), row.get("name")):
+        verdict = is_accumulating(name)
+        if verdict is not None:
+            return verdict
+    return None
 
 
 def distribution_source(row):
@@ -83,6 +97,8 @@ def distribution_source(row):
         return "registre ESMA (CFI)"
     if (row.get("distribution_manual") or "").strip():
         return "ta base"
+    if is_accumulating(row.get("official_name")) is not None:
+        return "nom officiel de la part (registre ESMA)"
     return "nom de la part"
 
 

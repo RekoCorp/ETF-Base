@@ -23,4 +23,4 @@ single_country_words: [USA, US, S&P 500, S&P, NASDAQ, DOW JONES, RUSSELL, JAPAN,
 # Zone renseignée dans ta base → niveau de diversification géographique.
 region_levels: {Monde: 2, Monde ex USA: 2, Marchés développés: 2, Marchés émergents: 2, Europe: 1, Asie: 1,
                 Asie Ex-Japon: 1, Amérique Latine: 1, Afrique: 1, Scandinavie: 1}
-multi_region_words: [EUROPE, EURO, EMERGING, EM , ASIA, PACIFIC, DEVELOPED, AMERICAS, LATIN, NORDIC]
+multi_region_words: [EUROPE, EUROPEAN, EURO, EUROZONE, EMU, EMERGING, EM , ASIA, PACIFIC, DEVELOPED, AMERICAS, LATIN, NORDIC]

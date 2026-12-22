@@ -74,17 +74,23 @@ def load_candidates(recategorize=True):
         from .discover import match_category
         cats = yaml.safe_load((CONFIG / "categories.yml").read_text(encoding="utf-8"))["categories"]
         regional = set(yaml.safe_load((CONFIG / "selection.yml").read_text(encoding="utf-8"))["regional"])
+        from .discover import _contains, _ex
         for r in rows:
-            up = f" {r.get('name', '').upper()} "
-            bans = [w[1:].upper() for w in cats.get(r.get("suggested_category"), []) if w.startswith("!")]
-            if any(b in up for b in bans):
+            up = _ex(r.get("name", ""))
+            words = [str(w) for w in cats.get(r.get("suggested_category"), [])]
+            banned = any(w.startswith("!") and _contains(up, w[1:]) for w in words)
+            # « ex China » rangé en « Actions Chine » : le mot-clé n'apparaît QUE derrière « ex ».
+            only_after_ex = any(f"EX_{_ex(w)}" in up or f"EX_{_ex(w).split()[0]}" in up
+                                for w in words if not w.startswith("!") and "+" not in w) and not any(
+                _contains(up, w) for w in words if not w.startswith("!") and "+" not in w)
+            if banned or only_after_ex:
                 r["suggested_category"] = match_category(r.get("name", ""), cats, regional) or ""
     return rows
 
 
 def save_candidates(rows):
     _write(DATA / "candidates.csv", rows, ["isin", "name", "mnemonic", "suggested_category", "found_on", "sources",
-                                          "venues", "cfi", "currency", "enriched_on",
+                                          "venues", "cfi", "currency", "official_name", "enriched_on",
                                           "ter", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
                                           "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol"])

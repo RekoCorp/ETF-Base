@@ -213,7 +213,7 @@ $("toggle").onclick = () => { const f = $("filters"); f.classList.toggle("open")
 
 const fill = (id, values) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")).forEach(c => $(id).insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
 
-fetch("data.json").then(r => r.json()).then(d => {
+fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   rows = d.rows; rows.forEach(r => rowsByIsin[r.isin] = r);
   const st = d.stats || {};
   const winners = rows.filter(r => r.is_winner).length, nin = rows.filter(r => !(r.gate || []).length).length;
@@ -221,6 +221,10 @@ fetch("data.json").then(r => r.json()).then(d => {
     `<b>${st.added_30d ?? 0}</b> ETF ajoutés au cours du dernier mois, sur <b>${st.shown ?? nin}</b> ETF retenus après filtres` +
     (st.baseline ? ` <span style="color:var(--mute)">(inventaire initial du ${esc(st.baseline.split("-").reverse().join("/"))})</span>` : "") +
     (st.hidden_aum ? ` <span style="color:var(--mute)">· ${st.hidden_aum} masqués tant que leur encours n'atteint pas 100 M€</span>` : "");
+  // Garde-fou : le robot doit publier chaque jour. Au-delà de 36 h, on le dit en rouge.
+  const ageH = d.generated_iso ? (Date.now() - Date.parse(d.generated_iso)) / 36e5 : 0;
+  if (ageH > 36) $("gen").insertAdjacentHTML("afterbegin",
+    `<span style="color:#c0392b;font-weight:600">⚠️ Données vieilles de ${Math.floor(ageH / 24)} jour(s) : la mise à jour automatique ne tourne plus, vérifie l'onglet Actions de GitHub.</span><br>`);
   if (d.criteria) {
     $("crit").innerHTML = d.criteria.items.map(([k, v]) => `<b>${esc(k)}</b> : ${esc(v)}`).join(" · ");
   }

@@ -27,6 +27,9 @@ GUESS = [("ISHS", "iShares"), ("ISHARES", "iShares"), ("AMUNDI", "Amundi"), ("AM
          ("VANECK", "VanEck"), ("GLOBAL X", "Global X"), ("L&G", "L&G"), ("L+G", "L&G"), ("LEGAL", "L&G")]
 
 
+from .criteria import is_pea_name
+
+
 def guess_issuer(name):
     up = name.upper()
     return next((iss for key, iss in GUESS if up.startswith(key) or f" {key}" in f" {up}"), "")
@@ -143,14 +146,14 @@ def build_rows():
         if c["isin"] in known or not c.get("suggested_category"):
             continue
         row = {k: c.get(k, "") for k in ("isin", "name", "aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann",
-                                          "venues", "sources", "enriched_on", "cfi", "currency",
+                                          "venues", "sources", "enriched_on", "cfi", "currency", "official_name",
                                           "perf_5y", "perf_10y", "perf_10y_ann",
                                           "vol_1y", "max_drawdown_5y", "yahoo_symbol", "found_on")}
         issuer = guess_issuer(c["name"])
         row.update(category=c["suggested_category"], ticker=c.get("mnemonic", ""), issuer=issuer,
                    asset_type="ETF", fund_currency="", region="", ter=c.get("ter", ""), status="active",
                    comment=f"Découvert automatiquement sur Xetra le {c.get('found_on', '')}.", source="auto",
-                   domicile=domicile(c["isin"]), pea="PEA" in c["name"].upper())
+                   domicile=domicile(c["isin"]), pea=is_pea_name(c["name"]))
         row["role"] = lada.role_of(row["category"], LCFG, c["isin"])
         row["aum_eur"] = _aum_eur(c.get("aum"), c["name"], "")
         row["aum_source"] = "Yahoo Finance, converti en euros" if row["aum_eur"] is not None else ""
@@ -232,6 +235,7 @@ def main():
              "added_30d": len(added), "shown": len(shown), "total": len(rows), "baseline": baseline,
              "hidden_aum": sum(1 for r in rows if any(g.startswith("encours") for g in r["gate"]))}
     payload = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "stats": stats,
+               "generated_iso": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                "rows": shown, "regime": _json(DATA / "regime.json", None),
                "criteria": _criteria_text(),
                "dashboard": build_dashboard(), "selection": build_selection()}

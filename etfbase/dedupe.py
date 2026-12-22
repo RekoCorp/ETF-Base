@@ -17,8 +17,14 @@ _HEDGE = re.compile(r"\b(EUR|USD|GBP|CHF|JPY)[\s-]*HEDGED\b|\bHEDGED[\s-]*(EUR|U
 # Marqueurs de part, retirés seulement en FIN de nom (jamais au milieu, où ils décrivent l'indice).
 _TRAILING = {"ACC", "DIST", "ACCUMULATING", "DISTRIBUTING", "CAPITALISATION", "DISTRIBUTION",
              "1C", "1D", "2C", "2D", "3C", "4C", "5C", "C", "D", "USD", "EUR", "GBP", "CHF",
-             "DR", "SHARES", "SHARE", "CLASS", "INC", "INCOME", "UNHEDGED"}
-_ACC_HINT = re.compile(r"\b(ACC|ACCUMULATING|CAPITALISATION|1C|2C|3C|\(C\))\b")
+             "DR", "SHARES", "SHARE", "CLASS", "INC", "INCOME", "UNHEDGED", "-", "S", "S-ACC", "S-DIST"}
+# Abréviations des noms courts officiels (FIRDS) ramenées au mot complet, pour que la même part
+# écrite de deux façons ne compte pas comme deux fonds.
+_SYNONYMS = {"SP": "S&P", "SCRN": "SCREENED", "GOVT": "GOVERNMENT", "GOV": "GOVERNMENT",
+             "CORP": "CORPORATE", "BD": "BOND", "EQ": "EQUITY", "INFO": "INFORMATION",
+             "TECH": "TECHNOLOGY", "SM": "SMALL", "CAP": "CAP"}
+_ACC_HINT = re.compile(r"\b(ACC|ACCUMULATING|ACCUMULATION|CAPITALISATION|CAPITALIZATION|CAPI|1C|2C|3C|\(C\))\b"
+                       r"|\b(EUR|USD|GBP|CHF)[\s-]+C\s*$|[\s-]C\s*$")
 _DIST_HINT = re.compile(r"\b(DIST|DISTRIBUTING|INC|INCOME|1D|2D|\(D\))\b")
 
 
@@ -30,7 +36,7 @@ def fund_key(name):
     n = _HEDGE.sub(" ", n)
     n = _PARENS.sub(" ", n)
     n = re.sub(r"\bUCITS\b|\bETF\b|\bETC\b|\bETP\b", " ", n)
-    tokens = re.sub(r"[^A-Z0-9&$€\-]+", " ", n).split()
+    tokens = [_SYNONYMS.get(t, t) for t in re.sub(r"[^A-Z0-9&$€\-]+", " ", n).split()]
     while tokens and tokens[-1] in _TRAILING:
         tokens.pop()
     return " ".join(tokens + ([hedge_tag] if hedge_tag else []))

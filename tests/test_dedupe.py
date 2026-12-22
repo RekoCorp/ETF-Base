@@ -32,3 +32,10 @@ def test_keeps_base_then_accumulating_then_cheapest():
     kept, _ = dedupe(rows)
     assert [k["isin"] for k in kept] == ["B"]          # ta base prime toujours
     assert is_accumulating("X UCITS ETF 1D") is False and is_accumulating("X 1C") is True
+
+
+def test_same_share_written_two_ways_is_one_fund():
+    from etfbase.dedupe import fund_key as k
+    assert k("Amundi PEA S&P 500 Screened UCITS ETF - Acc") == k("Amundi PEA SP 500 Scrn UCITS ETF S-Acc")
+    assert k("Amundi CAC 40 UCITS ETF S Acc") == k("Amundi CAC 40 UCITS ETF Acc")
+    assert k("iShares MSCI China A UCITS ETF") != k("iShares MSCI China UCITS ETF")

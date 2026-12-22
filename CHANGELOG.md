@@ -1,5 +1,18 @@
 # Historique
 
+## 1.2.0 — 22/12/2026 : audit complet
+
+- **PEA** : « EuroPEAn » ne rend plus un ETF éligible au PEA (le mot PEA est exigé) ; les fonds
+  français au code CFI « mixte » sont jugés sur le nom officiel de leur part, ce qui fait réapparaître
+  les ETF PEA de la base (BNP Paribas Easy S&P 500 devient le gagnant PEA Actions USA).
+- **Classement** : un mot placé après « ex » ne classe jamais (« Commodity ex Agriculture » sort
+  d'Agriculture) ; un ETF thématique sans zone dans son nom est présumé mondial (iShares Automation &
+  Robotics 4,8 Md€ gagne en Robotique).
+- **Doublons** : une même part écrite de deux façons (« S&P » / « SP », « Screened » / « Scrn »,
+  part « S ») ne compte plus pour deux fonds.
+- **Robot** : planification réenregistrée (04:53 et 04:23 UTC) ; le site signale en rouge des
+  données de plus de 36 h ; `data.json` toujours revalidé par le navigateur.
+
 ## 1.1.0 — 22/12/2026 : la liste sur GitHub
 
 - `LISTE.md` et la page d'accueil du dépôt affichent le meilleur ETF de chaque catégorie (compte-titres
