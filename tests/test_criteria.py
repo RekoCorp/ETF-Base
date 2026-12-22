@@ -32,7 +32,9 @@ def test_hedging_label():
 
 def test_replication_label():
     assert criteria.replication(dict(name="Amundi PEA S&P 500", pea="true", category="Actions USA")).startswith("Synthétique")
-    assert criteria.replication(dict(name="Amundi PEA MSCI Europe", pea="true", category="Actions Europe")) == "Physique (présumé)"
+    # Royaume-Uni + Suisse ≈ 35 % de MSCI Europe : un ETF PEA dessus est synthétique (justETF le confirme).
+    assert criteria.replication(dict(name="Amundi PEA MSCI Europe", pea="true", category="Actions Europe")).startswith("Synthétique")
+    assert criteria.replication(dict(name="Amundi CAC 40 UCITS ETF Acc", pea="true", category="Actions France")) == "Physique (présumé)"
     assert criteria.replication(dict(name="iShares Physical Gold ETC", asset_type="ETC", category="Or")) == "Physique"
 
 

@@ -245,8 +245,10 @@ def main():
     import shutil
     for f in (ROOT / "etfbase" / "static").iterdir():   # manifeste, service worker, icônes
         shutil.copy(f, DOCS / f.name)
-    from . import liste
-    n = liste.write(shown, stats)
+    from . import feed, liste
+    hist = feed.record(shown)
+    (DOCS / "nouveautes.xml").write_text(feed.rss(shown, hist), encoding="utf-8")
+    n = liste.write(shown, stats, feed.changes(hist, days=7))
     print(f"docs/ généré : {len(payload['rows'])} lignes ; LISTE.md et README : {n} gagnants")
 
 

@@ -33,7 +33,7 @@ def _age(r):
 
 def _repl(r):
     rep = (r.get("replication") or "").replace(" (présumé)", "")
-    return rep.replace("Synthétique (swap)", "Swap").replace("Synthétique (PEA hors Europe)", "Swap")
+    return rep.replace("Synthétique (swap)", "Swap").replace("Synthétique (PEA, présumé)", "Swap")
 
 
 def winners(rows):
@@ -61,7 +61,23 @@ def table(rows):
     return "\n".join(lines)
 
 
-def block(rows, stats):
+def changed(chg):
+    if not chg:
+        return "_Aucun changement de gagnant ces 7 derniers jours._"
+    out = ["**Ce qui a changé ces 7 derniers jours :**", ""]
+    for date, cat, env, a, b in chg:
+        envl = "PEA" if env == "PEA" else "compte-titres"
+        d = f"{date[8:10]}/{date[5:7]}"
+        if a and b:
+            out.append(f"- {d} · {cat} ({envl}) : **{b['name']}** remplace {a['name']}")
+        elif b:
+            out.append(f"- {d} · {cat} ({envl}) : nouveau gagnant **{b['name']}**")
+        else:
+            out.append(f"- {d} · {cat} ({envl}) : {a['name']} n'est plus retenu, plus de gagnant")
+    return "\n".join(out)
+
+
+def block(rows, stats, chg=()):
     w = winners(rows)
     n_cat = len({c for c, _, _ in w})
     return "\n".join([
@@ -70,6 +86,8 @@ def block(rows, stats):
         "",
         table(rows),
         "",
+        changed(chg),
+        "",
         "Choisi par le robot : le plus **diversifié**, puis le plus **gros fonds**, puis les frais les plus bas "
         "(voir [la règle](#le-meilleur-de-chaque-catégorie-configselectionyml)). "
         f"⚠️ = moins de {SHORT_HISTORY} ans d'historique. Performances passées en euros de la cotation suivie, "
@@ -77,8 +95,8 @@ def block(rows, stats):
     ])
 
 
-def write(rows, stats):
-    body = block(rows, stats)
+def write(rows, stats, chg=()):
+    body = block(rows, stats, chg)
     (ROOT / "LISTE.md").write_text(
         "# La liste ETF Base RekoCorp\n\nLe meilleur ETF de chaque catégorie, pour le compte-titres et pour "
         "le PEA.\n\n" + body + "\n\n> Information, pas un conseil en investissement : lis le DIC de "

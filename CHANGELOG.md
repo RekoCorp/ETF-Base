@@ -1,5 +1,19 @@
 # Historique
 
+## 1.3.0 — 22/12/2026 : audit utilisateurs
+
+Cinq profils d'investisseurs simulés sur leur usage hebdomadaire
+([rapport](documentation/AUDIT-UTILISATEURS.md)). Tout reste gratuit :
+
+- 🏆 CTO / PEA sur le meilleur ETF de chaque catégorie, directement dans le tableau.
+- Flux RSS des nouveautés (nouveaux ETF, changements de gagnants) et « Ce qui a changé ces 7 derniers
+  jours » dans LISTE.md, à partir de l'historique quotidien des gagnants.
+- Filtres et tri gardés dans l'adresse (favori, lien à partager) ; export CSV des lignes affichées.
+- Aide au survol de chaque colonne.
+- Recherche : tous les mots tapés, sur les champs visibles seulement (« S&P 500 » ne renvoie plus le
+  Stoxx Europe 600).
+- Réplication : un ETF PEA sur l'Europe (MSCI Europe, Stoxx 600) est synthétique, plus « physique ».
+
 ## 1.2.0 — 22/12/2026 : audit complet
 
 - **PEA** : « EuroPEAn » ne rend plus un ETF éligible au PEA (le mot PEA est exigé) ; les fonds
@@ -45,4 +59,4 @@
 
 ## 0.1.0 — 20/12/2026 : première version
 
-- Base de départ de ~110 ETF, corrigée : voir [CORRECTIONS.md](CORRECTIONS.md).
+- Base de départ de ~110 ETF, corrigée : voir [documentation/CORRECTIONS.md](documentation/CORRECTIONS.md).

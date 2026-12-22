@@ -2,7 +2,7 @@
 
 Le meilleur ETF de chaque catégorie, pour le compte-titres et pour le PEA.
 
-_Mise à jour automatique le 22/12/2026 à 12:41 · 33 catégories · 321 ETF retenus sur 1573 examinés._
+_Mise à jour automatique le 22/12/2026 à 20:28 · 33 catégories · 321 ETF retenus sur 1573 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -11,7 +11,7 @@ _Mise à jour automatique le 22/12/2026 à 12:41 · 33 catégories · 321 ETF re
 | Actions Asie Ex-Japon | Compte-titres | [iShares MSCI EM Asia](https://www.justetf.com/fr/etf-profile.html?isin=IE00B5L8K969) | `IE00B5L8K969` | 7,8 Md€ | 0,49 % | Physique | USD | 15 ans | +7,4 % | -35,1 % |
 | Actions Chine | Compte-titres | [iShares MSCI China UCITS ETF USD Acc](https://www.justetf.com/fr/etf-profile.html?isin=IE00BJ5JPG56) | `IE00BJ5JPG56` | 2,2 Md€ | 0,40 % | Physique | USD | 7 ans | — | -57,4 % |
 | Actions Europe | Compte-titres | [iShares Core MSCI Europe UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00B4K48X80) | `IE00B4K48X80` | 16,1 Md€ | 0,12 % | Physique | EUR | 17 ans | +9,2 % | -35,5 % |
-| Actions Europe | PEA | [BNP Paribas Easy Stoxx Europe 600 UCITS ETF EUR C](https://www.justetf.com/fr/etf-profile.html?isin=FR0011550193) | `FR0011550193` | 1,4 Md€ | 0,18 % | Physique | EUR | 12 ans | +8,9 % | -81,9 % |
+| Actions Europe | PEA | [BNP Paribas Easy Stoxx Europe 600 UCITS ETF EUR C](https://www.justetf.com/fr/etf-profile.html?isin=FR0011550193) | `FR0011550193` | 1,4 Md€ | 0,18 % | Swap | EUR | 12 ans | +8,9 % | -81,9 % |
 | Actions France | Compte-titres | [Amundi CAC 40 UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=LU1681046931) | `LU1681046931` | 709 M€ | 0,25 % | Physique | EUR | 19 ans | +5,7 % | -54,3 % |
 | Actions France | PEA | [Amundi CAC 40 UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=LU1681046931) | `LU1681046931` | 709 M€ | 0,25 % | Physique | EUR | 19 ans | +5,7 % | -54,3 % |
 | Actions Inde | Compte-titres | [iShares MSCI India UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BZCQB185) | `IE00BZCQB185` | 5,5 Md€ | 0,65 % | Physique | USD | 8 ans | +4,2 % | -41,1 % |
@@ -46,6 +46,45 @@ _Mise à jour automatique le 22/12/2026 à 12:41 · 33 catégories · 321 ETF re
 | Spatial | Compte-titres | [VanEck Space Innovators UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE000YU9K6K2) | `IE000YU9K6K2` | 1,4 Md€ | 0,55 % | Physique | USD | 4 ans | — | -54,6 % |
 | Énergie fossile (pétrole & gaz) | Compte-titres | [Xtrackers MSCI World Energy UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=IE00BM67HM91) | `IE00BM67HM91` | 1,9 Md€ | 0,25 % | Physique | USD | 10 ans | +18,6 % | -61,4 % |
 | Énergies renouvelables | Compte-titres | [iShares Global Clean Energy Transition UCITS ETF USD (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE000U58J0M1) | `IE000U58J0M1` | 2,7 Md€ | 0,65 % | Physique | USD | ⚠️ 2 ans | — | -38,0 % |
+
+**Ce qui a changé ces 7 derniers jours :**
+
+- 21/12 · Actions Amérique Latine (PEA) : Amundi PEA MSCI Emerging Latin America Selection UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Actions Asie Ex-Japon (PEA) : Amundi PEA Asie Pacifique n'est plus retenu, plus de gagnant
+- 21/12 · Actions Chine (compte-titres) : **iShares MSCI EM ex China UCITS ETF USD Acc** remplace Amundi MSCI Emerging Ex China Swap UCITS ETF Acc
+- 21/12 · Actions Chine (PEA) : Amundi PEA Chine (MSCI China) Screened UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Actions Europe (PEA) : BNP Paribas Easy Stoxx Europe 600 UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Actions France (compte-titres) : **Amundi CAC 40 UCITS ETF S Acc** remplace Amundi CAC 40 UCITS ETF Acc
+- 21/12 · Actions Japon (compte-titres) : **Xtrackers MSCI Japan ESG UCITS ETF 1C** remplace NEXT FUNDS TOPIX Exchange Traded Fund
+- 21/12 · Actions Japon (PEA) : **Amundi PEA Japon (TOPIX) UCITS ETF EUR Hedged Acc** remplace Amundi PEA Japon (Topix) UCITS ETF
+- 21/12 · Actions USA (PEA) : **Amundi PEA S&P 500 UCITS ETF EUR Hedged Acc** remplace Amundi PEA S&P 500 UCITS ETF
+- 21/12 · Dividendes (PEA) : Franklin European Dividend UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Génomique & santé (compte-titres) : **Global X Genomics & Biotechnology UCITS ETF USD Acc** remplace ARK Genomic Revolution UCITS ETF
+- 21/12 · Obligations USA (compte-titres) : **iShares VII PLC - iShares $ Treasury Bd 7-10y ETF USD Acc** remplace iShares 25+ Year US Treasury Bond Long Duration ETF
+- 21/12 · Obligations asiatiques (compte-titres) : iShares Emerging Asia Local Government Bond UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Obligations chinoises (compte-titres) : Goldman Sachs Access China Govt Bond UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Obligations entreprises Monde (compte-titres) : iShares Global Corp Bond EUR Hedged UCITS ETF n'est plus retenu, plus de gagnant
+- 21/12 · Obligations entreprises USA (compte-titres) : iShares USD High Yield Corporate Bond ETF n'est plus retenu, plus de gagnant
+- 21/12 · Obligations mondiales (compte-titres) : BNP PARIBAS EASY - Global Aggregate Bond SRI Fossil Free UCITS ETF CAPITALISATION n'est plus retenu, plus de gagnant
+- 21/12 · Obligations souveraines Japon (compte-titres) : **Xtrackers II Japan Govt Bond UCITS ETF** remplace iShares Core Japan Government Bond ETF
+- 21/12 · Obligations souveraines indiennes (compte-titres) : **L&G India INR Government Bond UCITS ETF USD Accumulating** remplace L&G INDIA INR GOVERNMENT BOND UCITS ETF
+- 21/12 · Quantique (compte-titres) : **WisdomTree Quantum Computing UCITS ETF - USD Acc** remplace VanEck Quantum Computing UCITS ETF
+- 21/12 · Robotique & automatisation (compte-titres) : **Global X Robotics & Artificial Intelligence UCITS ETF** remplace Global X Japan Robotics & AI ETF
+- 21/12 · Semi-conducteurs & IA (compte-titres) : **VanEck Semiconductor UCITS ETF** remplace Global X Japan Semiconductor ETF
+- 21/12 · Yen (compte-titres) : **Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc** remplace iShares S&P 500 JPY Hedged ETF
+- 22/12 · Actions Chine (compte-titres) : **iShares MSCI China UCITS ETF USD Acc** remplace iShares MSCI EM ex China UCITS ETF USD Acc
+- 22/12 · Actions Europe (PEA) : nouveau gagnant **BNP Paribas Easy Stoxx Europe 600 UCITS ETF EUR C**
+- 22/12 · Actions France (compte-titres) : **Amundi CAC 40 UCITS ETF Acc** remplace Amundi CAC 40 UCITS ETF S Acc
+- 22/12 · Actions Japon (PEA) : **Amundi PEA Japon (Topix) UCITS ETF** remplace Amundi PEA Japon (TOPIX) UCITS ETF EUR Hedged Acc
+- 22/12 · Actions USA (PEA) : **BNP Paribas Easy S&P 500 UCITS ETF EUR C** remplace Amundi PEA S&P 500 UCITS ETF EUR Hedged Acc
+- 22/12 · Immobilier (PEA) : iShares European Property Yield UCITS ETF EUR (Acc) n'est plus retenu, plus de gagnant
+- 22/12 · Obligations USA (compte-titres) : **Xtrackers II US Treasuries 1-3 UCITS ETF 1C** remplace iShares VII PLC - iShares $ Treasury Bd 7-10y ETF USD Acc
+- 22/12 · Obligations souveraines indiennes (compte-titres) : L&G India INR Government Bond UCITS ETF USD Accumulating n'est plus retenu, plus de gagnant
+- 22/12 · Quantique (compte-titres) : **VanEck Quantum Computing UCITS ETF** remplace WisdomTree Quantum Computing UCITS ETF - USD Acc
+- 22/12 · Robotique & automatisation (compte-titres) : **iShares Automation & Robotics UCITS ETF USD (Acc)** remplace Global X Robotics & Artificial Intelligence UCITS ETF
+- 22/12 · Réseau électrique (compte-titres) : **Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C** remplace First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF
+- 22/12 · Spatial (compte-titres) : **VanEck Space Innovators UCITS ETF** remplace iShares Global Aerospace & Defence UCITS ETF USD (Acc)
+- 22/12 · Yen (compte-titres) : Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc n'est plus retenu, plus de gagnant
 
 Choisi par le robot : le plus **diversifié**, puis le plus **gros fonds**, puis les frais les plus bas (voir [la règle](#le-meilleur-de-chaque-catégorie-configselectionyml)). ⚠️ = moins de 3 ans d'historique. Performances passées en euros de la cotation suivie, sans garantie pour l'avenir. Tous les ETF et leurs filtres : **[le site](https://rekocorp.github.io/ETF-Base/)**.
 

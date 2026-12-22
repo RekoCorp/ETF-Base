@@ -27,7 +27,10 @@ def is_synthetic(name):
     return "SWAP" in up or "SYNTHETIC" in up
 
 
-EUROPEAN = ("Actions Europe", "Actions France", "Actions Scandinavie", "Cash EUR")
+# Catégories qu'un ETF PEA peut détenir physiquement (≥ 75 % d'actions de l'Espace économique
+# européen). « Actions Europe » n'en fait PAS partie : Royaume-Uni et Suisse pèsent ~35 % des
+# indices MSCI Europe / Stoxx 600, donc un ETF PEA sur ces indices est forcément synthétique.
+EUROPEAN = ("Actions France", "Actions Scandinavie", "Cash EUR")
 
 
 def replication(row):
@@ -40,7 +43,7 @@ def replication(row):
         return "Physique"
     pea = row.get("pea") in (True, "true")
     if pea and row.get("category") not in EUROPEAN:
-        return "Synthétique (PEA hors Europe)"
+        return "Synthétique (PEA, présumé)"
     if row.get("asset_type") == "ETC" and is_physical_etc(row.get("name")):
         return "Physique"
     return "Physique (présumé)"

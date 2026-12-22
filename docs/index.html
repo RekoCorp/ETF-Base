@@ -57,6 +57,10 @@
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
   .isin { color:var(--mute); font-family:ui-monospace, monospace; font-size:11px; }
   .tag { display:inline-block; padding:0 6px; border-radius:99px; background:var(--chip); font-size:11.5px; }
+  .win { display:inline-block; padding:0 5px; border-radius:6px; font-size:11px; font-weight:700; background:#f5c542; color:#3a2a00; margin-right:3px; }
+  .tools { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; margin-top:6px; }
+  .tools a, .tools button { color:var(--acc); background:none; border:0; padding:0; font:inherit; cursor:pointer; text-decoration:underline; }
+  th[title] { cursor:help; }
   .pick { display:inline-block; padding:1px 6px; border-radius:6px; font-size:11px; font-weight:600; background:var(--acc); color:var(--bg); margin-right:3px; }
   .pick.alt { background:var(--chip); color:var(--fg); font-weight:500; }
   .best { color:var(--acc); font-weight:600; } .neg { color:var(--bad); }
@@ -86,6 +90,12 @@
   <div class="sub" id="gen" style="font-size:14px;color:var(--fg)">Chargement…</div>
   <div class="sub" id="critbox"><b>Critères de filtrage appliqués :</b> <span id="crit"></span></div>
   <div class="sub" id="active"></div>
+  <div class="tools">
+    <a href="https://github.com/RekoCorp/ETF-Base/blob/main/LISTE.md" target="_blank" rel="noopener">🏆 Les meilleurs par catégorie</a>
+    <a href="nouveautes.xml" title="Flux RSS : nouveaux ETF et changements de gagnants, à suivre dans un lecteur RSS ou par e-mail">🔔 Nouveautés (RSS)</a>
+    <button id="csv" type="button" title="Télécharge les lignes affichées, avec tes filtres, pour Excel ou Google Sheets">⬇ Télécharger (CSV)</button>
+    <button id="share" type="button" title="Le lien de la page garde tes filtres et ton tri : copie-le pour retrouver la même vue">🔗 Copier le lien de cette vue</button>
+  </div>
   <div class="offline" id="offline">Hors ligne : affichage de la dernière version enregistrée.</div>
 </header>
 
@@ -113,7 +123,35 @@ const COLS = [
   ["star","★"],["name","ETF"],["links","Fiches"],["category","Catégorie"],["aum_eur","Encours (€)",1],
   ["currency","Devise"],["pea","PEA"],["replication","Réplication"],["hedging","Change"],["ter","Frais %",1]
 ];
-let rows = [], rowsByIsin = {}, sortKey = "category", sortDir = 1;
+let rows = [], rowsByIsin = {}, sortKey = "category", sortDir = 1, shown = [];
+// La vue (filtres + tri) est gardée dans l'adresse de la page : un favori ou un lien partagé
+// rouvre exactement la même vue, sans compte ni serveur.
+const VIEW = ["q", "cat", "issuer", "atype", "ccy", "termax"];
+function saveView() {
+  const p = new URLSearchParams();
+  VIEW.forEach(id => { if ($(id).value) p.set(id, $(id).value); });
+  if ($("pea").checked) p.set("pea", "1");
+  if (sortKey !== "category" || sortDir !== 1) p.set("tri", (sortDir < 0 ? "-" : "") + sortKey);
+  const h = p.toString(); history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function loadView() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  VIEW.forEach(id => { if (p.has(id)) $(id).value = p.get(id); });
+  $("pea").checked = p.get("pea") === "1";
+  const t = p.get("tri"); if (t && COLS.some(c => c[0] === t.replace("-", ""))) { sortDir = t.startsWith("-") ? -1 : 1; sortKey = t.replace("-", ""); }
+}
+function downloadCsv() {
+  const cols = [["isin","ISIN"],["name","ETF"],["ticker","Ticker"],["category","Catégorie"],["aum_eur","Encours (EUR)"],["currency","Devise"],
+    ["pea","PEA"],["replication","Réplication"],["hedging","Change"],["ter","Frais %"],["issuer","Émetteur"],["justetf_url","justETF"]];
+  const cell = v => { v = v === true ? "oui" : v === false ? "non" : v == null ? "" : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const lines = [cols.map(c => c[1]).join(";")].concat(shown.map(r => cols.map(([k]) => cell(k === "aum_eur" && r[k] ? Math.round(r[k]) : r[k])).join(";")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = "etf-base-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+// Recherche : tous les mots tapés doivent figurer dans le nom, l'ISIN, le ticker, l'émetteur ou la
+// catégorie (pas dans des champs invisibles, qui donnaient des résultats incompréhensibles).
+const hay = r => r._hay || (r._hay = [r.name, r.isin, r.ticker, r.issuer, r.category].join(" ").toLowerCase());
 // Lignes mises de côté : gardées dans ce navigateur (chaque appareil a sa propre liste).
 const SAVE_KEY = "etfbase.saved";
 let saved = new Set();
@@ -135,7 +173,9 @@ function cell(r, k) {
       const tip = [r.name, r.source === "auto" ? "Découvert" + (r.found_on ? " le " + r.found_on : "") : "",
         (r.other_classes || []).length ? "Autres parts du même fonds :\n" + r.other_classes.map(o => o.isin + " " + o.name).join("\n") : ""].filter(Boolean).join("\n");
       const more = (r.other_classes || []).length ? ` · +${r.other_classes.length} part${r.other_classes.length > 1 ? "s" : ""}` : "";
-      return `<td title="${esc(tip)}"><div class="nm">${r.is_new ? '<span class="pick">Nouveau</span>' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${more}</div>${warn}${gate}</td>`;
+      const wins = (r.picks || []).filter(p => p.endsWith("#1")).map(p => p.split("#")[0]);
+      const win = wins.map(e => `<span class="win" title="Meilleur ETF de sa catégorie pour le ${e === "PEA" ? "PEA" : "compte-titres"} : le plus diversifié, puis le plus gros fonds">🏆 ${e}</span>`).join("");
+      return `<td title="${esc(tip)}"><div class="nm">${win}${r.is_new ? '<span class="pick">Nouveau</span>' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${more}</div>${warn}${gate}</td>`;
     }
     case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
     case "links": return `<td>${lnk(r)}</td>`;
@@ -180,7 +220,7 @@ function render() {
     (isNaN(termax) || (r.ter != null && r.ter <= termax)) &&
     (!$("pea").checked || r.pea) &&  
     r.status === "active" && !(r.gate || []).length &&
-    (!q || [r.name, r.isin, r.ticker, r.issuer, r.comment, r.category].join(" ").toLowerCase().includes(q)));
+    (!q || q.split(/\s+/).every(w => hay(r).includes(w))));
   list.sort((a, b) => {
     let x = a[sortKey], y = b[sortKey];
     if (sortKey === "picks") { x = (x || []).length ? Math.min(...x.map(p => +p.split("#")[1])) : null; y = (y || []).length ? Math.min(...y.map(p => +p.split("#")[1])) : null; }
@@ -199,6 +239,7 @@ function render() {
       pinned.map(r => tr(r, "pinned")).join("") + `<tr class="sep"><td colspan="${COLS.length}">Tous les ETF</td></tr>` : "") +
     rest.map(r => tr(r, "")).join("");
   $("count").textContent = `${list.length} / ${rows.length} ETF`;
+  shown = list; saveView();
   document.querySelectorAll("#head th").forEach(th => { const on = th.dataset.k === sortKey; th.classList.toggle("sorted", on); th.dataset.dir = on ? (sortDir > 0 ? " ↑" : " ↓") : ""; });
 }
 
@@ -231,7 +272,18 @@ fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
 
   fill("cat", rows.map(r => r.category)); fill("issuer", rows.map(r => r.issuer));
   fill("atype", rows.map(r => r.asset_type)); fill("ccy", rows.map(r => r.currency));
-  $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}">${label}</th>`).join("");
+  const HELP = {
+    star: "Mettre une ligne de côté : elle reste en haut, mémorisée sur cet appareil",
+    name: "🏆 = meilleur de sa catégorie (compte-titres ou PEA). Survole le nom pour les détails",
+    links: "Fiche de l'émetteur et fiche justETF : vérifie toujours le DIC avant d'acheter",
+    aum_eur: "Encours : argent géré par le fonds, converti en euros. Plus il est gros, plus le fonds est solide et liquide",
+    currency: "Devise de la part. Sans incidence sur le risque : c'est l'exposition du fonds qui compte",
+    pea: "Éligible au Plan d'épargne en actions",
+    replication: "Physique : le fonds détient les titres. Synthétique (swap) : il reçoit la performance via un contrat. Les deux sont encadrés UCITS",
+    hedging: "Couvert : protégé contre les variations de change (souvent un peu plus cher)",
+    ter: "Frais courants annuels, déjà déduits de la performance",
+  };
+  $("head").innerHTML = COLS.map(([k, label]) => `<th data-k="${k}"${HELP[k] ? ` title="${HELP[k]}"` : ""}>${label}</th>`).join("");
   document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
     const k = th.dataset.k; if (k === "links" || k === "star") return;
     const numeric = !!(COLS.find(c => c[0] === k)[2]);
@@ -244,9 +296,12 @@ fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
     const b = e.target.closest(".starbtn"); if (!b) return;
     const isin = b.dataset.isin; saved.has(isin) ? saved.delete(isin) : saved.add(isin); persist(); render();
   });
+  $("csv").onclick = downloadCsv;
+  $("share").onclick = () => { navigator.clipboard?.writeText(location.href).then(() => { $("share").textContent = "✓ Lien copié"; setTimeout(() => $("share").textContent = "🔗 Copier le lien de cette vue", 2000); }); };
+  loadView();
   $("reset").onclick = () => { document.querySelectorAll("#filters input[type=search], #filters input[type=number]").forEach(i => i.value = "");
     document.querySelectorAll("#filters select:not(#sort)").forEach(s => s.selectedIndex = 0);
-    $("pea").checked = false; render(); };
+    $("pea").checked = false; sortKey = "category"; sortDir = 1; render(); };
   render();
 });
 </script>
