@@ -4,7 +4,7 @@ categories:
   Or: [GOLD, PHYS.GOLD, PHYSICAL GOLD]
   Yen: [JPY, YEN, "!EQUITY", "!TOPIX", "!NIKKEI", "!MSCI", "!JAPAN", "!BOND", "!GOVT"]
   Actions Monde: [MSCI WORLD, MSCI WLD, ALL-WORLD, ALL WORLD, ACWI, "!EX USA", "!EX-USA", "!EX US", "!EX U.S"]
-  Actions Monde Ex USA: [EX USA, EX-USA, EX US, EX U.S]
+  Actions Monde Ex USA: [EX USA, EX-USA, EX US, EX U.S, "!BOND", "!GOVERNMENT", "!GOVT", "!TREASUR", "!CORP", "!AGGREGATE"]
   Actions USA: [S&P 500, S+P 500, SP500, MSCI USA]  # « S+P 500 » : abréviation Xetra, lue comme « S » et « P 500 »
   Actions Europe: [STOXX EUROPE 600, STX EUR 600, MSCI EUROPE, PRIME EUROPE]
   Actions France: [CAC 40, CAC40]

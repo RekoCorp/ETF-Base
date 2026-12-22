@@ -29,8 +29,13 @@ jobs:
         run: python -m etfbase.update
       - name: Découverte de nouveaux ETF
         run: |
-          # Budget d'appels Yahoo : 250 par jour, 600 le lundi (nouveaux d'abord, puis les plus anciens).
-          if [ "${{ github.event.schedule }}" = "53 4 * * 0,2-6" ]; then B=250; else B=600; fi
+          # 250 chaque jour, 600 le lundi, 150 quand le passage est lancé par une modification
+          # (plusieurs envois rapprochés ne doivent pas déclencher le blocage de Yahoo).
+          case "${{ github.event.schedule }}" in
+            "53 4 * * 0,2-6") B=250 ;;
+            "23 4 * * 1") B=600 ;;
+            *) B=150 ;;
+          esac
           python -m etfbase.discover --budget $B || echo "Découverte en échec, voir logs"
       - name: Sélection automatique des meilleurs ETF
         run: python -m etfbase.select

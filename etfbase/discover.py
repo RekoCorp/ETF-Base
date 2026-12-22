@@ -168,7 +168,8 @@ def main():
     queue = sorted(kept.values(), key=age)
     to_enrich = {c["isin"] for c in queue[:budget]} if not args.no_market else set()
 
-    out = []
+    import time
+    out, enriched_ok, enriched_fail, streak, breaker = [], 0, 0, 0, False
     for c in queue:
         isin, x, old = c["isin"], c["x"], previous.get(c["isin"], {})
         row = {k: v for k, v in old.items() if v != ""}
@@ -178,18 +179,36 @@ def main():
                    sources="+".join(x["sources"]), venues=firds.venue_labels(x["venues"]), cfi=x["cfi"],
                    currency=x["currency"] or old.get("currency", ""),
                    official_name=x["name"] or old.get("official_name", ""))
-        if isin in to_enrich:
+        if isin in to_enrich and breaker:
+            pass   # coupe-circuit déclenché : on garde les données connues, nouvel essai au prochain passage
+        elif isin in to_enrich:
+            time.sleep(0.4)   # rythme poli : Yahoo bloque les rafales
             symbols = list(dict.fromkeys(x["symbols"])) or market.resolve_symbols(isin)
             mk = market.fetch(symbols, settings["market"]["history_period"]) if symbols else {}
             mk.pop("_closes", None)
-            row.update({k: mk.get(k, "") for k in ENRICH})
-            row["ter"] = mk.get("ter_yahoo", "") or old.get("ter", "")
-            if mk.get("long_name"):
-                row["name"] = mk["long_name"]
-            row["enriched_on"] = today
+            if mk:
+                row.update({k: mk.get(k, "") for k in ENRICH})
+                row["ter"] = mk.get("ter_yahoo", "") or old.get("ter", "")
+                if mk.get("long_name"):
+                    row["name"] = mk["long_name"]
+                row["enriched_on"] = today
+                enriched_ok += 1
+                streak = 0
+            else:
+                # Yahoo n'a rien rendu (limite d'appels, panne, ETF inconnu) : on GARDE les données
+                # déjà connues. Une réponse ratée ne doit jamais effacer une donnée valide.
+                # On note la date de l'essai pour passer aux autres ETF au prochain passage.
+                row["enriched_on"] = today
+                enriched_fail += 1
+                streak += 1
+                if streak >= 25:
+                    breaker = True
+                    problems.append("Yahoo : 25 échecs d'affilée, enrichissement arrêté pour ce passage "
+                                    "(limite d'appels probable) ; données déjà connues conservées")
         out.append(row)
     print("Tri :", " | ".join(f"{k} {v}" for k, v in stats.items()))
-    print(f"Yahoo : {len(to_enrich)} ETF enrichis (budget {budget}), "
+    print(f"Yahoo : {enriched_ok} réussis, {enriched_fail} sans réponse (données conservées) "
+          f"sur {len(to_enrich)} prévus (budget {budget}), "
           f"{sum(1 for r in out if not r.get('enriched_on'))} en attente")
     for p in problems:
         print("INCIDENT", p)
@@ -202,7 +221,7 @@ def main():
     lines = [f"# Découverte du {today}", "",
              "Sources : " + ", ".join(f"{k} {v}" for k, v in counts.items()) + (" ; incidents : " + " | ".join(problems) if problems else ""),
              "", "Tri : " + " ; ".join(f"{k} {v}" for k, v in stats.items()), "",
-             f"{len(out)} ETF découverts suivis, {len(to_enrich)} enrichis ce passage, "
+             f"{len(out)} ETF découverts suivis ; Yahoo : {enriched_ok} réussis, {enriched_fail} sans réponse (données conservées) sur {len(to_enrich)} prévus, "
              f"{sum(1 for r in out if not r.get('enriched_on'))} en attente de données.", ""]
     if fresh:
         lines += ["## Nouveaux ETF", ""] + [f"- `{c['isin']}` {c['name']} → {c['suggested_category']}" for c in fresh] + [""]

@@ -10,6 +10,13 @@
   Robotics 4,8 Md€ gagne en Robotique).
 - **Doublons** : une même part écrite de deux façons (« S&P » / « SP », « Screened » / « Scrn »,
   part « S ») ne compte plus pour deux fonds.
+- **Perte de données corrigée** : quand Yahoo ne répondait pas (limite d'appels), le robot effaçait
+  les encours déjà connus ; 178 ETF avaient disparu. Désormais une réponse ratée ne remplace jamais
+  une donnée valide, les appels sont espacés, un coupe-circuit s'arrête après 25 échecs d'affilée,
+  et un passage lancé par une modification n'enrichit que 150 ETF. Données restaurées.
+- **Vérifiés et saisis** : Amundi PEA S&P 500 Acc, BNP Paribas Easy S&P 500 EUR C, Amundi PEA MSCI
+  Europe Acc, BNP Paribas Easy Stoxx Europe 600 EUR C (capitalisants, PEA) ; une obligation « ex-US »
+  ne tombe plus en Actions Monde Ex USA.
 - **Robot** : planification réenregistrée (04:53 et 04:23 UTC) ; le site signale en rouge des
   données de plus de 36 h ; `data.json` toujours revalidé par le navigateur.
 

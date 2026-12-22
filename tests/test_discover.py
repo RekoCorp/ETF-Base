@@ -78,3 +78,18 @@ def test_word_after_ex_never_classifies():
     assert match_category("Amundi Bloomberg Equal-weight Commodity ex Agriculture", cats) != "Agriculture"
     assert match_category("Xtrackers MSCI World ex USA UCITS ETF", cats) == "Actions Monde Ex USA"
     assert match_category("Dimensional Global Ex U.S Core Equity", cats) == "Actions Monde Ex USA"
+
+
+def test_failed_yahoo_answer_never_erases_known_data(monkeypatch, tmp_path):
+    previous = [{"isin": "IE00B4L5Y983", "name": "iShares Core MSCI World UCITS ETF USD (Acc)",
+                 "found_on": "2026-12-01", "enriched_on": "2026-12-01", "aum": "100000000000",
+                 "yahoo_symbol": "EUNL.DE", "perf_1y": "12.0"}]
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    run(monkeypatch, tmp_path, FIRDS, XETRA, previous, ["--budget", "10"])   # prépare les doublures
+    monkeypatch.setattr(discover.market, "fetch", lambda syms, period: {})  # puis Yahoo muet
+    saved = {}
+    monkeypatch.setattr(discover, "save_candidates", lambda r: saved.setdefault("rows", r))
+    discover.main()
+    world = {r["isin"]: r for r in saved["rows"]}["IE00B4L5Y983"]
+    assert world["aum"] == "100000000000" and world["yahoo_symbol"] == "EUNL.DE" and world["perf_1y"] == "12.0"
