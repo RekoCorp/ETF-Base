@@ -1,5 +1,11 @@
 # Historique
 
+## 1.4.0 — 23/12/2026 : l'appli sur l'écran d'accueil
+
+- Bouton **📲 Installer l'appli** à côté du titre, sur téléphone : installation native sur Android,
+  geste expliqué sur iPhone ; il disparaît une fois l'appli installée.
+- Raccourcis sur l'icône (appui long, Android) : ETF éligibles PEA, plus gros fonds, moins chers.
+
 ## 1.3.1 — 23/12/2026 : planification fiable
 
 - GitHub a décalé de 8 h la mise à jour du lundi et sauté celle du mardi. Le robot a maintenant trois

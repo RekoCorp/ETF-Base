@@ -16,7 +16,7 @@ et désigne le meilleur de chaque catégorie, pour le compte-titres et pour le P
 ## La liste : le meilleur ETF de chaque catégorie
 
 <!-- LISTE:DEBUT -->
-_Mise à jour automatique le 23/12/2026 à 11:57 · 33 catégories · 321 ETF retenus sur 1573 examinés._
+_Mise à jour automatique le 23/12/2026 à 12:34 · 33 catégories · 321 ETF retenus sur 1573 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -135,8 +135,12 @@ d'ETF ajoutés sur le dernier mois, et les critères de filtrage appliqués.
 3. **Ta sélection** : ★ sur les ETF que tu suis ; « Télécharger (CSV) » pour les reprendre dans
    Excel ou Google Sheets.
 
-Le site s'installe comme une application (bouton « Installer » sur Android/Chrome/Edge ;
-Partager → « Sur l'écran d'accueil » sur iPhone) et reste lisible hors ligne.
+### Sur téléphone : une icône sur l'écran d'accueil
+
+Touche **📲 Installer l'appli** à côté du titre. Sur Android (Chrome, Edge), l'installation se fait en
+un geste ; sur iPhone, le bouton rappelle le geste de Safari : Partager → « Sur l'écran d'accueil ».
+L'appli s'ouvre alors en plein écran, sans barre d'adresse, et reste lisible hors ligne. Un appui
+long sur l'icône (Android) propose trois raccourcis : **PEA**, **Plus gros fonds**, **Moins chers**.
 
 ## Critères permanents (`config/criteres.yml`)
 

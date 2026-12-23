@@ -19,7 +19,8 @@
   h1 { margin:0; font-size:22px; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .sub { color:var(--mute); margin-top:4px; font-size:13px; }
   a { color:var(--acc); }
-  .install { display:none; font:inherit; font-size:13px; padding:5px 10px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); cursor:pointer; }
+  .install { display:inline-block; vertical-align:middle; font:inherit; font-size:13px; font-weight:600; padding:5px 11px; border-radius:8px; border:0; background:var(--acc); color:var(--bg); cursor:pointer; }
+  .install[hidden] { display:none; }
   .offline { display:none; color:var(--bad); font-size:12px; }
   .panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; padding:0 24px 12px; }
   .panel { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--chip); }
@@ -86,7 +87,7 @@
 </head>
 <body>
 <header>
-  <h1>ETF Base RekoCorp <button class="install" id="install">Installer l'application</button></h1>
+  <h1>ETF Base RekoCorp <button class="install" id="install" type="button" hidden title="Ajoute ETF Base sur l'écran d'accueil : elle s'ouvre en plein écran, comme une appli">📲 Installer l'appli</button></h1>
   <div class="sub" id="gen" style="font-size:14px;color:var(--fg)">Chargement…</div>
   <div class="sub" id="critbox"><b>Critères de filtrage appliqués :</b> <span id="crit"></span></div>
   <div class="sub" id="active"></div>
@@ -245,9 +246,27 @@ function render() {
 
 // Application installable (PC et mobile) + consultation hors ligne.
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install").style.display = "inline-block"; });
-$("install").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install").style.display = "none"; };
+
+// « Installer l'appli » : icône sur l'écran d'accueil, ouverture en plein écran.
+// Android / Chrome / Edge : vraie fenêtre d'installation. iPhone / iPad : Safari n'en a pas,
+// on explique le geste. Le bouton disparaît une fois l'appli installée.
+(() => {
+  const btn = $("install");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let deferred = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  addEventListener("appinstalled", () => { btn.hidden = true; });
+  // Sans fenêtre native (iPhone, Firefox…), on montre quand même le bouton sur téléphone, avec le geste à faire.
+  if (ios || matchMedia("(pointer: coarse)").matches) btn.hidden = false;
+  btn.onclick = async () => {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
+    alert(ios
+      ? "Sur iPhone : touche le bouton Partager (le carré avec une flèche) en bas de Safari, puis « Sur l'écran d'accueil »."
+      : "Ouvre le menu du navigateur (⋮ en haut à droite), puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».");
+  };
+})();
 const showOffline = () => $("offline").style.display = navigator.onLine ? "none" : "block";
 window.addEventListener("online", showOffline); window.addEventListener("offline", showOffline); showOffline();
 $("toggle").onclick = () => { const f = $("filters"); f.classList.toggle("open"); $("toggle").textContent = f.classList.contains("open") ? "Moins de filtres" : "Plus de filtres"; };

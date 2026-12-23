@@ -25,5 +25,41 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "ETF éligibles PEA",
+      "short_name": "PEA",
+      "url": "./#pea=1",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Les plus gros fonds",
+      "short_name": "Plus gros",
+      "url": "./#tri=-aum_eur",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Les moins chers",
+      "short_name": "Moins chers",
+      "url": "./#tri=ter",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
