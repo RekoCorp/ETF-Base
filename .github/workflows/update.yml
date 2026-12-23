@@ -1,8 +1,14 @@
 name: Mise à jour automatique
 on:
+  # GitHub décale (jusqu'à 8 h constatées) ou saute parfois les passages planifiés aux heures
+  # chargées. On prévoit donc plusieurs créneaux : le premier qui passe fait le travail du jour,
+  # les suivants voient la publication du jour et s'arrêtent tout de suite (étape « Mode »).
   schedule:
-    - cron: "23 4 * * 1"         # lundi 04:23 UTC : mise à jour COMPLÈTE (cours, perf, encours de tous les ETF)
-    - cron: "53 4 * * 0,2-6"     # les autres jours 04:53 UTC : recherche des NOUVEAUX ETF seulement
+    - cron: "23 4 * * 1"         # lundi : mise à jour COMPLÈTE (cours, perf, encours de tous les ETF)
+    - cron: "23 13 * * 1"        # lundi : rattrapage de la complète si celle du matin n'est pas passée
+    - cron: "53 4 * * *"         # chaque jour : recherche des NOUVEAUX ETF…
+    - cron: "53 11 * * *"        # … rattrapage
+    - cron: "53 19 * * *"        # … dernier rattrapage
   workflow_dispatch:
   # Quand la sélection ou le code change sur main, on rafraîchit tout de suite.
   push:
@@ -19,38 +25,60 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 50 }   # pour voir les publications du jour (étape Mode)
+      - name: Mode (complète, quotidienne, ou déjà faite aujourd'hui)
+        id: mode
+        run: |
+          S="${{ github.event.schedule }}"
+          case "$S" in
+            "23 4 * * 1"|"23 13 * * 1") MODE=full; B=600; KIND="mise à jour complète" ;;
+            "") MODE=push; B=150; KIND="mise à jour complète" ;;     # modification poussée ou lancement à la main
+            *) MODE=daily; B=250; KIND="nouveaux ETF" ;;
+          esac
+          TODAY=$(date -u +%F); SKIP=false
+          if [ "$MODE" != push ]; then
+            git fetch -q origin main
+            DONE=$(git log origin/main --since="$TODAY 00:00 UTC" --author="ETF-Base (robot)" --format=%s)
+            # Une complète du jour couvre aussi la recherche quotidienne ; l'inverse est faux.
+            if echo "$DONE" | grep -q "data: mise à jour complète $TODAY"; then SKIP=true; fi
+            if [ "$MODE" = daily ] && echo "$DONE" | grep -q "data: nouveaux ETF $TODAY"; then SKIP=true; fi
+          fi
+          echo "Mode $MODE, budget Yahoo $B, déjà fait aujourd'hui : $SKIP"
+          { echo "mode=$MODE"; echo "budget=$B"; echo "kind=$KIND"; echo "skip=$SKIP"; } >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.mode.outputs.skip != 'true'
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
+        if: steps.mode.outputs.skip != 'true'
       - name: Métriques (OpenFIGI + Xetra + Yahoo)
-        if: github.event.schedule != '53 4 * * 0,2-6'
+        if: steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode != 'daily'
         env:
           OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
         run: python -m etfbase.update
       - name: Découverte de nouveaux ETF
+        if: steps.mode.outputs.skip != 'true'
         run: |
-          # 250 chaque jour, 600 le lundi, 150 quand le passage est lancé par une modification
+          # Budget Yahoo : 250 par jour, 600 le lundi, 150 quand le passage vient d'une modification
           # (plusieurs envois rapprochés ne doivent pas déclencher le blocage de Yahoo).
-          case "${{ github.event.schedule }}" in
-            "53 4 * * 0,2-6") B=250 ;;
-            "23 4 * * 1") B=600 ;;
-            *) B=150 ;;
-          esac
-          python -m etfbase.discover --budget $B || echo "Découverte en échec, voir logs"
+          python -m etfbase.discover --budget ${{ steps.mode.outputs.budget }} || echo "Découverte en échec, voir logs"
       - name: Sélection automatique des meilleurs ETF
+        if: steps.mode.outputs.skip != 'true'
         run: python -m etfbase.select
       - run: python -m etfbase.validate
+        if: steps.mode.outputs.skip != 'true'
       - run: python -m etfbase.site
+        if: steps.mode.outputs.skip != 'true'
       # Publication directe : les données arrivent sur main et le site se met à jour tout seul.
       # L'historique git garde chaque version (retour arrière possible à tout moment).
       - name: Publier
+        if: steps.mode.outputs.skip != 'true'
         # À l'épreuve des conflits : si quelqu'un a poussé pendant le passage, on repart de la
         # dernière version de main, on y remet les données fraîches du robot, on régénère la
         # sélection et le site avec le code et les règles les plus récents, puis on publie.
         run: |
           git config user.name "ETF-Base (robot)"
           git config user.email "etf-base@users.noreply.github.com"
-          if [ "${{ github.event.schedule }}" = "53 4 * * 0,2-6" ]; then KIND="nouveaux ETF"; else KIND="mise à jour complète"; fi
+          KIND="${{ steps.mode.outputs.kind }}"
           SAVE="$RUNNER_TEMP/robot"; mkdir -p "$SAVE"
           for f in data/metrics.csv data/candidates.csv data/base_venues.json data/fx.json \
                    data/regime.json data/portfolio_corr.json reports; do

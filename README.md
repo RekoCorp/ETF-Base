@@ -181,11 +181,14 @@ Euronext ────┤      ▼                                               
 ```
 
 **Calendrier** (`.github/workflows/update.yml`) :
-- **chaque jour** vers 04:53 UTC (sauf lundi) : recherche des nouveaux ETF, 250 enrichissements Yahoo ;
-- **chaque lundi** vers 04:23 UTC : mise à jour complète des cours et encours, 600 enrichissements ;
+- **chaque jour** : recherche des nouveaux ETF, 250 enrichissements Yahoo ;
+- **chaque lundi** : mise à jour complète des cours et encours, 600 enrichissements ;
 - **à chaque modification** de `data/etfs.csv`, `config/` ou `etfbase/` : relance immédiate.
 
-GitHub peut décaler les tâches planifiées de quelques heures aux heures chargées ; c'est normal.
+GitHub décale parfois ses tâches planifiées de plusieurs heures, ou en saute une (8 h de retard
+constatées). Le robot a donc plusieurs créneaux : 04:53, 11:53 et 19:53 UTC chaque jour, 04:23 et
+13:23 UTC le lundi. Le premier qui passe fait le travail du jour ; les suivants voient la publication
+du jour et s'arrêtent en quelques secondes.
 Si aucune mise à jour n'a eu lieu depuis plus de 36 h, le site l'affiche en rouge sous le titre.
 Chaque publication est un commit `data: …` : tout l'historique est consultable et réversible.
 
