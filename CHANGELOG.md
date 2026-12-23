@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.1 — 23/12/2026 : planification fiable
+
+- GitHub a décalé de 8 h la mise à jour du lundi et sauté celle du mardi. Le robot a maintenant trois
+  créneaux par jour (deux pour la complète du lundi) ; un créneau s'arrête tout de suite si le travail
+  du jour est déjà publié, sans solliciter Yahoo deux fois.
+
 ## 1.3.0 — 22/12/2026 : audit utilisateurs
 
 Cinq profils d'investisseurs simulés sur leur usage hebdomadaire
