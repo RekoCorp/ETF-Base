@@ -5,13 +5,13 @@
  "tilt": "Or vers le haut de sa fourchette (≤ 35 %), obligations vers le bas (≥ 15 %).",
  "growth": {
   "state": "au-dessus",
-  "gap_pct": 21.0,
-  "as_of": "2026-12-21"
+  "gap_pct": 21.4,
+  "as_of": "2026-12-23"
  },
  "inflation": {
   "state": "au-dessus",
-  "gap_pct": 67.7,
-  "as_of": "2026-12-21"
+  "gap_pct": 66.9,
+  "as_of": "2026-12-23"
  },
  "proxies": {
   "equities": "^GSPC",

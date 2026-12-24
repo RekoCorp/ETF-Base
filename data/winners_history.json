@@ -702,5 +702,167 @@
    "isin": "IE000U58J0M1",
    "name": "iShares Global Clean Energy Transition UCITS ETF USD (Acc)"
   }
+ },
+ "2026-12-24": {
+  "Actions Afrique|CTO": {
+   "isin": "IE00B52XQP83",
+   "name": "iShares MSCI South Africa UCITS ETF"
+  },
+  "Actions Amérique Latine|CTO": {
+   "isin": "IE000QZF7EX2",
+   "name": "iShares MSCI EM Latin America UCITS ETF USD (Acc)"
+  },
+  "Actions Asie Ex-Japon|CTO": {
+   "isin": "IE00B5L8K969",
+   "name": "iShares MSCI EM Asia"
+  },
+  "Actions Chine|CTO": {
+   "isin": "IE00BJ5JPG56",
+   "name": "iShares MSCI China UCITS ETF USD Acc"
+  },
+  "Actions Europe|CTO": {
+   "isin": "IE00B4K48X80",
+   "name": "iShares Core MSCI Europe UCITS ETF"
+  },
+  "Actions Europe|PEA": {
+   "isin": "FR0011550193",
+   "name": "BNP Paribas Easy Stoxx Europe 600 UCITS ETF EUR C"
+  },
+  "Actions France|CTO": {
+   "isin": "LU1681046931",
+   "name": "Amundi CAC 40 UCITS ETF Acc"
+  },
+  "Actions France|PEA": {
+   "isin": "LU1681046931",
+   "name": "Amundi CAC 40 UCITS ETF Acc"
+  },
+  "Actions Inde|CTO": {
+   "isin": "IE00BZCQB185",
+   "name": "iShares MSCI India UCITS ETF"
+  },
+  "Actions Inde|PEA": {
+   "isin": "FR0011869320",
+   "name": "Amundi PEA Inde (MSCI India) UCITS ETF Acc"
+  },
+  "Actions Japon|CTO": {
+   "isin": "IE00BG36TC12",
+   "name": "Xtrackers MSCI Japan ESG UCITS ETF 1C"
+  },
+  "Actions Japon|PEA": {
+   "isin": "FR0013411980",
+   "name": "Amundi PEA Japon (Topix) UCITS ETF"
+  },
+  "Actions Monde Ex USA|CTO": {
+   "isin": "IE0006WW1TQ4",
+   "name": "Xtrackers MSCI World ex USA UCITS ETF"
+  },
+  "Actions Monde|CTO": {
+   "isin": "IE00BK5BQT80",
+   "name": "Vanguard FTSE All-World UCITS ETF (Acc)"
+  },
+  "Actions Monde|PEA": {
+   "isin": "IE0002XZSHO1",
+   "name": "iShares MSCI World Swap PEA UCITS ETF"
+  },
+  "Actions Scandinavie|CTO": {
+   "isin": "LU1681044647",
+   "name": "Amundi MSCI Nordic UCITS ETF"
+  },
+  "Actions USA|CTO": {
+   "isin": "IE00BFMXXD54",
+   "name": "Vanguard S&P 500 UCITS ETF USD Accumulation"
+  },
+  "Actions USA|PEA": {
+   "isin": "FR0011550185",
+   "name": "BNP Paribas Easy S&P 500 UCITS ETF EUR C"
+  },
+  "Agriculture|CTO": {
+   "isin": "IE00B6R52143",
+   "name": "iShares Agribusiness UCITS ETF"
+  },
+  "Cash EUR|CTO": {
+   "isin": "LU0290358497",
+   "name": "Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C"
+  },
+  "Cash EUR|PEA": {
+   "isin": "FR0013346681",
+   "name": "Amundi PEA Euro Court Terme UCITS ETF Acc"
+  },
+  "Cash USD|CTO": {
+   "isin": "LU0321465469",
+   "name": "Xtrackers II USD Overnight Rate Swap UCITS ETF"
+  },
+  "Cuivre|CTO": {
+   "isin": "IE0003Z9E2Y3",
+   "name": "Global X Copper Miners UCITS ETF"
+  },
+  "Dividendes|CTO": {
+   "isin": "IE00BK5BR626",
+   "name": "Vanguard FTSE All-World High Dividend Yield UCITS ETF USD Accumulation"
+  },
+  "Génomique & santé|CTO": {
+   "isin": "IE00BM8R0N95",
+   "name": "Global X Genomics & Biotechnology UCITS ETF USD Acc"
+  },
+  "Immobilier|CTO": {
+   "isin": "IE00BH4GR342",
+   "name": "State Street SPDR Dow Jones Global Real Estate UCITS ETF USD Cap"
+  },
+  "Métaux Industriels|CTO": {
+   "isin": "IE00BDFBTQ78",
+   "name": "VanEck Global Mining UCITS ETF"
+  },
+  "Nucléaire & uranium|CTO": {
+   "isin": "IE000M7V94E1",
+   "name": "VanEck Uranium and Nuclear Technologies UCITS ETF"
+  },
+  "Obligations Europe|CTO": {
+   "isin": "LU1681046261",
+   "name": "Amundi Euro Government Tilted Green Bond UCITS ETF Acc"
+  },
+  "Obligations USA|CTO": {
+   "isin": "LU1920015523",
+   "name": "Xtrackers II US Treasuries 1-3 UCITS ETF 1C"
+  },
+  "Obligations entreprises Europe|CTO": {
+   "isin": "LU0478205379",
+   "name": "Xtrackers EUR Corporate Bond UCITS ETF"
+  },
+  "Obligations souveraines Japon|CTO": {
+   "isin": "LU0952581584",
+   "name": "Xtrackers II Japan Govt Bond UCITS ETF"
+  },
+  "Or|CTO": {
+   "isin": "JE00B1VS3770",
+   "name": "WisdomTree Physical Gold"
+  },
+  "Quantique|CTO": {
+   "isin": "IE0007Y8Y157",
+   "name": "VanEck Quantum Computing UCITS ETF"
+  },
+  "Robotique & automatisation|CTO": {
+   "isin": "IE00BYZK4552",
+   "name": "iShares Automation & Robotics UCITS ETF USD (Acc)"
+  },
+  "Réseau électrique|CTO": {
+   "isin": "IE000O7Q2E56",
+   "name": "Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C"
+  },
+  "Semi-conducteurs & IA|CTO": {
+   "isin": "IE00BMC38736",
+   "name": "VanEck Semiconductor UCITS ETF"
+  },
+  "Spatial|CTO": {
+   "isin": "IE000YU9K6K2",
+   "name": "VanEck Space Innovators UCITS ETF"
+  },
+  "Énergie fossile (pétrole & gaz)|CTO": {
+   "isin": "IE00BM67HM91",
+   "name": "Xtrackers MSCI World Energy UCITS ETF 1C"
+  },
+  "Énergies renouvelables|CTO": {
+   "isin": "IE000U58J0M1",
+   "name": "iShares Global Clean Energy Transition UCITS ETF USD (Acc)"
+  }
  }
 }
