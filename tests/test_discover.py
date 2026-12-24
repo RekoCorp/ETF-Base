@@ -93,3 +93,8 @@ def test_failed_yahoo_answer_never_erases_known_data(monkeypatch, tmp_path):
     discover.main()
     world = {r["isin"]: r for r in saved["rows"]}["IE00B4L5Y983"]
     assert world["aum"] == "100000000000" and world["yahoo_symbol"] == "EUNL.DE" and world["perf_1y"] == "12.0"
+
+
+def test_us_funds_never_reach_yahoo():
+    from etfbase.discover import EUROPE_DOMICILES
+    assert "US" not in EUROPE_DOMICILES and {"IE", "LU", "FR", "DE", "CH", "JE", "XS"} <= EUROPE_DOMICILES

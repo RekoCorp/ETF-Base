@@ -31,6 +31,10 @@ ENRICH = ["aum", "history_start", "perf_1m", "perf_1y", "perf_3y_ann", "perf_5y"
           "vol_1y", "max_drawdown_5y", "yahoo_symbol"]
 
 
+from .isin import EEA
+EUROPE_DOMICILES = EEA | {"CH", "GB", "JE", "GG", "XS"}   # XS, JE, GG : ETC (or, métaux) émis en Europe
+
+
 def _ex(text):
     return re.sub(r"\bEX[\s-]+([A-Z&]+)", r"EX_\1", text.upper())
 
@@ -126,13 +130,19 @@ def main():
 
     # 1) Tri gratuit, sans appel réseau.
     kept, stats = {}, {"univers": len(universe), "hors catégorie": 0, "exclus (levier, crypto, ETN)": 0,
-                       "distribuants": 0, "réservés aux professionnels": 0,
+                       "distribuants": 0, "réservés aux professionnels": 0, "domiciliés hors d'Europe": 0,
                        "autre part du même fonds": 0, "déjà dans ta base": 0}
     for isin, x in universe.items():
         if not is_valid_isin(isin):
             continue
         if isin in known:
             stats["déjà dans ta base"] += 1
+            continue
+        # Fonds américains (US…), canadiens, japonais… cotés en Allemagne ou en Suisse : jamais
+        # UCITS, donc jamais affichés. On les écarte AVANT Yahoo : ils remplissaient la file
+        # d'attente, n'ont aucune cotation européenne, et faisaient sauter le coupe-circuit à tort.
+        if isin[:2] not in EUROPE_DOMICILES:
+            stats["domiciliés hors d'Europe"] += 1
             continue
         name = x["name"] or previous.get(isin, {}).get("name", "")
         if any(w in f" {name.upper()} " for w in EXCLUDE):
@@ -169,7 +179,7 @@ def main():
     to_enrich = {c["isin"] for c in queue[:budget]} if not args.no_market else set()
 
     import time
-    out, enriched_ok, enriched_fail, streak, breaker = [], 0, 0, 0, False
+    out, enriched_ok, enriched_fail, no_listing, streak, breaker = [], 0, 0, 0, 0, False
     for c in queue:
         isin, x, old = c["isin"], c["x"], previous.get(c["isin"], {})
         row = {k: v for k, v in old.items() if v != ""}
@@ -183,8 +193,14 @@ def main():
             pass   # coupe-circuit déclenché : on garde les données connues, nouvel essai au prochain passage
         elif isin in to_enrich:
             time.sleep(0.4)   # rythme poli : Yahoo bloque les rafales
-            symbols = list(dict.fromkeys(x["symbols"])) or market.resolve_symbols(isin)
-            mk = market.fetch(symbols, settings["market"]["history_period"]) if symbols else {}
+            symbols = market.european(list(dict.fromkeys(x["symbols"]))) or market.resolve_symbols(isin)
+            if not symbols:
+                # Yahoo ne connaît aucune cotation européenne de cet ETF : ce n'est pas une panne.
+                row["enriched_on"] = today
+                no_listing += 1
+                out.append(row)
+                continue
+            mk = market.fetch(symbols, settings["market"]["history_period"])
             mk.pop("_closes", None)
             if mk:
                 row.update({k: mk.get(k, "") for k in ENRICH})
@@ -207,7 +223,8 @@ def main():
                                     "(limite d'appels probable) ; données déjà connues conservées")
         out.append(row)
     print("Tri :", " | ".join(f"{k} {v}" for k, v in stats.items()))
-    print(f"Yahoo : {enriched_ok} réussis, {enriched_fail} sans réponse (données conservées) "
+    print(f"Yahoo : {enriched_ok} réussis, {enriched_fail} sans réponse (données conservées), "
+          f"{no_listing} sans cotation européenne connue, "
           f"sur {len(to_enrich)} prévus (budget {budget}), "
           f"{sum(1 for r in out if not r.get('enriched_on'))} en attente")
     for p in problems:
@@ -221,7 +238,7 @@ def main():
     lines = [f"# Découverte du {today}", "",
              "Sources : " + ", ".join(f"{k} {v}" for k, v in counts.items()) + (" ; incidents : " + " | ".join(problems) if problems else ""),
              "", "Tri : " + " ; ".join(f"{k} {v}" for k, v in stats.items()), "",
-             f"{len(out)} ETF découverts suivis ; Yahoo : {enriched_ok} réussis, {enriched_fail} sans réponse (données conservées) sur {len(to_enrich)} prévus, "
+             f"{len(out)} ETF découverts suivis ; Yahoo : {enriched_ok} réussis, {enriched_fail} sans réponse (données conservées), {no_listing} sans cotation européenne connue, sur {len(to_enrich)} prévus, "
              f"{sum(1 for r in out if not r.get('enriched_on'))} en attente de données.", ""]
     if fresh:
         lines += ["## Nouveaux ETF", ""] + [f"- `{c['isin']}` {c['name']} → {c['suggested_category']}" for c in fresh] + [""]

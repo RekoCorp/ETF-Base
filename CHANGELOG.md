@@ -1,5 +1,13 @@
 # Historique
 
+## 1.4.1 — 24/12/2026 : la découverte enrichit à nouveau
+
+- Faux « Yahoo bloqué » : Yahoo répondait (cours de 106 des 114 ETF de la base actualisés), mais la
+  file d'attente de la découverte était remplie de 345 fonds hors d'Europe (US, CA, HK…), jamais
+  affichables et sans cotation européenne ; 25 échecs d'affilée faisaient sauter le coupe-circuit.
+  Ils sont écartés dès le tri gratuit, et « aucune cotation européenne connue » n'est plus compté
+  comme une panne.
+
 ## 1.4.0 — 23/12/2026 : l'appli sur l'écran d'accueil
 
 - Bouton **📲 Installer l'appli** à côté du titre, sur téléphone : installation native sur Android,
