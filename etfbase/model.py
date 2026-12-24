@@ -1,4 +1,4 @@
-"""Lecture/écriture des deux tables.
+"""Lecture et écriture des fichiers de data/ (base curée, métriques, ETF découverts).
 
 - data/etfs.csv    : table CURÉE, éditée par un humain (toi). Le robot ne la modifie jamais.
 - data/metrics.csv : table AUTOMATIQUE, réécrite à chaque mise à jour.

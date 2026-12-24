@@ -1,14 +1,16 @@
 # Faire évoluer ETF Base
 
 Toute modification poussée sur `main` relance le robot : le site est à jour quelques minutes après.
-Avant de pousser : `python -m pytest -q` et `python -m etfbase.validate` doivent afficher 0 erreur
-(la CI le vérifie aussi).
+Avant de pousser, voir la section [Code](#code) : la CI refait les mêmes vérifications.
 
 ## Ajouter un ETF à la main
 
 La découverte est automatique, mais tu peux forcer un ETF dans `data/etfs.csv` : une ligne avec au
-minimum `isin`, `name`, `category`, `asset_type` (ETF ou ETC), `pea` (oui/non), `ter`, `status`
-(`active`). Il devra quand même passer les critères permanents pour apparaître.
+minimum `isin`, `name`, `category` (une catégorie de `config/categories.yml`), `asset_type` (`ETF`
+ou `ETC`), `pea` (`true` ou `false`), `ter` (en %, ex. `0.20`) et `status` (`active`). Colonnes
+facultatives, à remplir seulement après vérification sur le DIC : `distribution` (`capitalisant` ou
+`distribuant`), `replication` (`physique` ou `synthétique`). Il devra quand même passer les critères
+permanents pour apparaître. `python -m etfbase.validate` signale toute faute de format.
 
 ## Corriger un encours faux ou manquant
 
@@ -18,14 +20,16 @@ l'émetteur et renseigne dans `data/etfs.csv` :
 - `aum_manual_eur` : l'encours en euros (ex. `683000000`) ;
 - `aum_manual_date` : la date du chiffre (`AAAA-MM-JJ`).
 
-Ce chiffre passe avant Yahoo. Mets-le à jour de temps en temps : il n'évolue pas tout seul.
+Ce chiffre passe avant Yahoo. Il n'évolue pas tout seul : `reports/a-verifier.md` le signale au bout
+d'un an, et il n'est plus utilisé au bout de 18 mois.
 
 ## Changer une règle
 
 - Critères d'entrée : `config/criteres.yml` (ex. `encours_min_eur`).
 - Règle du meilleur, mots « monde / zone / pays » : `config/selection.yml`.
 - Classement en catégories : `config/categories.yml`. Les catégories sont testées dans l'ordre ;
-  `A+B` exige tous les mots, `!MOT` exclut la catégorie.
+  `A+B` exige tous les mots, `!MOT` exclut la catégorie, et un mot placé juste après « ex » ne
+  classe jamais (« MSCI EM ex China » n'entre pas dans Actions Chine).
 
 ## Signaler une erreur
 

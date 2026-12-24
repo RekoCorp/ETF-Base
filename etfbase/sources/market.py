@@ -79,7 +79,7 @@ def history(symbol, period):
 def fetch(symbol_candidates, period, enough_rows=2520):
     """Essaie chaque cotation et garde celle dont l'historique est le plus long : la première
     trouvée est souvent une cotation récente (ex. un listing Paris ouvert il y a un an),
-    ce qui fausse la perf longue et le critère d'ancienneté (ch. 69)."""
+    ce qui fausse la perf longue."""
     import yfinance as yf  # import local : la validation/les tests n'en dépendent pas
     best_sym, best_hist, best_t = None, None, None
     for sym in european(symbol_candidates):

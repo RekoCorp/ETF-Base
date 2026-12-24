@@ -121,7 +121,7 @@ Choisi par le robot : le plus **diversifié**, puis le plus **gros fonds**, puis
 | PEA | Éligible au PEA |
 | Réplication | Physique ou synthétique (swap) |
 | Change | Part couverte ou non contre le risque de change |
-| Frais % | Frais courants annuels (TER) |
+| Frais % | Frais courants annuels (TER) ; **en vert** : le moins cher de sa catégorie ; « — » si aucune source gratuite ne le donne |
 
 Filtres : recherche (tous les mots tapés), catégorie, devise, PEA, et sous « Plus de filtres » :
 émetteur, type (ETF/ETC), frais maximum. Tri d'un clic sur chaque en-tête ; aide au survol de chaque
@@ -172,25 +172,30 @@ création du fonds et ne change pas avec le temps.
 ## Comment ça marche
 
 ```
-             ┌──────────── GitHub Actions (aucun serveur à toi) ────────────┐
-ESMA FIRDS ──┤                                                              │
-Xetra ───────┤  discover : fusion par ISIN (zéro doublon), tri gratuit      │
-SIX Suisse ──┤      │                                                       │
-Euronext ────┤      ▼                                                       │
-             │  Yahoo / OpenFIGI : cours, encours, frais (budget d'appels)  │
-             │      ▼                                                       │
-             │  criteria : critères permanents + encours ≥ 100 M€           │
-             │      ▼                                                       │
-             │  select : meilleur CTO / PEA par catégorie                   │
-             │      ▼                                                       │
-             │  site : génère docs/ → publié sur GitHub Pages               │
-             └──────────────────────────────────────────────────────────────┘
+             ┌──────────────── GitHub Actions (aucun serveur à toi) ────────────────┐
+ESMA FIRDS ──┤  discover : fusion par ISIN (zéro doublon), tri gratuit (catégorie,  │
+Xetra ───────┤             domicile européen, capitalisant, ouvert aux particuliers)│
+SIX Suisse ──┤      │      puis Yahoo pour les nouveaux / les plus anciens (budget)  │
+Euronext ────┤      │                                                               │
+OpenFIGI ────┤  update : cours et encours des ETF de ta base (lundi et modifications)│
+Yahoo ───────┤      ▼                                                               │
+             │  pool : LA liste unique → critères permanents, encours ≥ 100 M€,     │
+             │         une seule part par fonds                                     │
+             │      ▼                                                               │
+             │  select : meilleur compte-titres / PEA de chaque catégorie           │
+             │      ▼                                                               │
+             │  site : docs/ (GitHub Pages), flux RSS, LISTE.md, README             │
+             └──────────────────────────────────────────────────────────────────────┘
 ```
 
 **Calendrier** (`.github/workflows/update.yml`) :
 - **chaque jour** : recherche des nouveaux ETF, 250 enrichissements Yahoo ;
 - **chaque lundi** : mise à jour complète des cours et encours, 600 enrichissements ;
-- **à chaque modification** de `data/etfs.csv`, `config/` ou `etfbase/` : relance immédiate.
+- **à chaque modification** de `data/etfs.csv`, `config/`, `etfbase/` ou du fichier du robot :
+  relance immédiate, complète, limitée à 150 enrichissements (pour ne pas lasser Yahoo).
+
+Une réponse ratée ou incomplète de Yahoo ne remplace jamais une donnée connue, champ par champ ; après
+25 échecs d'affilée, le robot arrête de le solliciter pour ce passage.
 
 GitHub décale parfois ses tâches planifiées de plusieurs heures, ou en saute une (8 h de retard
 constatées). Le robot a donc plusieurs créneaux : 04:53, 11:53 et 19:53 UTC chaque jour, 04:23 et
@@ -276,6 +281,12 @@ python -m etfbase.site         # génère docs/ ; ouvrir docs/index.html via un 
 
 Configuration GitHub (déjà faite) : *Settings → Pages* sur `main` / `docs`, Actions autorisées à
 écrire. Optionnel : clé gratuite openfigi.com en secret `OPENFIGI_API_KEY`.
+
+## Statut et licence
+
+**Version 2.0.0 (24/12/2026), en production.** Le projet est complet : il n'a besoin que de l'entretien
+trimestriel ci-dessus. Licence : pas encore choisie par le propriétaire ; en attendant, le code reste
+consultable mais sa réutilisation n'est pas autorisée par défaut.
 
 Pour ajouter un ETF à la main, corriger un encours ou changer une règle : voir
 [CONTRIBUTING.md](CONTRIBUTING.md). Historique des changements : [CHANGELOG.md](CHANGELOG.md). Audit utilisateurs :

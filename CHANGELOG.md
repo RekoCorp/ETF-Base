@@ -1,5 +1,13 @@
 # Historique
 
+## 2.0.1 — 24/12/2026 : documentation finale
+
+- README : schéma de fonctionnement à jour (liste unique `pool.py`, mise à jour de la base),
+  déclencheurs et budgets complets, frais en vert expliqués, section « Statut et licence ».
+- CONTRIBUTING : format exact des colonnes de `data/etfs.csv` (`pea` vaut `true`/`false`, pas
+  oui/non), durée de validité d'un encours saisi, règle du « ex » dans les catégories.
+- Dernières mentions de l'ancienne méthode LA LADA retirées du code.
+
 ## 2.0.0 — 24/12/2026 : version finale, prête pour la durée
 
 - **Une seule liste** : `pool.py` construit une fois les ETF retenus ; la sélection et le site en
