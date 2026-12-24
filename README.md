@@ -16,7 +16,7 @@ et désigne le meilleur de chaque catégorie, pour le compte-titres et pour le P
 ## La liste : le meilleur ETF de chaque catégorie
 
 <!-- LISTE:DEBUT -->
-_Mise à jour automatique le 24/12/2026 à 11:50 · 32 catégories · 276 ETF retenus sur 1230 examinés._
+_Mise à jour automatique le 24/12/2026 à 11:51 · 33 catégories · 321 ETF retenus sur 1229 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -49,10 +49,11 @@ _Mise à jour automatique le 24/12/2026 à 11:50 · 32 catégories · 276 ETF re
 | Métaux Industriels | Compte-titres | [VanEck Global Mining UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BDFBTQ78) | `IE00BDFBTQ78` | 1,8 Md€ | 0,50 % | Physique | USD | 8 ans | +12,7 % | -40,0 % |
 | Nucléaire & uranium | Compte-titres | [VanEck Uranium and Nuclear Technologies UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE000M7V94E1) | `IE000M7V94E1` | 1,5 Md€ | 0,55 % | Physique | USD | 3 ans | — | -48,3 % |
 | Obligations Europe | Compte-titres | [Amundi Euro Government Tilted Green Bond UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=LU1681046261) | `LU1681046261` | 3,8 Md€ | 0,14 % | Physique | EUR | 8 ans | — | -22,9 % |
+| Obligations USA | Compte-titres | [Xtrackers II US Treasuries 1-3 UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=LU1920015523) | `LU1920015523` | 182 M€ | 0,06 % | Physique | USD | 5 ans | — | -13,6 % |
 | Obligations entreprises Europe | Compte-titres | [Xtrackers EUR Corporate Bond UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0478205379) | `LU0478205379` | 4,7 Md€ | 0,12 % | Physique | EUR | 16 ans | +0,2 % | -17,2 % |
 | Obligations souveraines Japon | Compte-titres | [Xtrackers II Japan Govt Bond UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0952581584) | `LU0952581584` | 683 M€ | 0,15 % | Physique | JPY | 13 ans | -10,0 % | -55,7 % |
 | Or | Compte-titres | [WisdomTree Physical Gold](https://www.justetf.com/fr/etf-profile.html?isin=JE00B1VS3770) | `JE00B1VS3770` | 6,2 Md€ | 0,39 % | Physique | EUR | 18 ans | +15,8 % | -37,2 % |
-| Quantique | Compte-titres | [WisdomTree Quantum Computing UCITS ETF - USD Acc](https://www.justetf.com/fr/etf-profile.html?isin=IE000W8WMSL2) | `IE000W8WMSL2` | 270 M€ | 0,50 % | Physique | USD | ⚠️ 1 an | — | -44,2 % |
+| Quantique | Compte-titres | [VanEck Quantum Computing UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0007Y8Y157) | `IE0007Y8Y157` | 665 M€ | 0,55 % | Physique | USD | ⚠️ 1 an | — | -40,4 % |
 | Robotique & automatisation | Compte-titres | [iShares Automation & Robotics UCITS ETF USD (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE00BYZK4552) | `IE00BYZK4552` | 4,8 Md€ | 0,40 % | Physique | USD | 10 ans | — | -35,5 % |
 | Réseau électrique | Compte-titres | [Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=IE000O7Q2E56) | `IE000O7Q2E56` | 155 M€ | — | Physique | USD | ⚠️ < 1 an | — | -25,5 % |
 | Semi-conducteurs & IA | Compte-titres | [VanEck Semiconductor UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BMC38736) | `IE00BMC38736` | 6,3 Md€ | 0,35 % | Physique | USD | 6 ans | +26,4 % | -39,4 % |
@@ -98,8 +99,6 @@ _Mise à jour automatique le 24/12/2026 à 11:50 · 32 catégories · 276 ETF re
 - 22/12 · Réseau électrique (compte-titres) : **Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C** remplace First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF
 - 22/12 · Spatial (compte-titres) : **VanEck Space Innovators UCITS ETF** remplace iShares Global Aerospace & Defence UCITS ETF USD (Acc)
 - 22/12 · Yen (compte-titres) : Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc n'est plus retenu, plus de gagnant
-- 24/12 · Obligations USA (compte-titres) : Xtrackers II US Treasuries 1-3 UCITS ETF 1C n'est plus retenu, plus de gagnant
-- 24/12 · Quantique (compte-titres) : **WisdomTree Quantum Computing UCITS ETF - USD Acc** remplace VanEck Quantum Computing UCITS ETF
 
 Choisi par le robot : le plus **diversifié**, puis le plus **gros fonds**, puis les frais les plus bas (voir [la règle](#le-meilleur-de-chaque-catégorie-configselectionyml)). ⚠️ = moins de 3 ans d'historique. Performances passées en euros de la cotation suivie, sans garantie pour l'avenir. Tous les ETF et leurs filtres : **[le site](https://rekocorp.github.io/ETF-Base/)**.
 <!-- LISTE:FIN -->

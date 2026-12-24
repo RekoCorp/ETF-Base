@@ -98,3 +98,12 @@ def test_failed_yahoo_answer_never_erases_known_data(monkeypatch, tmp_path):
 def test_us_funds_never_reach_yahoo():
     from etfbase.discover import EUROPE_DOMICILES
     assert "US" not in EUROPE_DOMICILES and {"IE", "LU", "FR", "DE", "CH", "JE", "XS"} <= EUROPE_DOMICILES
+
+
+def test_partial_yahoo_answer_keeps_known_fund_size():
+    from etfbase.model import merge_known
+    old = {"aum": "5000000000", "perf_1y": "10.0", "yahoo_symbol": "EUNL.DE"}
+    fresh = {"aum": "", "perf_1y": "12.0", "yahoo_symbol": "EUNL.DE", "vol_1y": "14.0"}
+    out = merge_known(old, fresh)
+    assert out["aum"] == "5000000000"           # Yahoo a omis l'encours : on garde le connu
+    assert out["perf_1y"] == "12.0" and out["vol_1y"] == "14.0"   # le neuf non vide remplace

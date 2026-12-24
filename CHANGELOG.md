@@ -12,6 +12,9 @@
   (avertissement dès 12 mois) ; `reports/a-verifier.md` liste ce qu'il faut revérifier.
 - **Dépendances suivies** : Dependabot propose chaque mois les mises à jour (dont yfinance) ; la CI
   ajoute une analyse statique et reconstruit sélection et site sur les données du dépôt.
+- **Fusion champ par champ** : quand Yahoo répond sans l'encours (il omet parfois ce champ), la
+  valeur connue est gardée ; avant, 59 ETF découverts et 5 de la base avaient perdu leur encours au
+  premier passage de la 2.0.0. Données restaurées, test ajouté.
 - Bug corrigé avant publication : constante de bourses effacée par le nettoyage (l'analyse statique
   l'a trouvée), désormais couverte par un test.
 

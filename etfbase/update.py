@@ -7,7 +7,7 @@ import argparse
 import datetime as dt
 import yaml
 from . import CONFIG, REPORTS
-from .model import load_curated, load_metrics, save_metrics
+from .model import load_curated, load_metrics, merge_known, save_metrics
 from .sources import openfigi, xetra, market
 
 
@@ -79,7 +79,7 @@ def main():
                 mk = market.fetch(market.resolve_symbols(r["isin"]), cfg["market"]["history_period"])
             if mk:
                 mk.pop("_closes", None)
-                m.update(mk)
+                m = merge_known(m, mk)
             else:
                 problems.append(f"Pas de cours Yahoo pour {isin} {r['name']}")
         m["updated_at"] = today

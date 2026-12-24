@@ -55,6 +55,17 @@ def _drop_us_twin(r):
     return r
 
 
+def merge_known(old, fresh):
+    """Fusionne une réponse de source dans les données connues, champ par champ : une valeur
+    vide (Yahoo omet parfois l'encours ou les frais d'un passage à l'autre) ne remplace JAMAIS
+    une valeur déjà connue. Une valeur nouvelle non vide remplace l'ancienne."""
+    out = dict(old)
+    for k, v in fresh.items():
+        if v not in ("", None) or k not in out:
+            out[k] = v
+    return out
+
+
 def load_metrics():
     return {r["isin"]: _drop_us_twin(r) for r in _read(DATA / "metrics.csv")}
 

@@ -17,7 +17,7 @@ import datetime as dt
 import yaml
 from . import CONFIG
 from .isin import is_valid_isin
-from .model import load_curated, load_candidates, save_candidates
+from .model import load_curated, load_candidates, merge_known, save_candidates
 from .dedupe import fund_key, is_accumulating
 from .sources import xetra, euronext, firds, six, market
 
@@ -203,7 +203,7 @@ def main():
             mk = market.fetch(symbols, settings["market"]["history_period"])
             mk.pop("_closes", None)
             if mk:
-                row.update({k: mk.get(k, "") for k in ENRICH})
+                row = merge_known(row, {k: mk.get(k, "") for k in ENRICH})
                 row["ter"] = mk.get("ter_yahoo", "") or old.get("ter", "")
                 if mk.get("long_name"):
                     row["name"] = mk["long_name"]
