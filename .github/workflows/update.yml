@@ -81,7 +81,7 @@ jobs:
           KIND="${{ steps.mode.outputs.kind }}"
           SAVE="$RUNNER_TEMP/robot"; mkdir -p "$SAVE"
           for f in data/metrics.csv data/candidates.csv data/base_venues.json data/fx.json \
-                   data/regime.json data/portfolio_corr.json reports; do
+                   reports; do
             [ -e "$f" ] && cp -r --parents "$f" "$SAVE"
           done
           for attempt in 1 2 3 4 5; do

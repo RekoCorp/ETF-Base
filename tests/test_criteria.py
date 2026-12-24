@@ -3,8 +3,11 @@ from etfbase import criteria
 CRIT = criteria.load()
 
 
-def ok(isin, name, role, atype="ETF", dist="", cfi=""):
-    return criteria.check(dict(isin=isin, name=name, asset_type=atype, distribution_manual=dist, cfi=cfi), role, CRIT)
+def ok(isin, name, category, atype="ETF", dist="", cfi=""):
+    # « Obligations d'État » : la brique ; on prend l'une de ses catégories (config/criteres.yml).
+    category = {"Obligations d'État": "Obligations Europe"}.get(category, category)
+    return criteria.check(dict(isin=isin, name=name, category=category, asset_type=atype,
+                               distribution_manual=dist, cfi=cfi), CRIT)
 
 
 def test_structure():

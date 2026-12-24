@@ -43,43 +43,7 @@ def _metrics_from_closes(closes, volumes):
     }
 
 
-def correlation(closes, bench_closes, weeks=52):
-    """Corrélation des rendements hebdomadaires sur 1 an (hebdo : neutralise les décalages
-    horaires entre places de cotation)."""
-    if closes is None or bench_closes is None:
-        return ""
-    def weekly(c):
-        c = c.dropna().copy()
-        c.index = c.index.tz_localize(None) if getattr(c.index, "tz", None) else c.index
-        return c.resample("W-FRI").last().pct_change().dropna()
-    a, b = weekly(closes), weekly(bench_closes)
-    joined = a.to_frame("a").join(b.to_frame("b"), how="inner").iloc[-weeks:]
-    if len(joined) < 26:
-        return ""
-    return round(float(joined["a"].corr(joined["b"])), 2)
-
-
-def portfolio_closes(positions, period):
-    """Indice synthétique du portefeuille : rendements quotidiens pondérés, rebalancé chaque jour."""
-    import pandas as pd
-    def w(p):
-        return float(p.get("value_eur") or p.get("weight") or 0)
-    total = sum(w(p) for p in positions) or 0
-    if total <= 0:
-        return None
-    rets = []
-    for p in positions:
-        c = history(p["symbol"], period)
-        if c is None:
-            return None  # une position manquante fausserait tout : on préfère ne rien afficher
-        c.index = c.index.tz_localize(None) if getattr(c.index, "tz", None) else c.index
-        c.index = c.index.normalize()
-        rets.append(c.pct_change().rename(p["symbol"]) * w(p) / total)
-    # La crypto cote 7 j/7 : on ne garde que les jours communs à toutes les positions.
-    port = pd.concat(rets, axis=1, join="inner").dropna().sum(axis=1)
-    return (1 + port).cumprod()
-
-
+# Ordre de préférence des bourses quand Yahoo propose plusieurs cotations d'un même ETF.
 PREFERRED = (".DE", ".PA", ".AS", ".MI", ".F", ".L", ".SW")
 
 

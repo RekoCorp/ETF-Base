@@ -27,23 +27,6 @@ def test_metrics_math():
     assert m["avg_volume_3m"] == 1000
 
 
-def test_correlation_identical_series_is_one():
-    idx = pd.date_range("2025-01-01", periods=400, freq="B")
-    import numpy as np
-    c = pd.Series(100 * np.cumprod(1 + np.random.default_rng(0).normal(0, 0.01, 400)), index=idx)
-    assert market.correlation(c, c) == 1.0
-    assert market.correlation(c, None) == ""
-
-
-def test_correlation_handles_7_day_crypto_vs_5_day_etf():
-    import numpy as np
-    rng = np.random.default_rng(1)
-    days7 = pd.date_range("2025-01-01", periods=560, freq="D")
-    crypto = pd.Series(100 * np.cumprod(1 + rng.normal(0, 0.02, 560)), index=days7)
-    etf = crypto[crypto.index.dayofweek < 5]          # même actif, coté en semaine seulement
-    assert market.correlation(etf, crypto) > 0.95
-
-
 def test_category_and_keywords():
     import yaml
     from etfbase import CONFIG
@@ -115,3 +98,15 @@ def test_six_keeps_only_etfs():
     out = six.parse(text)
     assert list(out) == ["IE000T9NSP89"]
     assert out["IE000T9NSP89"]["mnemonic"] == "UHEB" and out["IE000T9NSP89"]["venues"] == {"XSWX"}
+
+
+def test_resolve_symbols_keeps_european_listings_in_preferred_order(monkeypatch):
+    import sys
+    import types
+    from etfbase.sources import market
+
+    class Search:
+        def __init__(self, isin, max_results=10):
+            self.quotes = [{"symbol": s} for s in ("SMH", "SMH.L", "VVSM.DE", "SMH.MI")]
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Search=Search))
+    assert market.resolve_symbols("IE00BMC38736") == ["VVSM.DE", "SMH.MI", "SMH.L"]

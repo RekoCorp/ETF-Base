@@ -118,9 +118,16 @@ def buyable_in_france(row):
     return True
 
 
-def check(row, role, crit):
+def physical_required(category, crit):
+    """Vrai si la catégorie fait partie des « briques » où la réplication physique est exigée."""
+    groups = crit.get("replication_physique_pour") or {}
+    return any(category in cats for cats in groups.values())
+
+
+def check(row, crit):
     """Renvoie la liste des critères permanents non remplis (vide = l'ETF entre)."""
     reasons = []
+    category = row.get("category", "")
     up = f" {(row.get('name') or '').upper()} "
     if any(w in up for w in CRYPTO_WORDS):
         return ["crypto exclue"]
@@ -138,7 +145,7 @@ def check(row, role, crit):
             reasons.append("fonds américain, pas UCITS")
         elif atype == "ETF" and dom not in EEA and dom not in ("JE", "GB", "XS", "CH"):
             reasons.append(f"fonds domicilié hors d'Europe ({dom}), pas UCITS")
-        elif atype == "ETP crypto" or role == "Crypto":
+        elif atype == "ETP crypto":
             reasons.append("ETP crypto : dette de l'émetteur, pas un fonds")
         elif atype == "ETC" or dom in ("JE", "GB", "XS", "CH"):
             if crit["structure"] == "ucits_seulement":
@@ -147,8 +154,8 @@ def check(row, role, crit):
                 reasons.append("ETC non adossé à du physique (contrats à terme ou swap)")
     if ("FUTURE" in up or " ETC" in up) and not is_physical_etc(name):
         reasons.append("ETC non adossé à du physique (contrats à terme ou swap)")
-    if role in (crit.get("replication_physique_pour") or []) and (is_synthetic(name) or (row.get("replication_manual") or "").lower() == "synthétique"):
-        reasons.append(f"réplication synthétique refusée pour la brique {role}")
+    if physical_required(category, crit) and (is_synthetic(name) or (row.get("replication_manual") or "").lower() == "synthétique"):
+        reasons.append(f"réplication synthétique refusée pour {category}")
     if crit.get("distribution") == "capitalisant":
         acc = distribution(row)
         if acc is False:

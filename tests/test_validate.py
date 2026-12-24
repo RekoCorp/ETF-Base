@@ -28,3 +28,12 @@ def test_etc_cannot_be_pea():
 def test_duplicate_and_bad_ter():
     errors, _ = check([BASE, dict(BASE, ter="12")], CATS, REGS)
     assert any("double" in e for e in errors) and any("TER" in e for e in errors)
+
+
+def test_old_manual_fund_size_expires():
+    import datetime as dt
+    from etfbase.pool import manual_aum_fresh
+    today = dt.date(2028, 12, 1)
+    assert manual_aum_fresh("2027-12-01", today)
+    assert not manual_aum_fresh("2026-12-01", today)
+    assert not manual_aum_fresh("", today)

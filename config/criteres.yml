@@ -2,10 +2,14 @@
 # Ne portent que sur ce qui est fixé à la création d'un ETF et ne bouge pas avec le temps :
 # structure juridique, domicile, réplication, distribution, couverture de change.
 # (Frais, encours, performance changent : ils servent au classement, pas à l'entrée.)
-# À amender selon la procédure de la Constitution (LA LADA ch. 67) : 30 jours de carence.
+# Les changer change la liste : fais-le rarement, et note la raison dans CHANGELOG.md.
 date: 2026-12-20
 structure: ucits_et_etc_physiques   # UCITS + ETC adossés à du physique ; fonds US et ETP crypto exclus
-replication_physique_pour: [Or, "Obligations d'État"]   # synthétique (swap) accepté ailleurs, dont actions PEA
+# Réplication physique exigée pour ces briques (catégories de config/categories.yml) ;
+# synthétique (swap) accepté ailleurs, dont les actions PEA.
+replication_physique_pour:
+  Or: [Or]
+  "Obligations d'État": [Obligations Europe, Obligations USA, Obligations mondiales, Obligations souveraines Japon]
 distribution: capitalisant          # uniquement les parts dont la capitalisation est CONFIRMÉE (registre ESMA, ta base ou nom)
 couverture_change: afficher         # parts couvertes et non couvertes gardées, colonne « Change » affichée
 achetable_france: true              # part ouverte aux particuliers (CFI), cotée en France ou sur une plateforme UE ou suisse

@@ -11,6 +11,10 @@ from .model import load_curated, STATUSES, CURATED_FIELDS
 
 from .criteria import is_pea_name
 
+# Un encours saisi à la main vieillit : au-delà de 18 mois, il n'est plus utilisé (le site
+# repasse sur Yahoo, ou cache l'ETF si Yahoo ne sait pas), pour ne jamais afficher un chiffre périmé.
+MANUAL_AUM_MAX_DAYS = 548
+
 
 def check(rows, categories, regions):
     errors, warnings = [], []
@@ -40,6 +44,20 @@ def check(rows, categories, regions):
                 errors.append(f"{where}: aum_manual_eur doit être un nombre en euros")
             if not r.get("aum_manual_date"):
                 errors.append(f"{where}: aum_manual_date obligatoire avec un encours saisi à la main")
+            else:
+                import datetime as _dt
+                try:
+                    age = (_dt.date.today() - _dt.date.fromisoformat(r["aum_manual_date"])).days
+                except ValueError:
+                    errors.append(f"{where}: aum_manual_date doit être une date AAAA-MM-JJ")
+                else:
+                    if age < -1:
+                        errors.append(f"{where}: aum_manual_date dans le futur")
+                    elif age > MANUAL_AUM_MAX_DAYS:
+                        warnings.append(f"{where}: encours saisi il y a {age // 30} mois, plus utilisé "
+                                        "(trop ancien) : relève le chiffre actuel chez l'émetteur")
+                    elif age > 365:
+                        warnings.append(f"{where}: encours saisi il y a plus d'un an : à revérifier")
         if r.get("replication", "") not in ("", "physique", "synthétique"):
             errors.append(f"{where}: replication doit valoir physique, synthétique ou rester vide")
         if r.get("distribution", "") not in ("", "capitalisant", "distribuant"):
@@ -75,6 +93,12 @@ def main():
     for e in errors:
         print("ERREUR", e)
     print(f"{len(errors)} erreur(s), {len(warnings)} avertissement(s)")
+    from . import REPORTS
+    REPORTS.mkdir(exist_ok=True)
+    body = ["# À vérifier dans data/etfs.csv", "",
+            "Écrit par le robot à chaque passage.", ""]
+    body += [f"- ❌ {e}" for e in errors] + [f"- ⚠️ {w}" for w in warnings] or ["Rien à vérifier. ✅"]
+    (REPORTS / "a-verifier.md").write_text("\n".join(body) + "\n", encoding="utf-8")
     sys.exit(1 if errors else 0)
 
 

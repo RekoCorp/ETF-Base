@@ -34,6 +34,14 @@ source qui le prouve.
 
 ## Code
 
-Python 3.12. Chaque source est un module de `etfbase/sources/` qui doit échouer proprement
-(message clair, jamais de plantage du passage complet). Toute règle nouvelle s'accompagne d'un test
-dans `tests/`.
+Python 3.12. Avant de pousser : `python -m pyflakes etfbase tests`, `python -m etfbase.validate`
+et `python -m pytest -q` (la CI fait les trois, puis reconstruit la sélection et le site).
+
+Trois règles pour que le projet reste cohérent dans le temps :
+
+1. **Une seule liste.** `etfbase/pool.py` construit les lignes une fois (critères, encours, une part
+   par fonds). La sélection et le site partent de là ; ne recalcule jamais un filtre ailleurs.
+2. **Une source qui échoue ne casse rien.** Chaque module de `etfbase/sources/` renvoie un message
+   clair au lieu de planter, et une réponse vide ne remplace jamais une donnée connue.
+3. **Les règles vivent dans `config/`**, pas dans le code ; toute règle nouvelle vient avec un test
+   dans `tests/` et une ligne dans `CHANGELOG.md`.

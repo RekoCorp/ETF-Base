@@ -65,8 +65,6 @@
   .pick { display:inline-block; padding:1px 6px; border-radius:6px; font-size:11px; font-weight:600; background:var(--acc); color:var(--bg); margin-right:3px; }
   .pick.alt { background:var(--chip); color:var(--fg); font-weight:500; }
   .best { color:var(--acc); font-weight:600; } .neg { color:var(--bad); }
-  .warn { color:var(--bad); font-size:12px; }
-  td.comment { white-space:normal; min-width:300px; max-width:420px; color:var(--mute); font-size:13px; }
   .links a { margin-right:6px; font-size:12px; white-space:nowrap; }
   tr.dim td { opacity:.55; }
   table.sel td { white-space:normal; } table.sel { min-width:760px; }
@@ -80,7 +78,6 @@
     th, td { padding:3px 5px; font-size:12px; }
     .links a { display:block; margin:0 0 2px; }
     #main td:nth-child(2), #main th:nth-child(2) { min-width:135px; max-width:155px; }
-    td.comment { min-width:240px; }
   }
   @media (min-width: 761px) { #toggle { display:none; } }
 </style>
@@ -167,39 +164,23 @@ const lnk = r => !r ? "" : `<span class="links"><a href="${esc(r.issuer_url)}" t
 function cell(r, k) {
   switch (k) {
     case "name": {
-      const warn = r.status === "not_eu_retail" ? '<div class="warn">Fonds US : non achetable par un particulier UE</div>'
-        : r.status === "closed" ? '<div class="warn">Fermé</div>'
-        : r.auto_status === "introuvable" ? '<div class="warn">Introuvable lors des dernières mises à jour</div>' : "";
-      const gate = (r.gate || []).length ? `<div class="warn">Exclu par les critères permanents : ${esc(r.gate.join(" ; "))}</div>` : "";
       const tip = [r.name, r.source === "auto" ? "Découvert" + (r.found_on ? " le " + r.found_on : "") : "",
         (r.other_classes || []).length ? "Autres parts du même fonds :\n" + r.other_classes.map(o => o.isin + " " + o.name).join("\n") : ""].filter(Boolean).join("\n");
       const more = (r.other_classes || []).length ? ` · +${r.other_classes.length} part${r.other_classes.length > 1 ? "s" : ""}` : "";
       const wins = (r.picks || []).filter(p => p.endsWith("#1")).map(p => p.split("#")[0]);
       const win = wins.map(e => `<span class="win" title="Meilleur ETF de sa catégorie pour le ${e === "PEA" ? "PEA" : "compte-titres"} : le plus diversifié, puis le plus gros fonds">🏆 ${e}</span>`).join("");
-      return `<td title="${esc(tip)}"><div class="nm">${win}${r.is_new ? '<span class="pick">Nouveau</span>' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${more}</div>${warn}${gate}</td>`;
+      return `<td title="${esc(tip)}"><div class="nm">${win}${r.is_new ? '<span class="pick">Nouveau</span>' : ""}${esc(r.name)}</div><div class="isin">${esc(r.isin)}${r.ticker ? " · " + esc(r.ticker) : ""}${more}</div></td>`;
     }
-    case "picks": return `<td>${(r.picks || []).map(p => { const [env, rank] = p.split("#"); return `<span class="pick ${rank === "1" ? "" : "alt"}" title="${rank === "1" ? "Gagnant" : "Remplaçant n° " + rank}">${env === "CTO" ? "CTO" : "PEA"} ${rank === "1" ? "n°1" : "n°" + rank}</span>`; }).join("")}</td>`;
     case "links": return `<td>${lnk(r)}</td>`;
     case "aum_eur": return `<td class="num" title="Encours du fonds (actifs gérés)${r.aum_source ? " · source : " + esc(r.aum_source) : ""}">${money(r.aum_eur)}</td>`;
     case "star": { const on = saved.has(r.isin);
       return `<td><button class="starbtn ${on ? "on" : ""}" data-isin="${esc(r.isin)}" aria-label="${on ? "Retirer des lignes mises de côté" : "Mettre de côté"}" title="${on ? "Retirer des lignes mises de côté" : "Mettre de côté"}">${on ? "★" : "☆"}</button></td>`; }
     case "ter": return `<td class="num ${r.best_ter ? "best" : ""}" title="${r.best_ter ? "Moins cher de la catégorie" : ""}">${fmt(r.ter)}</td>`;
-    case "age_years": return `<td class="num">${fmt(r.age_years, 1)}${r.age_years >= 4.9 ? "+" : ""}</td>`;
     case "pea": return `<td>${r.pea ? '<span class="tag">PEA</span>' : ""}</td>`;
-    case "ch69": return `<td class="${r.ch69_ok ? "ok" : (r.ch69_notes ? "neg" : "")}" title="${esc(r.ch69_notes || "Tous les critères évalués sont remplis")}">${esc(r.ch69)}</td>`;
-    case "role": case "category": return `<td><span class="tag">${esc(r[k])}</span></td>`;
-    case "ma7y_gap_pct": return r.role !== "Cyclique" ? `<td class="num" title="Règle de sortie réservée à la poche cyclique (ch. 68)">·</td>`
-      : `<td class="num ${r.ma7y_gap_pct < 0 ? "neg" : ""}" title="${esc(r.ma7y_state || "")}">${r.ma7y_gap_pct == null ? esc(r.ma7y_state || "—") : fmt(r.ma7y_gap_pct)}</td>`;
-    case "avg_volume_3m": return `<td class="num">${fmt(r[k], 0)}</td>`;
-    case "comment": return `<td class="comment">${esc(r.comment)}</td>`;
+    case "category": return `<td><span class="tag">${esc(r[k])}</span></td>`;
     case "hedging": return `<td class="${r.hedging.startsWith("Couvert") ? "best" : ""}">${esc(r.hedging)}</td>`;
-    case "distribution": return `<td class="${r.distribution === "À vérifier" ? "neg" : (r.distribution_source === "registre ESMA (CFI)" ? "ok" : "")}" title="${r.distribution === "À vérifier" ? "Non identifiée : vérifier sur la fiche émetteur" : "Source : " + esc(r.distribution_source)}">${esc(r.distribution)}${r.distribution_source === "registre ESMA (CFI)" ? " ✓" : ""}</td>`;
-    case "venues": return `<td title="${esc(r.sources ? "Vu dans : " + r.sources.replace(/\+/g, ", ") : "")}">${esc(r.venues || "—")}</td>`;
     case "currency": return `<td>${esc(r.currency || "—")}</td>`;
-    case "issuer": case "asset_type": case "region": case "domicile": case "fund_currency": case "diversification": return `<td>${esc(r[k])}</td>`;
     case "replication": return `<td class="${(r.replication || "").startsWith("Synth") ? "neg" : ""}" title="${(r.replication || "").includes("présumé") ? "Aucune mention de swap dans le nom : à confirmer sur la fiche émetteur" : ""}">${esc(r.replication)}</td>`;
-    case "perf_5y": case "perf_10y": { const v = r[k], a = r[k === "perf_5y" ? "perf_5y_ann" : "perf_10y_ann"];
-      return `<td class="num ${v != null && v < 0 ? "neg" : ""}" title="${a != null ? "Soit " + fmt(a) + " % par an" : "Historique insuffisant"}">${fmt(v)}</td>`; }
     default: { const v = r[k]; return `<td class="num ${v != null && v < 0 ? "neg" : ""}">${fmt(v)}</td>`; }
   }
 }
@@ -219,8 +200,7 @@ function render() {
     (!v("cat") || r.category === v("cat")) &&
     (!v("issuer") || r.issuer === v("issuer")) && (!v("ccy") || r.currency === v("ccy")) && (!v("atype") || r.asset_type === v("atype")) &&
     (isNaN(termax) || (r.ter != null && r.ter <= termax)) &&
-    (!$("pea").checked || r.pea) &&  
-    r.status === "active" && !(r.gate || []).length &&
+    (!$("pea").checked || r.pea) &&
     (!q || q.split(/\s+/).every(w => hay(r).includes(w))));
   list.sort((a, b) => {
     let x = a[sortKey], y = b[sortKey];
@@ -276,9 +256,8 @@ const fill = (id, values) => [...new Set(values.filter(Boolean))].sort((a, b) =>
 fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   rows = d.rows; rows.forEach(r => rowsByIsin[r.isin] = r);
   const st = d.stats || {};
-  const winners = rows.filter(r => r.is_winner).length, nin = rows.filter(r => !(r.gate || []).length).length;
   $("gen").innerHTML = `Dernière actualisation : <b>${esc(st.updated || d.generated)}</b> · ` +
-    `<b>${st.added_30d ?? 0}</b> ETF ajoutés au cours du dernier mois, sur <b>${st.shown ?? nin}</b> ETF retenus après filtres` +
+    `<b>${st.added_30d ?? 0}</b> ETF ajoutés au cours du dernier mois, sur <b>${st.shown ?? rows.length}</b> ETF retenus après filtres` +
     (st.baseline ? ` <span style="color:var(--mute)">(inventaire initial du ${esc(st.baseline.split("-").reverse().join("/"))})</span>` : "") +
     (st.hidden_aum ? ` <span style="color:var(--mute)">· ${st.hidden_aum} masqués tant que leur encours n'atteint pas 100 M€</span>` : "");
   // Garde-fou : le robot doit publier chaque jour. Au-delà de 36 h, on le dit en rouge.
@@ -306,8 +285,8 @@ fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   document.querySelectorAll("#head th").forEach(th => th.onclick = () => {
     const k = th.dataset.k; if (k === "links" || k === "star") return;
     const numeric = !!(COLS.find(c => c[0] === k)[2]);
-    sortDir = sortKey === k ? -sortDir : (numeric && !["ter", "vol_1y", "age_years"].includes(k) ? -1 : 1);
-    if (["ter", "vol_1y"].includes(k) && sortKey !== k) sortDir = 1;
+    // Premier clic : les plus gros encours d'abord, mais les frais les plus bas d'abord.
+    sortDir = sortKey === k ? -sortDir : (numeric && k !== "ter" ? -1 : 1);
     sortKey = k; render();
   });
   ["q","cat","issuer","atype","ccy","termax","pea"].forEach(id => $(id).addEventListener("input", render));

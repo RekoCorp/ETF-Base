@@ -1,5 +1,20 @@
 # Historique
 
+## 2.0.0 — 24/12/2026 : version finale, prête pour la durée
+
+- **Une seule liste** : `pool.py` construit une fois les ETF retenus ; la sélection et le site en
+  partent. Avant, deux constructions parallèles risquaient de diverger avec le temps (résultat
+  vérifié identique : mêmes 321 ETF, mêmes 40 gagnants).
+- **Code mort retiré** : méthode LA LADA (régime de marché, moyenne mobile 7 ans, rôles), portefeuille,
+  corrélations, rendu des colonnes supprimées ; moins d'appels Yahoo à chaque passage.
+- **Site plus léger** : `data.json` passe de 519 à 214 Ko (seuls les champs affichés).
+- **Garde-fous dans le temps** : un encours saisi à la main n'est plus utilisé après 18 mois
+  (avertissement dès 12 mois) ; `reports/a-verifier.md` liste ce qu'il faut revérifier.
+- **Dépendances suivies** : Dependabot propose chaque mois les mises à jour (dont yfinance) ; la CI
+  ajoute une analyse statique et reconstruit sélection et site sur les données du dépôt.
+- Bug corrigé avant publication : constante de bourses effacée par le nettoyage (l'analyse statique
+  l'a trouvée), désormais couverte par un test.
+
 ## 1.4.1 — 24/12/2026 : la découverte enrichit à nouveau
 
 - Faux « Yahoo bloqué » : Yahoo répondait (cours de 106 des 114 ETF de la base actualisés), mais la

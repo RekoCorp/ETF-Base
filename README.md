@@ -16,7 +16,7 @@ et désigne le meilleur de chaque catégorie, pour le compte-titres et pour le P
 ## La liste : le meilleur ETF de chaque catégorie
 
 <!-- LISTE:DEBUT -->
-_Mise à jour automatique le 24/12/2026 à 11:32 · 33 catégories · 321 ETF retenus sur 1229 examinés._
+_Mise à jour automatique le 24/12/2026 à 11:45 · 33 catégories · 321 ETF retenus sur 1229 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -232,10 +232,32 @@ data/            Données
 docs/            Le site publié (généré, ne pas éditer), dont nouveautes.xml (flux RSS)
 documentation/   Audit utilisateurs, journal des corrections de la base de départ
 LISTE.md         La liste des gagnants (générée ; aussi recopiée en tête de ce README)
-etfbase/         Le code Python (sources/, criteria, select, site, template.html…)
+etfbase/         Le code Python
+  sources/         une source par fichier (firds, xetra, six, euronext, openfigi, market = Yahoo)
+  discover.py      découverte quotidienne et tri gratuit
+  update.py        cours et encours des ETF de ta base
+  criteria.py      critères permanents (config/criteres.yml)
+  pool.py          LA liste unique : base + découverts → critères → encours → une part par fonds
+  select.py        classement et gagnants (à partir de pool.py)
+  site.py          site, flux RSS, LISTE.md (à partir de pool.py et select.py)
+  template.html    la page du site
 reports/         Comptes rendus de chaque passage du robot
+  a-verifier.md    ce que tu dois revérifier dans data/etfs.csv (encours saisis trop anciens…)
 tests/           Tests automatiques (pytest)
 ```
+
+## Entretien : 10 minutes par trimestre
+
+Le robot tourne seul. Pour que la liste reste juste sur des années, une fois par trimestre :
+
+1. **Dependabot** : accepte les Pull Requests de mise à jour dont la CI est verte (surtout
+   `yfinance`, que Yahoo oblige à suivre).
+2. **[reports/a-verifier.md](reports/a-verifier.md)** : revérifie les encours saisis à la main de plus
+   d'un an. Au-delà de 18 mois, ils ne sont plus utilisés, pour ne jamais afficher un chiffre périmé.
+3. **Le site** : si la date sous le titre est en rouge, le robot ne tourne plus ; regarde l'onglet
+   Actions.
+4. **Les gagnants** : parcours l'encadré « Ce qui a changé » de [LISTE.md](LISTE.md) ; un changement
+   surprenant se signale avec le modèle d'issue « Erreur sur un ETF ».
 
 ## Lancer en local
 
@@ -243,6 +265,7 @@ tests/           Tests automatiques (pytest)
 pip install -r requirements.txt
 python -m pytest -q            # tests
 python -m etfbase.validate     # contrôle qualité de data/etfs.csv
+python -m etfbase.update       # cours et encours des ETF de ta base (réseau requis)
 python -m etfbase.discover     # découverte (réseau requis)
 python -m etfbase.select       # sélection des meilleurs
 python -m etfbase.site         # génère docs/ ; ouvrir docs/index.html via un serveur local

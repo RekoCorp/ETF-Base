@@ -1,7 +1,5 @@
 import datetime as dt
-from etfbase import lada, select
-
-CFG = lada.load_cfg()
+from etfbase import select
 TODAY = dt.date(2026, 12, 20)
 
 
@@ -12,7 +10,7 @@ def etf(isin, cat, aum, name="Fund", pea=False, ter=0.2):
 
 
 def winners(pool):
-    rows, _ = select.select(pool, CFG)
+    rows, _ = select.select(pool)
     return {(r["category"], r["envelope"]): r for r in rows if r["rank"] == 1}
 
 

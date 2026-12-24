@@ -6,7 +6,7 @@ dans le tableau ni dans la sélection. À l'inverse, ces différences changent l
 restent séparées : la monnaie de l'indice (« € High Yield » ≠ « $ High Yield »), une lettre
 d'indice (« China A » ≠ « China »), la couverture de change (« EUR Hedged »).
 
-Part gardée : celle de ta base en priorité, puis capitalisante (LA LADA, ch. 69), puis frais
+Part gardée : celle de ta base en priorité, puis capitalisante, puis frais
 les plus bas, puis encours le plus élevé, puis la plus ancienne.
 """
 import re

@@ -1,0 +1,15 @@
+# Mises à jour proposées automatiquement, une fois par mois, sous forme de Pull Request.
+# La CI (tests + validation) tourne sur chacune : accepte-la si elle est verte.
+# Surtout utile pour yfinance, que Yahoo oblige à mettre à jour plusieurs fois par an.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      python: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
