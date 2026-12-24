@@ -2,7 +2,7 @@
 
 Le meilleur ETF de chaque catégorie, pour le compte-titres et pour le PEA.
 
-_Mise à jour automatique le 24/12/2026 à 11:57 · 34 catégories · 331 ETF retenus sur 1229 examinés._
+_Mise à jour automatique le 24/12/2026 à 12:08 · 34 catégories · 356 ETF retenus sur 1228 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -24,7 +24,7 @@ _Mise à jour automatique le 24/12/2026 à 11:57 · 34 catégories · 331 ETF re
 | Actions Scandinavie | Compte-titres | [Amundi MSCI Nordic UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU1681044647) | `LU1681044647` | 425 M€ | 0,25 % | Physique | EUR | 18 ans | +5,4 % | -46,2 % |
 | Actions USA | Compte-titres | [Vanguard S&P 500 UCITS ETF USD Accumulation](https://www.justetf.com/fr/etf-profile.html?isin=IE00BFMXXD54) | `IE00BFMXXD54` | 82,3 Md€ | — | Physique | USD | 6 ans | — | -33,9 % |
 | Actions USA | PEA | [BNP Paribas Easy S&P 500 UCITS ETF EUR C](https://www.justetf.com/fr/etf-profile.html?isin=FR0011550185) | `FR0011550185` | 3,2 Md€ | 0,14 % | Swap | EUR | 12 ans | +12,2 % | -92,3 % |
-| Agriculture | Compte-titres | [iShares Agribusiness UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00B6R52143) | `IE00B6R52143` | 491 M€ | 0,55 % | Physique | USD | 15 ans | +1,5 % | -37,1 % |
+| Agriculture | Compte-titres | [iShares Agribusiness UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00B6R52143) | `IE00B6R52143` | 490 M€ | 0,55 % | Physique | USD | 15 ans | +1,5 % | -37,1 % |
 | Cash EUR | Compte-titres | [Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=LU0290358497) | `LU0290358497` | 25,4 Md€ | 0,10 % | Swap | EUR | 19 ans | — | -3,7 % |
 | Cash EUR | PEA | [Amundi PEA Euro Court Terme UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=FR0013346681) | `FR0013346681` | 235 M€ | 0,25 % | Physique | EUR | 8 ans | -1,5 % | -24,3 % |
 | Cash USD | Compte-titres | [Xtrackers II USD Overnight Rate Swap UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0321465469) | `LU0321465469` | 401 M€ | 0,10 % | Swap | USD | 19 ans | +5,4 % | -37,3 % |
@@ -40,7 +40,7 @@ _Mise à jour automatique le 24/12/2026 à 11:57 · 34 catégories · 331 ETF re
 | Obligations souveraines Japon | Compte-titres | [Xtrackers II Japan Govt Bond UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0952581584) | `LU0952581584` | 683 M€ | 0,15 % | Physique | JPY | 13 ans | -10,0 % | -55,7 % |
 | Obligations souveraines indiennes | Compte-titres | [L&G India INR Government Bond UCITS ETF USD Accumulating](https://www.justetf.com/fr/etf-profile.html?isin=IE000YSUEJ32) | `IE000YSUEJ32` | 502 M€ | 0,39 % | Physique | USD | 3 ans | — | -17,9 % |
 | Or | Compte-titres | [WisdomTree Physical Gold](https://www.justetf.com/fr/etf-profile.html?isin=JE00B1VS3770) | `JE00B1VS3770` | 6,2 Md€ | 0,39 % | Physique | EUR | 18 ans | +15,8 % | -37,2 % |
-| Quantique | Compte-titres | [VanEck Quantum Computing UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0007Y8Y157) | `IE0007Y8Y157` | 666 M€ | 0,55 % | Physique | USD | ⚠️ 1 an | — | -40,4 % |
+| Quantique | Compte-titres | [VanEck Quantum Computing UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0007Y8Y157) | `IE0007Y8Y157` | 665 M€ | 0,55 % | Physique | USD | ⚠️ 1 an | — | -40,4 % |
 | Robotique & automatisation | Compte-titres | [iShares Automation & Robotics UCITS ETF USD (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE00BYZK4552) | `IE00BYZK4552` | 4,8 Md€ | 0,40 % | Physique | USD | 10 ans | — | -35,5 % |
 | Réseau électrique | Compte-titres | [Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=IE000O7Q2E56) | `IE000O7Q2E56` | 155 M€ | — | Physique | USD | ⚠️ < 1 an | — | -25,5 % |
 | Semi-conducteurs & IA | Compte-titres | [VanEck Semiconductor UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BMC38736) | `IE00BMC38736` | 6,3 Md€ | 0,35 % | Physique | USD | 6 ans | +26,4 % | -39,4 % |
