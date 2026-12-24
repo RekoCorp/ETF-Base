@@ -821,8 +821,8 @@
    "name": "Amundi Euro Government Tilted Green Bond UCITS ETF Acc"
   },
   "Obligations USA|CTO": {
-   "isin": "LU1920015523",
-   "name": "Xtrackers II US Treasuries 1-3 UCITS ETF 1C"
+   "isin": "IE00B3VWN518",
+   "name": "iShares VII PLC - iShares $ Treasury Bd 7-10y ETF USD Acc"
   },
   "Obligations entreprises Europe|CTO": {
    "isin": "LU0478205379",
@@ -831,6 +831,10 @@
   "Obligations souveraines Japon|CTO": {
    "isin": "LU0952581584",
    "name": "Xtrackers II Japan Govt Bond UCITS ETF"
+  },
+  "Obligations souveraines indiennes|CTO": {
+   "isin": "IE000YSUEJ32",
+   "name": "L&G India INR Government Bond UCITS ETF USD Accumulating"
   },
   "Or|CTO": {
    "isin": "JE00B1VS3770",

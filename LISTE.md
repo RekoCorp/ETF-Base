@@ -2,7 +2,7 @@
 
 Le meilleur ETF de chaque catégorie, pour le compte-titres et pour le PEA.
 
-_Mise à jour automatique le 24/12/2026 à 11:51 · 33 catégories · 321 ETF retenus sur 1229 examinés._
+_Mise à jour automatique le 24/12/2026 à 11:57 · 34 catégories · 331 ETF retenus sur 1229 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
@@ -20,11 +20,11 @@ _Mise à jour automatique le 24/12/2026 à 11:51 · 33 catégories · 321 ETF re
 | Actions Japon | PEA | [Amundi PEA Japon (Topix) UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=FR0013411980) | `FR0013411980` | 217 M€ | 0,20 % | Swap | EUR | 7 ans | +10,6 % | -28,9 % |
 | Actions Monde | Compte-titres | [Vanguard FTSE All-World UCITS ETF (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE00BK5BQT80) | `IE00BK5BQT80` | 84,9 Md€ | 0,22 % | Physique | USD | 7 ans | +10,9 % | -33,4 % |
 | Actions Monde | PEA | [iShares MSCI World Swap PEA UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0002XZSHO1) | `IE0002XZSHO1` | 2,5 Md€ | 0,20 % | Swap | EUR | ⚠️ 2 ans | — | -21,6 % |
-| Actions Monde Ex USA | Compte-titres | [Xtrackers MSCI World ex USA UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0006WW1TQ4) | `IE0006WW1TQ4` | 7,6 Md€ | 0,15 % | Physique | USD | ⚠️ 2 ans | — | -12,8 % |
+| Actions Monde Ex USA | Compte-titres | [Xtrackers MSCI World ex USA UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0006WW1TQ4) | `IE0006WW1TQ4` | 7,7 Md€ | 0,15 % | Physique | USD | ⚠️ 2 ans | — | -12,8 % |
 | Actions Scandinavie | Compte-titres | [Amundi MSCI Nordic UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU1681044647) | `LU1681044647` | 425 M€ | 0,25 % | Physique | EUR | 18 ans | +5,4 % | -46,2 % |
-| Actions USA | Compte-titres | [Vanguard S&P 500 UCITS ETF USD Accumulation](https://www.justetf.com/fr/etf-profile.html?isin=IE00BFMXXD54) | `IE00BFMXXD54` | 82,2 Md€ | — | Physique | USD | 6 ans | — | -33,9 % |
+| Actions USA | Compte-titres | [Vanguard S&P 500 UCITS ETF USD Accumulation](https://www.justetf.com/fr/etf-profile.html?isin=IE00BFMXXD54) | `IE00BFMXXD54` | 82,3 Md€ | — | Physique | USD | 6 ans | — | -33,9 % |
 | Actions USA | PEA | [BNP Paribas Easy S&P 500 UCITS ETF EUR C](https://www.justetf.com/fr/etf-profile.html?isin=FR0011550185) | `FR0011550185` | 3,2 Md€ | 0,14 % | Swap | EUR | 12 ans | +12,2 % | -92,3 % |
-| Agriculture | Compte-titres | [iShares Agribusiness UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00B6R52143) | `IE00B6R52143` | 490 M€ | 0,55 % | Physique | USD | 15 ans | +1,5 % | -37,1 % |
+| Agriculture | Compte-titres | [iShares Agribusiness UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00B6R52143) | `IE00B6R52143` | 491 M€ | 0,55 % | Physique | USD | 15 ans | +1,5 % | -37,1 % |
 | Cash EUR | Compte-titres | [Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=LU0290358497) | `LU0290358497` | 25,4 Md€ | 0,10 % | Swap | EUR | 19 ans | — | -3,7 % |
 | Cash EUR | PEA | [Amundi PEA Euro Court Terme UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=FR0013346681) | `FR0013346681` | 235 M€ | 0,25 % | Physique | EUR | 8 ans | -1,5 % | -24,3 % |
 | Cash USD | Compte-titres | [Xtrackers II USD Overnight Rate Swap UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0321465469) | `LU0321465469` | 401 M€ | 0,10 % | Swap | USD | 19 ans | +5,4 % | -37,3 % |
@@ -35,11 +35,12 @@ _Mise à jour automatique le 24/12/2026 à 11:51 · 33 catégories · 321 ETF re
 | Métaux Industriels | Compte-titres | [VanEck Global Mining UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BDFBTQ78) | `IE00BDFBTQ78` | 1,8 Md€ | 0,50 % | Physique | USD | 8 ans | +12,7 % | -40,0 % |
 | Nucléaire & uranium | Compte-titres | [VanEck Uranium and Nuclear Technologies UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE000M7V94E1) | `IE000M7V94E1` | 1,5 Md€ | 0,55 % | Physique | USD | 3 ans | — | -48,3 % |
 | Obligations Europe | Compte-titres | [Amundi Euro Government Tilted Green Bond UCITS ETF Acc](https://www.justetf.com/fr/etf-profile.html?isin=LU1681046261) | `LU1681046261` | 3,8 Md€ | 0,14 % | Physique | EUR | 8 ans | — | -22,9 % |
-| Obligations USA | Compte-titres | [Xtrackers II US Treasuries 1-3 UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=LU1920015523) | `LU1920015523` | 182 M€ | 0,06 % | Physique | USD | 5 ans | — | -13,6 % |
+| Obligations USA | Compte-titres | [iShares VII PLC - iShares $ Treasury Bd 7-10y ETF USD Acc](https://www.justetf.com/fr/etf-profile.html?isin=IE00B3VWN518) | `IE00B3VWN518` | 5,1 Md€ | 0,07 % | Physique | USD | 17 ans | — | -23,3 % |
 | Obligations entreprises Europe | Compte-titres | [Xtrackers EUR Corporate Bond UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0478205379) | `LU0478205379` | 4,7 Md€ | 0,12 % | Physique | EUR | 16 ans | +0,2 % | -17,2 % |
 | Obligations souveraines Japon | Compte-titres | [Xtrackers II Japan Govt Bond UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=LU0952581584) | `LU0952581584` | 683 M€ | 0,15 % | Physique | JPY | 13 ans | -10,0 % | -55,7 % |
+| Obligations souveraines indiennes | Compte-titres | [L&G India INR Government Bond UCITS ETF USD Accumulating](https://www.justetf.com/fr/etf-profile.html?isin=IE000YSUEJ32) | `IE000YSUEJ32` | 502 M€ | 0,39 % | Physique | USD | 3 ans | — | -17,9 % |
 | Or | Compte-titres | [WisdomTree Physical Gold](https://www.justetf.com/fr/etf-profile.html?isin=JE00B1VS3770) | `JE00B1VS3770` | 6,2 Md€ | 0,39 % | Physique | EUR | 18 ans | +15,8 % | -37,2 % |
-| Quantique | Compte-titres | [VanEck Quantum Computing UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0007Y8Y157) | `IE0007Y8Y157` | 665 M€ | 0,55 % | Physique | USD | ⚠️ 1 an | — | -40,4 % |
+| Quantique | Compte-titres | [VanEck Quantum Computing UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE0007Y8Y157) | `IE0007Y8Y157` | 666 M€ | 0,55 % | Physique | USD | ⚠️ 1 an | — | -40,4 % |
 | Robotique & automatisation | Compte-titres | [iShares Automation & Robotics UCITS ETF USD (Acc)](https://www.justetf.com/fr/etf-profile.html?isin=IE00BYZK4552) | `IE00BYZK4552` | 4,8 Md€ | 0,40 % | Physique | USD | 10 ans | — | -35,5 % |
 | Réseau électrique | Compte-titres | [Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C](https://www.justetf.com/fr/etf-profile.html?isin=IE000O7Q2E56) | `IE000O7Q2E56` | 155 M€ | — | Physique | USD | ⚠️ < 1 an | — | -25,5 % |
 | Semi-conducteurs & IA | Compte-titres | [VanEck Semiconductor UCITS ETF](https://www.justetf.com/fr/etf-profile.html?isin=IE00BMC38736) | `IE00BMC38736` | 6,3 Md€ | 0,35 % | Physique | USD | 6 ans | +26,4 % | -39,4 % |
@@ -85,6 +86,8 @@ _Mise à jour automatique le 24/12/2026 à 11:51 · 33 catégories · 321 ETF re
 - 22/12 · Réseau électrique (compte-titres) : **Xtrackers Electrification Technologies & Smart Grid UCITS ETF 1C** remplace First Trust Nasdaq Clean Edge Smart Grid Infrastructure UCITS ETF
 - 22/12 · Spatial (compte-titres) : **VanEck Space Innovators UCITS ETF** remplace iShares Global Aerospace & Defence UCITS ETF USD (Acc)
 - 22/12 · Yen (compte-titres) : Fidelity Japan Equity Research Enhanced UCITS ETF JPY Acc n'est plus retenu, plus de gagnant
+- 24/12 · Obligations USA (compte-titres) : **iShares VII PLC - iShares $ Treasury Bd 7-10y ETF USD Acc** remplace Xtrackers II US Treasuries 1-3 UCITS ETF 1C
+- 24/12 · Obligations souveraines indiennes (compte-titres) : nouveau gagnant **L&G India INR Government Bond UCITS ETF USD Accumulating**
 
 Choisi par le robot : le plus **diversifié**, puis le plus **gros fonds**, puis les frais les plus bas (voir [la règle](#le-meilleur-de-chaque-catégorie-configselectionyml)). ⚠️ = moins de 3 ans d'historique. Performances passées en euros de la cotation suivie, sans garantie pour l'avenir. Tous les ETF et leurs filtres : **[le site](https://rekocorp.github.io/ETF-Base/)**.
 
