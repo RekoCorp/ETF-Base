@@ -2,7 +2,7 @@
 
 Le meilleur ETF de chaque catégorie, pour le compte-titres et pour le PEA.
 
-_Mise à jour automatique le 25/12/2026 à 12:53 · 34 catégories · 358 ETF retenus sur 1228 examinés._
+_Mise à jour automatique le 26/12/2026 à 12:22 · 34 catégories · 358 ETF retenus sur 1229 examinés._
 
 | Catégorie | Enveloppe | ETF | ISIN | Encours | Frais | Réplication | Devise | Historique | Perf. 5 ans / an | Pire baisse 5 ans |
 |---|---|---|---|--:|--:|---|---|--:|--:|--:|
